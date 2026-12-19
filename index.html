@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light">
+  <title>Visual Studio — MYOOZ InC</title>
+  <meta name="description" content="MYOOZ Visual Studio — Edición de videoclips, producción visual con IA y campañas de difusión vertical.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MYOOZ Visual Studio">
+  <meta property="og:description" content="Edición de videoclips ($200), Campaña 50 Reels ($250) y Videoclip IA ($400).">
+  <meta property="og:url" content="https://www.myoozinc.com/visualstudio/">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Unbounded:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      color-scheme: light;
+      --orange: #FF5A14;
+      --orange-soft: #FF914D;
+      --ink: #0A0A0C;
+      --muted: rgba(10, 10, 12, 0.72);
+      --line: rgba(10, 10, 12, 0.22);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-block-size: 100dvh;
+      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      background-color: var(--orange);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 58% at 15% 15%, rgba(255, 162, 86, 0.55), transparent 65%),
+        radial-gradient(ellipse 64% 64% at 88% 85%, rgba(160, 42, 0, 0.20), transparent 65%);
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-inline-size: 68rem;
+      margin-inline: auto;
+      padding-inline: clamp(1.25rem, 4vw, 2.75rem);
+    }
+
+    header {
+      padding-block: 1.35rem 0.5rem;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink);
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .back-link:hover { opacity: 0.78; transform: translateX(-2px); }
+    .back-link img { width: 30px; height: 30px; object-fit: contain; }
+
+    .lang-bar {
+      display: inline-flex;
+      gap: 0.12rem;
+      padding: 0.2rem;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: rgba(10, 10, 12, 0.68);
+      font: inherit;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 0.26rem 0.56rem;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn[aria-pressed="true"] {
+      color: var(--orange);
+      background: var(--ink);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: clamp(3rem, 8vh, 5rem);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: clamp(1.5rem, 4vw, 3rem);
+      align-items: center;
+      margin-block-end: clamp(2.8rem, 6vh, 4rem);
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        justify-items: center;
+      }
+    }
+
+    .hero-logo {
+      width: clamp(96px, 14vw, 150px);
+      height: clamp(96px, 14vw, 150px);
+      object-fit: contain;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      opacity: 0.76;
+      margin-block-end: 0.55rem;
+    }
+
+    h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 900;
+      font-size: clamp(2.1rem, 1.2rem + 3.8vw, 4.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.045em;
+      text-transform: uppercase;
+      margin-block-end: 0.9rem;
+    }
+
+    .lead {
+      font-size: clamp(1.08rem, 0.95rem + 0.6vw, 1.4rem);
+      font-weight: 600;
+      max-inline-size: 40ch;
+      line-height: 1.3;
+    }
+
+    .grid {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+      gap: 1.25rem;
+      border-block-start: 1px solid var(--line);
+      padding-block-start: 2rem;
+    }
+
+    .card {
+      padding: 1.25rem 0;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .card-price {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-block-end: 0.45rem;
+      display: block;
+    }
+
+    .card h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-block-end: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    footer {
+      padding-block: 1.5rem 2.25rem;
+      border-block-start: 1px solid var(--line);
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .footer-inner a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+      border-block-end: 2px solid var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap topbar">
+      <a class="back-link" href="https://www.myoozinc.com/">
+        <img src="./logo-visual-on-light.png" alt="MYOOZ Visual Studio">
+        <span>← MYOOZ InC</span>
+      </a>
+      <div class="lang-bar" role="group" aria-label="Language">
+        <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" class="lang-btn" data-lang="pt" aria-pressed="false">PT</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <img class="hero-logo" src="./logo-visual-on-light.png" alt="Logo Visual Studio MYOOZ InC">
+        <div>
+          <p class="eyebrow">MYOOZ InC · Energy Orange</p>
+          <h1>Visual Studio</h1>
+          <p class="lead" data-i18n="lead">Dirección visual sin reglas: videoclips con ritmo real, mundos generados con IA y campañas verticales hechas para detener el scroll.</p>
+        </div>
+      </section>
+
+      <ul class="grid" role="list">
+        <li class="card">
+          <span class="card-price">$200 USD</span>
+          <h2 data-i18n="c1_t">Edición de Videoclip</h2>
+          <p data-i18n="c1_d">Cortes dinámicos, corrección de color profesional y efectos visuales pensados para retener audiencia.</p>
+        </li>
+        <li class="card">
+          <span class="card-price">$250 USD</span>
+          <h2 data-i18n="c2_t">Campaña Viral 50 Reels</h2>
+          <p data-i18n="c2_d">Publicación de tus propios videos verticales (tu material) en 50 páginas de música en redes como Instagram.</p>
+        </li>
+        <li class="card">
+          <span class="card-price">$400 USD</span>
+          <h2 data-i18n="c3_t">Producción de Videoclip IA</h2>
+          <p data-i18n="c3_d">Universo visual hiperrealista o animado creado desde cero con inteligencia artificial de vanguardia.</p>
+        </li>
+      </ul>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 MYOOZ Visual Studio · <span data-i18n="pay">Facturación internacional vía PayPal Invoice</span></span>
+      <a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a>
+    </div>
+  </footer>
+
+  <script>
+    const COPY = {
+      es: {
+        lead: "Dirección visual sin reglas: videoclips con ritmo real, mundos generados con IA y campañas verticales hechas para detener el scroll.",
+        c1_t: "Edición de Videoclip",
+        c1_d: "Cortes dinámicos, corrección de color profesional y efectos visuales pensados para retener audiencia.",
+        c2_t: "Campaña Viral 50 Reels",
+        c2_d: "Publicación de tus propios videos verticales (tu material) en 50 páginas de música en redes como Instagram.",
+        c3_t: "Producción de Videoclip IA",
+        c3_d: "Universo visual hiperrealista o animado creado desde cero con inteligencia artificial de vanguardia.",
+        pay: "Facturación internacional vía PayPal Invoice"
+      },
+      en: {
+        lead: "Bold visual direction: punchy music video editing, AI-crafted visual worlds, and vertical campaigns built to stop the scroll.",
+        c1_t: "Music Video Editing",
+        c1_d: "Dynamic cuts, pro color grading, and visual effects engineered for retention.",
+        c2_t: "Viral 50 Reels Campaign",
+        c2_d: "We post your own vertical video clips across 50 music pages on social platforms such as Instagram.",
+        c3_t: "AI Music Video Production",
+        c3_d: "Hyperreal or animated visual universe built from scratch with cutting-edge AI.",
+        pay: "International billing via PayPal Invoice"
+      },
+      fr: {
+        lead: "Direction visuelle audacieuse : montage de clips rythmés, univers créés par IA et campagnes verticales impossibles à ignorer.",
+        c1_t: "Montage de Clip",
+        c1_d: "Cuts dynamiques, étalonnage pro et effets visuels conçus pour retenir l'audience.",
+        c2_t: "Campagne Virale 50 Reels",
+        c2_d: "Publication de vos propres vidéos verticales sur 50 pages musicales (Instagram, réseaux sociaux).",
+        c3_t: "Production de Clip IA",
+        c3_d: "Univers visuel hyperréaliste ou animé créé de zéro grâce à l'IA.",
+        pay: "Facturation internationale via PayPal Invoice"
+      },
+      pt: {
+        lead: "Direção visual ousada: edição de videoclipes com ritmo real, mundos criados com IA e campanhas verticais para parar o scroll.",
+        c1_t: "Edição de Videoclipe",
+        c1_d: "Cortes dinâmicos, correção de cor profissional e efeitos visuais focados em retenção.",
+        c2_t: "Campanha Viral 50 Reels",
+        c2_d: "Publicação dos seus próprios vídeos verticais em 50 páginas de música no Instagram e redes.",
+        c3_t: "Produção de Videoclipe IA",
+        c3_d: "Universo visual hiper-realista ou animado criado do zero com IA de ponta.",
+        pay: "Faturamento internacional via PayPal Invoice / Pix"
+      }
+    };
+
+    const LANG_STORAGE = "myooz_lang_manual";
+    const COUNTRY_TO_LANG = {
+      BR: "pt", PT: "pt", AO: "pt", MZ: "pt", CV: "pt",
+      FR: "fr", BE: "fr", CH: "fr", LU: "fr", MC: "fr", SN: "fr", CI: "fr", MA: "fr",
+      ES: "es", MX: "es", CO: "es", AR: "es", CL: "es", PE: "es", VE: "es", EC: "es", UY: "es", PY: "es", BO: "es", CR: "es", PA: "es", DO: "es"
+    };
+
+    function setLang(lang) {
+      const code = COPY[lang] ? lang : "es";
+      document.documentElement.lang = code;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (COPY[code][k]) el.textContent = COPY[code][k];
+      });
+      document.querySelectorAll(".lang-btn").forEach((b) => {
+        b.setAttribute("aria-pressed", String(b.dataset.lang === code));
+      });
+    }
+
+    function detectBrowserLang() {
+      const list = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"];
+      for (const tag of list) {
+        const c = String(tag).slice(0, 2).toLowerCase();
+        if (COPY[c]) return c;
+      }
+      return "en";
+    }
+
+    document.querySelector(".lang-bar").addEventListener("click", (e) => {
+      const btn = e.target.closest(".lang-btn");
+      if (!btn) return;
+      try { localStorage.setItem(LANG_STORAGE, btn.dataset.lang); } catch {}
+      setLang(btn.dataset.lang);
+    });
+
+    (async () => {
+      let saved = null;
+      try { saved = localStorage.getItem(LANG_STORAGE); } catch {}
+      if (saved && COPY[saved]) return setLang(saved);
+      setLang(detectBrowserLang());
+      try {
+        const res = await fetch("https://ipwho.is/?fields=success,country_code");
+        const data = await res.json();
+        const cc = data && data.success ? String(data.country_code).toUpperCase() : "";
+        let manual = null;
+        try { manual = localStorage.getItem(LANG_STORAGE); } catch {}
+        if (!manual && COUNTRY_TO_LANG[cc]) setLang(COUNTRY_TO_LANG[cc]);
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
