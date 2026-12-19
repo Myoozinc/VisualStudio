@@ -147,7 +147,14 @@
       width: clamp(96px, 14vw, 150px);
       height: clamp(96px, 14vw, 150px);
       object-fit: contain;
+      border-radius: 50%;
+      /* destello blanco detrás: hace visible el pétalo Orange (mismo color del fondo) */
+      background:
+        radial-gradient(ellipse 36% 32% at 75% 37%, rgba(255,255,255,.7) 0%, rgba(255,255,255,.25) 55%, rgba(255,255,255,0) 100%),
+        radial-gradient(circle at 50% 50%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 68%);
+      filter: drop-shadow(0 0 10px rgba(255,255,255,.5));
     }
+    .back-link img { filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
 
     .eyebrow {
       font-size: 0.76rem;
