@@ -154,16 +154,36 @@
       }
     }
 
+    .hero-logo-wrap {
+      position: relative;
+      width: clamp(104px, 14vw, 156px);
+      height: clamp(104px, 14vw, 156px);
+      display: grid;
+      place-items: center;
+      overflow: visible;
+    }
+
+    .hero-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -56%;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at 54% 46%,
+        rgba(255, 255, 255, 0.62) 0%,
+        rgba(255, 255, 255, 0.30) 26%,
+        rgba(255, 255, 255, 0.10) 50%,
+        rgba(255, 255, 255, 0) 72%);
+    }
+
     .hero-logo {
-      width: clamp(96px, 14vw, 150px);
-      height: clamp(96px, 14vw, 150px);
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
       object-fit: contain;
-      border-radius: 50%;
-      /* destello blanco detrás: hace visible el pétalo Orange (mismo color del fondo) */
-      background:
-        radial-gradient(ellipse 36% 32% at 75% 37%, rgba(255,255,255,.7) 0%, rgba(255,255,255,.25) 55%, rgba(255,255,255,0) 100%),
-        radial-gradient(circle at 50% 50%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 68%);
-      filter: drop-shadow(0 0 10px rgba(255,255,255,.5));
+      background: none;
+      filter: none;
     }
     .back-link img { filter: drop-shadow(0 0 6px rgba(255,255,255,.6)); }
 
@@ -269,9 +289,11 @@
   <main>
     <div class="wrap">
       <section class="hero">
-        <img class="hero-logo" src="./logo-visual-on-light.png" alt="Logo Visual Studio MYOOZ InC">
+        <div class="hero-logo-wrap">
+          <img class="hero-logo" src="./logo-visual-on-light.png" alt="Logo Visual Studio MYOOZ InC">
+        </div>
         <div>
-          <p class="eyebrow">MYOOZ InC · Energy Orange</p>
+          <p class="eyebrow">MYOOZ InC</p>
           <h1>Visual Studio</h1>
           <p class="lead" data-i18n="lead">Dirección visual sin reglas: videoclips con ritmo real, mundos generados con IA y campañas verticales hechas para detener el scroll.</p>
         </div>
