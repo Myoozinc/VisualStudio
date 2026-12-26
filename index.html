@@ -152,7 +152,7 @@ html{touch-action:manipulation}.stage{position:fixed;inset:0;overflow:hidden;wil
 .lens.whole{overflow:visible;border-radius:0}
 .lens>img,.lens>.live{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;border:0;pointer-events:none;object-fit:cover}
 .lens>.live{width:182%;height:200%;will-change:transform;opacity:0;transition:opacity .6s}.lens>.live.seen,.lens>.live.ask{opacity:1}
-.lens>video.live{height:102.400%}.lens:has(>.ask)~.gl{display:none}.lens>.ask{pointer-events:auto}
+.lens>video.live{width:102%;height:102%}.lens:has(>.ask)~.gl{display:none}.lens>.ask{pointer-events:auto}
 /* the glass over it */
 .bb>.gl{position:absolute;inset:0;z-index:2;border-radius:50%;pointer-events:none;background:url(./liquid/gloss.webp) center/100% 100%}
 .bb.art>.gl{opacity:.55}.bb.word>.gl{display:none}
@@ -322,9 +322,9 @@ const SETS=[
     {"title": "Los seis hurones mágicos 2", "a": 1.3804, "image": "./liquid/books/38.webp"},
     {"title": "Los seis hurones mágicos 2", "a": 1.5552, "image": "./liquid/books/39.webp"}]},
   {color:'pink', name:'Web design',         print:['Web','design'],          shape:1, items:[
-    {title:'MYOOZ InC',image:'./liquid/web/inc.webp',link:'https://www.myoozinc.com/'},
-    {title:'MYOOZ Labs',image:'./liquid/web/labs.webp',link:'https://www.myoozinc.com/labs/'},
-    {title:'MYOOZ Record Label',image:'./liquid/web/label.webp',link:'https://www.myoozinc.com/label/'}]},
+    {title:'MYOOZ InC',image:'./liquid/web/inc.webp',video:'./liquid/web/inc.mp4',from:0,link:'https://www.myoozinc.com/'},
+    {title:'MYOOZ Labs',image:'./liquid/web/labs.webp',video:'./liquid/web/labs.mp4',from:0,link:'https://www.myoozinc.com/labs/'},
+    {title:'MYOOZ Record Label',image:'./liquid/web/label.webp',video:'./liquid/web/label.mp4',from:0,link:'https://www.myoozinc.com/label/'}]},
   {color:'blue', name:'Cover art',          print:['Cover art'],             shape:1,     items:[]}
 ];   // green is kept for the educational work: nothing hangs there yet
 /* ============================================================ */
@@ -1095,12 +1095,13 @@ HOT.forEach(b=>{
 });
 // every clip plays silently inside its bubble from the start. the one that is picked gets its sound
 function player(T){
-  const u=T.t.video, from=T.t.from||40, el=T.el; let m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/), src=null; const yt=!!m; const V={on:false,heard:false,want:false,run:true,size:0};
+  const u=T.t.video, from=T.t.from??40, el=T.el; let m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/), src=null; const yt=!!m; const V={on:false,heard:false,want:false,run:true,size:0};
   if(m)src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&mute=1&playsinline=1&controls=0&disablekb=1&fs=0&rel=0&iv_load_policy=3&start='+from+'&enablejsapi=1&origin='+encodeURIComponent(location.origin);
   else if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))src='https://player.vimeo.com/video/'+m[1]+'?autoplay=1&muted=1&background=1#t='+from+'s';
   let wait=0; const seen=(on,after=0)=>{ if(on===V.on)return; V.on=on; clearTimeout(wait); const go=()=>{f.classList.toggle('seen',on);el.classList.toggle('playing',on);}; if(on){f.classList.remove('ask');wait=setTimeout(go,after);}else go(); };
   let f;
-  if(!src){ f=$('video','live'); f.src=u; f.muted=f.playsInline=f.loop=f.autoplay=true; f.onloadedmetadata=()=>{f.currentTime=Math.min(from,f.duration/3);}; f.onplaying=()=>seen(true);
+  if(!src){ f=$('video','live'); f.muted=f.defaultMuted=f.playsInline=f.loop=f.autoplay=true; f.setAttribute('playsinline',''); f.setAttribute('muted','');
+    (T.t.file=T.t.file||fetch(u).then(r=>{if(!r.ok)throw 0;return r.blob();}).then(b=>URL.createObjectURL(b))).then(v=>{f.src=v;if(V.run)V.play();}).catch(()=>{T.t.file=null;}); f.onloadedmetadata=()=>{f.currentTime=Math.min(from,f.duration/3);}; f.onplaying=()=>seen(true);
     V.play=()=>{f.play().catch(()=>{});}; V.stop=()=>{f.pause();seen(false);}; V.sound=on=>{f.muted=!on;}; }
   else { f=$('iframe','live'); f.src=src; f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media'; f.title=T.t.title; f.tabIndex=-1; f.referrerPolicy='strict-origin-when-cross-origin';
     const say=(func,...args)=>{try{f.contentWindow.postMessage(JSON.stringify({event:'command',func,args}),'*');}catch(_){}};
@@ -1130,7 +1131,7 @@ function fill(w){
       im.onerror=plain; im.onload=()=>{if(yt&&im.naturalWidth<=120)plain();}; if(im.getAttribute('src')!==src)im.src=src;
       lens.append(im); T.cut=w.cut; if(w.cut)el.classList.add('art'); }
     else { const n=$('span','ph'); n.textContent=t.title; if(t.soon)n.dataset.ui='soon'; el.append(n); }
-    if(t.video)el.append($('span','play','<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'));
+    if(t.video&&!t.link)el.append($('span','play','<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'));
     return T; });
   const k={t:{title:''},contact:true,el:$('div','bb word contact','<span class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg><b data-ui="contact">'+UI().contact+'</b></span>'),a:1,i:KIN.length,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:1}; k.el.tabIndex=0;k.el.setAttribute('role','button'); KIN.push(k);
   KIN.forEach(T=>{ T.el.append($('i','gl')); T.el.onkeydown=e=>{ if(e.target===T.el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();poke(T);tell();} }; });
@@ -1166,7 +1167,7 @@ function arrange(first,tight){
   let over=0; for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=KIN[i],b=KIN[j];over=Math.max(over,a.R+b.R-Math.hypot(b.tx-a.tx,b.ty-a.ty));} return over;
 }
 let most=9;   // how many films may move at once. it goes down by itself where they would make the bubbles stutter
-function govern(){ if(!OPEN)return; const on=KIN[shown], F=KIN.filter(T=>T.V).sort((a,b)=>(b===on)-(a===on)||(b.V.on-a.V.on)), n=pinned&&on&&on.V?1:most;
+function govern(){ if(!OPEN)return; const on=KIN[shown], F=KIN.filter(T=>T.V&&T.V.size).sort((a,b)=>(b===on)-(a===on)||(b.V.on-a.V.on)), n=pinned&&on&&on.V&&on.V.size?1:most;
   F.forEach((T,i)=>{ const run=i<n; if(run===T.V.run)return; T.V.run=run; run?T.V.play():T.V.stop(); }); }
 const hush=()=>KIN.forEach(T=>{if(T.V&&T.V.want)T.V.sound(false);});
 function show(i){ hush(); shown=i; KIN.forEach((T,k)=>{T.el.classList.toggle('on',k===i);T.el.classList.toggle('full',k===i&&pinned);}); pack(); caption(); govern(); }
@@ -1176,7 +1177,7 @@ function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3)return; cl
   if(!bag.length){bag=KIN.map((_,i)=>i).filter(i=>!KIN[i].contact&&!KIN[i].t.calm);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]];}}   // everyone gets a turn before anyone repeats
   const i=bag.pop(), T=KIN[i]; show(i);
   if(T.t.video&&!T.V){player(T);govern();} wander(T.t.video?(most<3?10000:7000):3000); },wait); }
-function pin(i){ pinned=true; clearTimeout(clock); show(i); if(KIN[i].t.video&&!KIN[i].V)player(KIN[i]); const V=KIN[i].V; if(V){V.want=true;loud=V;setTimeout(tell,60);setTimeout(()=>{if(pinned&&shown===i)V.ask();},6000);} }
+function pin(i){ pinned=true; clearTimeout(clock); show(i); if(KIN[i].t.video&&!KIN[i].V)player(KIN[i]); const V=KIN[i].V; if(V&&!KIN[i].t.link){V.want=true;loud=V;setTimeout(tell,60);setTimeout(()=>{if(pinned&&shown===i)V.ask();},6000);} }
 // sound, and films on a device that is saving power, only start inside a real tap
 let loud=null, visit=null; function tell(){ if(!OPEN)return; if(visit){const u=visit;visit=null;window.open(u,'_blank','noopener');return;} KIN.forEach(T=>{if(T.V&&T.V.run&&!T.V.on)T.V.play();}); if(loud){const V=loud;loud=null;V.sound(true);V.play();} }
 function release(){ pinned=false; show(-1); wander(2200); }
@@ -1197,7 +1198,7 @@ function openWork(i){
   const b=WK[i]; if(OPEN)return; fit(); clearTimeout(clock); pinned=false; shown=-1;
   OPEN={b,k:0,to:1,t:0,x:(b.x+WW/2)*PX,y:(cam+HH-b.y)*PX,full:false}; unzoom(); fill(b.w); burst.hidden=false; measure(); caption(); pack(true); outEl.hidden=true;
   KIN.forEach((T,k)=>{ const a=k*2.4; T.x=OPEN.x+Math.cos(a)*b.r*PX*.5; T.y=OPEN.y+Math.sin(a)*b.r*PX*.5; T.wait=.16+.5*k/KIN.length; });
-  if(!still_()){ const me=OPEN, films=KIN.filter(T=>T.t.video); const more=()=>{ if(OPEN!==me||!me.to)return; if(KIN.filter(T=>T.V).length>=most){setTimeout(more,1500);return;} const T=films.shift(); if(!T)return; if(!T.V)player(T); const t0=performance.now(), next=()=>{ if(OPEN!==me)return; if(T.V.on||performance.now()-t0>1800)more(); else setTimeout(next,120); }; setTimeout(next,350); }; setTimeout(more,1300); }
+  if(!still_()){ const me=OPEN, films=KIN.filter(T=>T.t.video); const more=()=>{ if(OPEN!==me||!me.to)return; if(KIN.filter(T=>T.V&&T.V.size).length>=most){setTimeout(more,1500);return;} const T=films.shift(); if(!T)return; if(!T.V)player(T); const t0=performance.now(), next=()=>{ if(OPEN!==me)return; if(T.V.on||performance.now()-t0>1800)more(); else setTimeout(next,120); }; setTimeout(next,350); }; setTimeout(more,1300); }
   backTo(true); stage.inert=true; cap.classList.add('on'); wander(b.w.items.some(t=>t.video)?7500:2600);
 }
 function shutWork(){ if(!OPEN||!OPEN.to)return; hush(); OPEN.to=0; OPEN.full=false; clearTimeout(clock); shown=-1; pinned=false; cap.classList.remove('on'); backTo(false); }
@@ -1226,7 +1227,7 @@ function stepBurst(dt,still){
       const fa=i===shown||(grab&&grab.T===a), fb=j===shown||(grab&&grab.T===b), wa=fa===fb?.5:fa?0:1, p=q*(late(a)||late(b)?.04:.35); a.x-=dx/d*p*wa;a.y-=dy/d*p*wa;b.x+=dx/d*p*(1-wa);b.y+=dy/d*p*(1-wa); }
   }
   if(o.to&&!still)for(const T of KIN)if(!(grab&&grab.T===T)&&o.t>1){ const m=T.r*1.06+4; T.x=Math.max(m,Math.min(W-m,T.x)); T.y=Math.min(H-capH-16-T.r,T.y); }
-  dtA=dtA*.97+dt*.03; if(o.t>2.5&&dtA>.0205&&o.t-(o.cut||0)>1.6){ o.cut=o.t; dtA=.0167; const now=KIN.filter(T=>T.V&&T.V.run).length;
+  dtA=dtA*.97+dt*.03; if(o.t>2.5&&dtA>.0205&&o.t-(o.cut||0)>1.6){ o.cut=o.t; dtA=.0167; const now=KIN.filter(T=>T.V&&T.V.size&&T.V.run).length;
     if(now>1&&!pinned){most=now-1;govern();} else if(dropD>1.5)dropD=1.5; else halfDrip=true; }
   drip(dt,W,H,tt,o);
   for(const T of KIN){ const want=Math.ceil(Math.max(T.R,T.r*.8)*2); if(!T.S||want>T.S*1.02||(T.r<T.R*1.08&&want<T.S*.6)){T.S=want;T.el.style.width=T.el.style.height=want+'px';if(T.V&&T.V.size)T.V.f.style.transform='translate(-50%,-50%) scale('+want/T.V.size+')';}
@@ -1240,7 +1241,7 @@ const bead=u=>{u-=Math.floor(u);const a=Math.min(1,u/.8),b=u>.86?(1-u)/.14:1;ret
 let dtA=.016, dropD=coarse.matches?1.5:2, halfDrip=false;
 const swell=u=>{u-=Math.floor(u);const a=u<.68?u/.68:(1-u)/.32;return a*a*(3-2*a);};
 function drip(dt,W,H,t,o){
-  if(halfDrip&&o.t>2&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
+  if(halfDrip&&o.t>2&&!grab&&KIN.every(T=>Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(T.vr)<14)&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
   g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), hue=HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G;
   const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-.6)/1.4))**1.6:H+40, len=200, run=y=>y/len-t*.5;
   for(const T of KIN)T.wet=false;
