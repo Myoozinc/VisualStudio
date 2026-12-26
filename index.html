@@ -280,6 +280,7 @@ const c=document.getElementById('c'), gl=c.getContext('webgl');
 const R=0.37, PI=Math.PI;
 
 const fs=`#extension GL_EXT_shader_texture_lod : enable
+#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 res;
 uniform float worldW;
@@ -365,6 +366,8 @@ float vs(vec2 q,float id){
   return max(d,letterD(q,id)-.07);   // only inside the letter's paint rim
 }
 // the see-through inside of the letter (positive inside); paint rims it by .07
+float DROP(float u){ float a=clamp((u-.085)/.60,0.,1.), h=clamp(u/.085,0.,1.); return sqrt(h*(2.-h))*pow(1.-a,2.4)*1.12; }   // round nose, then the tail thins out quickly
+float own(float x,float y){ return fract(x*.381+.02)*smoothstep(1.12,1.75,abs(y)); }   // away from the letters no two columns drip together
 float letterOpen(vec2 q,float id){return -letterD(q,id);}
 // one ring turned so its three bubbles lean along the flow (a = angle of the flow axis, pi/2 = upright)
 float ringD(vec2 p,vec2 c,float a,float dr,float tw,float rot,float li){
@@ -539,7 +542,12 @@ vec3 g3(vec3 a,vec3 b,vec3 c,float t){return mix(mix(a,b,clamp(t*2.,0.,1.)),c,cl
 float landY(){ return min(.36*poolT,.115); }   // how far in from the back edge the streams meet the water: its surface is seen from a little above
 vec3 poolC(vec2 wp,float pool,vec3 magG,vec3 blueG,vec3 yellowG,vec3 orangeG,vec3 purG){   // clear, glossy water; the paints dissolve in it and pass softly into one another
     float dep=max(0.,-pool);
-    float x=wp.x+(.035*sin(dep*8.-time*.45+wp.x*2.1)+.03*sin(wp.x*3.7+time*.31))*smoothstep(0.,.12,dep);
+    // the paint is carried by the water: slow currents fold it over itself, larger folds first, finer ones riding on them
+    vec2 a=vec2(wp.x,(dep-landY())*2.6*min(1.,.40/max(poolT,.01))); float far_=smoothstep(.02,.34,abs(a.y)+.25);
+    a+=far_*.170*sin(a.yx*vec2(4.6,3.7)+vec2(time*.34,-time*.27)+vec2(0.,1.7));
+    a+=far_*.075*sin(a.yx*vec2(9.7,8.3)+vec2(-time*.41,time*.36)+vec2(2.1,.4));
+    a+=far_*.042*sin(a.yx*vec2(19.,16.)+vec2(time*.52,-time*.47)+vec2(.7,3.2));
+    float veil=.5+.5*sin(a.x*11.+a.y*7.+1.6*sin(a.y*5.-time*.3)), thread=1.-abs(sin(a.x*8.3-a.y*12.+1.3*sin(a.x*4.1+time*.22)));   // thin places and gathered threads
     vec3 sum=vec3(0.), mir=vec3(0.); float all=0., slope=0., side=0., crest=0., pit=0., mirA=0., d0=landY();
     for(int i=0;i<6;i++){
       float am=plume[i].z; if(am<.003) continue;
@@ -559,19 +567,19 @@ vec3 poolC(vec2 wp,float pool,vec3 magG,vec3 blueG,vec3 yellowG,vec3 orangeG,vec
         float down=dep-d0, hw=mix(.034,.024,fall)*(1.-.35*smoothstep(0.,.12,down)), mx=X+.018*w+.006*sin(down*90.-time*5.*sign(plume[i].w)+fi);
         float m=am*(1.-smoothstep(hw*.55,hw*1.25,abs(mx)))*smoothstep(-.004,.010,down)*exp(-down/.085); mir+=pk*m; mirA+=m;
       }
-      float dx=x-plume[i].x, ro2=dx*dx+Yv*Yv*.30;
-      float k=am*(1.15*exp(-ro2/.014)+.60*smoothstep(-.01,.13,dep)*exp(-dx*dx/.36));
-      sum+=pk*pk*k; all+=k;   // mixed as light, so two colours never meet in a muddy line
+      vec2 c=vec2(a.x-plume[i].x,a.y); float near_=exp(-(c.x*c.x+c.y*c.y*.8)/.022), cloud=exp(-c.x*c.x/.165);   // thick where it goes in, then a cloud that opens out and thins
+      float k=am*(1.9*near_+cloud*smoothstep(-.30,.10,c.y)*(.40+.62*veil*veil+.30*thread*thread)+.12*exp(-c.x*c.x/.34));
+      sum+=pk*pk*k; all+=k;   // the folds of two paints slide into each other and turn into a third colour
     }
-    vec3 ink=sqrt(sum/max(all,1e-4)); float amt=1.-exp(-2.1*all), up=max(0.,poolT-dep);
+    vec3 ink=sqrt(sum/max(all,1e-4)); float amt=1.-exp(-1.75*all), up=max(0.,poolT-dep);
     // the strip is a rounded body of water: its skin curves over at the top and in again at the bottom, and slow ripples tilt it
     float rp=sin(wp.x*2.6+time*.50+1.2*sin(wp.x*1.1-time*.27)), rq=sin(wp.x*5.7-time*.66+1.4*rp+dep*9.), rs=sin(wp.x*3.9+time*.41-dep*14.);
     float ny=exp(-dep/.088)-.62*exp(-up/.045)+(.055*rq+.045*rp+.03*rs)+.09*slope, nx=.30*side+.22*cos(wp.x*5.7-time*.66+1.4*rp+dep*9.)+.12*cos(wp.x*2.6+time*.50);
     float curve=clamp(abs(ny),0.,1.); curve*=curve;
     // looked through: thin and clear in the middle, the tint gathers where the skin turns away, light comes out again low down
     vec3 clear=mix(mix(vec3(.955,.978,.996),vec3(.50,.69,.88),curve*.85),mix(vec3(.030,.040,.056),vec3(.15,.20,.27),curve),night);
-    vec3 pc=mix(clear,ink*mix(1.06,.80,curve),amt*mix(mix(.72,.66,night),1.,curve));
-    float glow=exp(-pow((up-.050-.012*rp)/.035,2.)); pc=mix(pc,mix(vec3(1.),min(ink*1.35,vec3(1.)),amt*mix(.55,.9,night)),glow*mix(.38,.30,night));
+    ink*=mix(1.05,.93,amt); vec3 pc=mix(clear,ink,amt*mix(.97,1.,curve));   // pigment, not light: where there is more of it, it is deeper and covers
+    float glow=exp(-pow((up-.050-.012*rp)/.035,2.)); pc=mix(pc,mix(vec3(1.),ink,mix(.30,.0,night)+.7*amt),glow*mix(.22,.10,night)*(1.-amt*.8));
     pc*=1.-mix(.20,0.,night)*smoothstep(.10,.38,ny)*(1.-smoothstep(.5,.8,ny));
     pc+=.05*nx*(1.-curve);
     // every ring has a side turned to the light and a side turned away from it
@@ -753,8 +761,9 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
     d=min(d,max(side2+.09*(1.-smoothstep(rs-.12,rs+.12,dm)),abs(cc.y)<.5?.02-sdfL((p-cc)*vec2(1.,lv),cc.x+2.):dm-.13));
   }
   { float legs=max(min(legsN,legsB),max(.372-length(p-vec2(cxn,-1.)),.372-length(p-vec2(cxn,1.)))); d=smin(d,legs,.04); }   // wide k = soft fluid necks, like the upright pour
-  float bdD=fract(p.y+flow*.8), bdU=fract(-p.y+flow*.8);
-  float bead=mix(smoothstep(0.,.16,bdU)*(1.-smoothstep(.16,.85,bdU)),smoothstep(0.,.16,bdD)*(1.-smoothstep(.16,.85,bdD)),kf);
+  float bdD=fract(p.y+flow*.8+own(cxn,p.y)), bdU=fract(-p.y+flow*.8+own(cxn,p.y));
+  float bdB=mix(smoothstep(0.,.16,bdU)*(1.-smoothstep(.16,.85,bdU)),smoothstep(0.,.16,bdD)*(1.-smoothstep(.16,.85,bdD)),kf);   // round the letters a soft swell, on the free streams a real drop
+  float bead=mix(bdB,mix(DROP(bdU),DROP(bdD),kf),smoothstep(1.15,1.5,abs(p.y)));
   p.y=ry; yflip=1.; vec2 pf=vec2(p.x,p.y*pathS.z);
   if(vy<0.&&abs(p.x+2.)<.2&&abs(p.y)<.52){   // rising pour: a soft stem joins the M's inner flow to the stream above (and below), no gap or flat end
     float tt, k=smoothstep(.5,.95,abs(swap)), st=segP(p,vec2(-2.,.12),vec2(-2.,.31),tt)-.0125;
@@ -764,7 +773,7 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   float th=9.;
   {   // paint is never switched off: every column carries lengths of it, each with a tip that falls and an end that drains after it
     float g=9., dx=p.x-cxn, ay=abs(p.y);
-    float w=mix(.012,.0105,smoothstep(1.3,1.75,ay))+.016*bead;
+    float w=mix(.012,.0105,smoothstep(1.3,1.75,ay))+.0185*bead;
     float ddx=abs(dx-.011*sin(ry*vy*3.1+flow*.7)*(1.-smoothstep(1.35,1.75,ay)));
     for(int i=0;i<5;i++){ if(abs(cxn-(float(i)-2.))<.5) for(int k=0;k<4;k++){
       vec4 S=slug[i*4+k];
@@ -850,7 +859,7 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
       float ang=acos(clamp(dot(qb/max(length(qb),1e-4),normalize(T-bub[i].xy)),-1.,1.));
       // paint runs round the outside as it does on the header spheres: heavy where the stream lands and where it gathers to leave,
       // and swollen by the same falling beads as the stream, so each drop is seen going down both sides
-      float uD=fract(p.y*dU+flow*.8), bs=smoothstep(0.,.3,uD)*(1.-smoothstep(.3,.95,uD));
+      float uD=fract(p.y*dU+flow*.8+own(xs,p.y)), bs=smoothstep(0.,.32,uD)*(1.-smoothstep(.32,.95,uD));
       float az=(3.14159-ang), hv=(.024+.004*W+.023*bs+.034*exp(-ang*ang*1.7)+.028*exp(-az*az*1.9))*clamp(pow(rb/.37,.3),.3,1.23);
       float ring=abs(dB-(hv-.013)*.5)-(hv+.013)*.5;
       ring=max(ring+max(cutF+.2,0.),cutF);      // the film grows from the side the stream comes from, and wears off from there too
@@ -877,6 +886,7 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
     }
     fallD=d; land=1.-smoothstep(d0-mix(.050,.004,nF),d0+mix(.010,.006,nF),-pool-.27*sqrt(max(0.,mix(.0064,.0009,nF)-nX*nX)));   // the neck has no edge at its foot: it is the water itself
      d=min(d,pool); }   // the streams widen into the pool, no edge between them
+  float dW=pool<8.?fallD:d;   // the paint itself, without the water it lands in
   float liquid=1.-smoothstep(-aa,aa,d+.0025); // a touch thinner everywhere
   // ink: deeper, muted, with uneven density that drifts along with the flow
   vec2 f=mix(p+vec2(0.,time*.25),p-vec2(time*.25*sign(swap),0.),swc);
@@ -911,6 +921,24 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   // side pour keeps its wash. upright: a still, soft watercolour tone that never travels
   float still=.5+.5*sin(p.y*2.9+1.7*sin(p.x*3.1))*sin(p.x*4.3+p.y*1.3);
   inkc=mix(inkc,vec3(1.),.12*mix(.6*still,pulse,sw));   // a light watercolour wash only, so the colours stay the site's own
+  {   // thick wet paint: it is round, so it has a lit side, a shaded side and a window running down it
+#ifdef GL_OES_standard_derivatives
+    vec2 G=vec2(dFdx(dW),dFdy(dW)); G/=max(length(G),1e-5);
+#else
+    vec2 G=vec2(sign(lx),0.);
+#endif
+    float e=max(0.,-dW-.0025), k=1.-clamp(e/.021,0.,1.); k*=k;
+    float hw=abs(lx)+e, tx=clamp(lx/max(hw,.004),-1.,1.);          // across a stream the roundness is known exactly
+    float gapB=9.; for(int i=0;i<12;i++) if(bub[i].z>.03) gapB=min(gapB,length(p-bub[i].xy)-bub[i].z);
+    float str=(1.-smoothstep(.034,.060,hw))*(1.-sw)*smoothstep(.02,.07,gapB)*smoothstep(1.36,1.46,abs(p.y));
+    vec2 n=mix(G*k,vec2(tx*abs(tx)*.55+tx*.45,0.),str); n+=vec2(0.,G.y*k*.8)*str; float nn=min(dot(n,n),.98); vec3 N=vec3(n,sqrt(1.-nn));
+    float lam=dot(N,normalize(vec3(-.50,.52,.69)));
+    inkc*=mix(1.,.66+.50*lam,.92);
+    float fat=smoothstep(.010,.026,hw), win=exp(-pow((tx+.36)/mix(.15,.20,fat),2.))*mix(.26,.80,fat)*str;     // brighter on a full drop than on a thread
+    float gls=smoothstep(.90,.975,dot(N,normalize(vec3(-.42,.50,.76))))*smoothstep(.08,.30,sqrt(nn))*(1.-str)*.62*mix(.22,1.,smoothstep(1.30,1.48,abs(p.y)));
+    float rimL=pow(clamp(dot(n,vec2(.62,-.62)),0.,1.),2.)*.20;                                             // a little light comes back from below
+    inkc=mix(inkc,vec3(1.),clamp(win+gls,0.,.85)); inkc+=inkc*rimL;
+  }
   if(pool<aa*2.){ float st=(1.-smoothstep(-aa,aa,fallD+.0025))*land;   // the stream stands in front of the water
     inkc=mix(poolC(wp,pool,magG,blueG,yellowG,orangeG,purG),inkc,st); }
   // clear glass spheres, barely there
@@ -1370,18 +1398,18 @@ function stepBurst(dt,still){
 // the paint: one stream per column, straight down. what it touches gets a film that runs round it and drips on; the rest stays clean glass
 const HUE={orange:['#d9531c','#ff7f35'],pink:['#cf5c94','#f78cc4'],brown:['#94604d','#cb9580'],green:['#5f9440','#a0d070'],blue:['#123096','#3a66ea']};
 const drops=document.getElementById('drops'), dx2=drops.getContext('2d');
-const bead=u=>{u-=Math.floor(u);const a=Math.min(1,u/.8),b=u>.86?(1-u)/.14:1;return a*a*(3-2*a)*b*b*(3-2*b);};
+const bead=u=>{u-=Math.floor(u);const a=Math.min(1,u/.915),h=u>.915?(1-u)/.085:1;return Math.sqrt(Math.max(0,h*(2-h)))*Math.max(0,(a-.34)/.66)**2.4;};   // round nose, thin tail
 let dtA=.016, dropD=coarse.matches?1.5:2, halfDrip=false;
 const swell=u=>{u-=Math.floor(u);const a=u<.68?u/.68:(1-u)/.32;return a*a*(3-2*a);};
 function drip(dt,W,H,t,o){
   if(halfDrip&&o.t>2&&!grab&&KIN.every(T=>Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(T.vr)<14)&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
   g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G;
   const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-POP-.10)/1.3))**1.6:H+40, len=200, run=y=>y/len-t*.5;
-  for(const T of KIN)T.wet=false;
+  for(const T of KIN)T.wet=false; const lines=[];
   LANES.forEach((x,k)=>{
     const S=KIN.filter(T=>T.r>8&&Math.abs(T.x-x)<T.r*.8).map(T=>({T,h:Math.sqrt(T.r*T.r-(T.x-x)**2)})).sort((a,b)=>a.T.y-b.T.y);
     let y=-20, up=null; for(const q of [...S,null]){ const end=q?q.T.y-q.h:H+20, stop=Math.min(end,front);
-      if(stop>y+1){ const n=Math.max(3,Math.ceil((stop-y)/5)), wd=v=>1.5+2.9*bead(run(v)+k*.37);
+      if(stop>y+1){ const n=Math.max(3,Math.ceil((stop-y)/3)), wd=v=>1.5+3.7*bead(run(v)+k*.37); lines.push([x,y,stop,wd]);
         g.beginPath(); for(let i=0;i<=n;i++){const v=y+(stop-y)*i/n;g.lineTo(x-wd(v),v);} for(let i=n;i>=0;i--){const v=y+(stop-y)*i/n;g.lineTo(x+wd(v),v);} g.fill();
         if(!q||front<end){g.beginPath();g.arc(x,stop,Math.max(3.2,wd(stop)),0,7);g.fill();}
         const L=end-y; if(up)foot(g,up.T,x,1,L); if(q&&front>=end)foot(g,q.T,x,-1,L); }
@@ -1390,6 +1418,11 @@ function drip(dt,W,H,t,o){
   for(const T of KIN){ T.film=Math.max(0,Math.min(1,(T.film||0)+(T.wet&&o.to?dt/.5:-dt/.9))); if(T.film<=0||T.r<3)continue;
     const base=Math.min(7,2+T.r*.045), a0=Math.asin(Math.max(-1,Math.min(1,(T.lx0-T.x)/T.r))), y0=T.y-T.r, n=Math.max(36,Math.ceil(T.r*.9));   // it lands at a0 and runs down both sides
     g.beginPath(); for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, d=Math.abs(Math.atan2(Math.sin(a-a0),Math.cos(a-a0))), run2=run(y0+d*T.r*.9)+T.k*.37, reach=Math.max(0,Math.min(1,(T.film*3.9-d)/.7)), th=(base+base*.7*swell(run2))*reach-(1-reach)*2; g.lineTo(T.x+Math.sin(a)*(T.r+th),T.y-Math.cos(a)*(T.r+th)); } g.fill(); }
+  g.globalCompositeOperation='source-atop'; g.lineCap='round';   // light on the wet paint: a shaded side, and a window that swells with every drop
+  const stripe=(x,a,b,wd,at,wide,col)=>{ const n=Math.max(3,Math.ceil((b-a)/3)); g.fillStyle=col; g.beginPath(); for(let i=0;i<=n;i++){const v=a+(b-a)*i/n,q=wd(v);g.lineTo(x+(at-wide)*q,v);} for(let i=n;i>=0;i--){const v=a+(b-a)*i/n,q=wd(v);g.lineTo(x+(at+wide)*q,v);} g.fill(); };
+  for(const [x,a,b,wd] of lines){ const p=a+9,q=b-9; if(q-p<8)continue; const ease=v=>Math.min(1,Math.min(v-p,q-v)/16+.02); stripe(x,p,q,v=>wd(v)*ease(v),.78,.30,'#00000026'); stripe(x,p,q,v=>Math.max(0,wd(v)-1.1)*ease(v),-.42,.20,'#ffffffb0'); }
+  for(const T of KIN)if(T.film>.6&&T.r>12){ const w=Math.min(3,1+T.r*.012), q=T.r+Math.min(7,2+T.r*.045)*.85, f=(T.film-.6)/.4, arc=(a,b,col,al,wide,rad)=>{ const x0=T.x+Math.cos(a)*rad,y0=T.y+Math.sin(a)*rad,x1=T.x+Math.cos(b)*rad,y1=T.y+Math.sin(b)*rad,m=g.createLinearGradient(x0,y0,x1,y1); m.addColorStop(0,col+',0)');m.addColorStop(.5,col+','+al*f+')');m.addColorStop(1,col+',0)'); g.strokeStyle=m;g.lineWidth=wide;g.beginPath();g.arc(T.x,T.y,rad,a,b);g.stroke(); };
+    arc(-.97*Math.PI,-.56*Math.PI,'rgba(255,255,255',.75,w,q); arc(-.02*Math.PI,.60*Math.PI,'rgba(0,0,0',.16,w*2.2,q+w*.6); }
   g.globalCompositeOperation='destination-out'; g.beginPath(); for(const T of KIN)if(T.r>3){g.moveTo(T.x+T.r*.985,T.y);g.arc(T.x,T.y,T.r*.985,0,7);} g.fill(); g.globalCompositeOperation='source-over';   // never inside the glass
 }
 function foot(g,T,x,dir,L){ const r=T.r+Math.min(7,2+T.r*.045)*.8*(T.film||0), on=q=>T.y+dir*Math.sqrt(Math.max(0,r*r-(q-T.x)**2)), h=Math.min(20,L*.45,r*.5), y=on(x)+dir*h, W=Math.min(16,r*.4), l=Math.min(W,(x-T.x+r)*.6), e=Math.min(W,(T.x+r-x)*.6);
@@ -1594,7 +1627,7 @@ addEventListener('keydown',e=>{ if(OPEN||sheet.open||svc.open)return;
   else if(e.key==='ArrowDown'&&scrollY<=1&&(goal!==0||flipGoal<0)){e.preventDefault();goal=0;flipGoal=1;} });
 if(!gl){document.getElementById('msg').textContent='This animation needs WebGL, which this browser has turned off.';}
 else{
-  gl.getExtension('EXT_shader_texture_lod');
+  gl.getExtension('EXT_shader_texture_lod');gl.getExtension('OES_standard_derivatives');
   const prog=gl.createProgram(), locs={}, find=gl.getUniformLocation.bind(gl); gl.getUniformLocation=(p,n)=>n in locs?locs[n]:(locs[n]=find(p,n));   // looked up once, not every frame
   let sharp=0, floor=1, slow=0, prevT=0;
   [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]].forEach(([t,src])=>{
