@@ -107,6 +107,7 @@ html{touch-action:manipulation}.stage{position:fixed;inset:0;overflow:hidden;wil
 .bb.on{z-index:3}.bb.contact{z-index:4}
 .lens{position:absolute;inset:0;z-index:1;border-radius:50%;overflow:hidden}
 .lens.whole{overflow:visible;border-radius:0}
+.book>.lens.whole{overflow:hidden;border-radius:50%;perspective:400cqw}.book .lens>img{backface-visibility:hidden}
 .lens>img,.lens>.live{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;border:0;pointer-events:none;object-fit:cover}
 .lens>.live{width:182%;height:200%;will-change:transform;opacity:0;transition:opacity .6s}.lens>.live.seen,.lens>.live.ask{opacity:1}
 .lens>video.live{width:102%;height:102%}.lens:has(>.ask)~.gl{display:none}.lens>.ask{pointer-events:auto}
@@ -239,6 +240,7 @@ html{scroll-behavior:auto}
    image  picture file or address      video  YouTube, Vimeo or .mp4 address      link  address of the website
    max    how much it may grow, 1 = all the way (1 if left out)      calm  true = never picked by the random zoom
    from   second at which the clip starts inside its bubble (40 if left out)
+   pages  a book: its pictures in order, [file, width/height, size if smaller]. its bubble turns and shows them one after another
    shape  width/height of the pieces that do not say it (a)      cut = pictures without background: always shown whole                                                   */
 const INSTAGRAM='https://www.instagram.com/myooz.inc_visualstudio?fqnt=dXp1d2QzamllMW95';
 const SETS=[
@@ -251,45 +253,14 @@ const SETS=[
     {title:'Joss — Mi locura',image:'',video:'https://www.youtube.com/watch?v=1bHw201em-A'},
     {title:'P.O.N.C — En Órbita',image:'',video:'https://www.youtube.com/watch?v=OLPKCbCmMLs'}]},
   {color:'brown',name:'Book illustrations', shape:4/5, cut:true, items:[
-    {"title": "Los seis hurones mágicos", "a": 0.7919, "image": "./liquid/books/01.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.7872, "image": "./liquid/books/02.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.986, "image": "./liquid/books/03.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.6442, "image": "./liquid/books/04.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.6744, "image": "./liquid/books/05.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.2181, "image": "./liquid/books/06.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.6512, "image": "./liquid/books/07.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.7628, "image": "./liquid/books/08.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.071, "image": "./liquid/books/09.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.2321, "image": "./liquid/books/10.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.9395, "image": "./liquid/books/11.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.7174, "image": "./liquid/books/12.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.1829, "image": "./liquid/books/13.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.6849, "image": "./liquid/books/14.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.544, "image": "./liquid/books/15.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.3375, "image": "./liquid/books/16.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.0, "image": "./liquid/books/17.webp"},
-    {"title": "Los seis hurones mágicos", "a": 0.9593, "image": "./liquid/books/18.webp"},
-    {"title": "Los seis hurones mágicos", "a": 1.5523, "image": "./liquid/books/19.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.9477, "image": "./liquid/books/20.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.1829, "image": "./liquid/books/21.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.664, "image": "./liquid/books/22.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/23.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.1846, "image": "./liquid/books/24.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.7186, "image": "./liquid/books/25.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.8837, "image": "./liquid/books/26.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.1928, "image": "./liquid/books/27.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.079, "image": "./liquid/books/28.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.6674, "image": "./liquid/books/29.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.6535, "image": "./liquid/books/30.webp", "max": 0.5, "calm": true},
-    {"title": "Los seis hurones mágicos 2", "a": 1.0, "image": "./liquid/books/31.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.1846, "image": "./liquid/books/32.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.9477, "image": "./liquid/books/33.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/34.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.1829, "image": "./liquid/books/35.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.3375, "image": "./liquid/books/36.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/37.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.3804, "image": "./liquid/books/38.webp"},
-    {"title": "Los seis hurones mágicos 2", "a": 1.5552, "image": "./liquid/books/39.webp"}]},
+    {title:'Los seis hurones mágicos', pages:[
+      ['01',0.7919], ['03',0.986], ['04',0.6442], ['05',0.6744], ['06',1.2181], ['07',0.6512], ['08',0.7628],
+      ['09',1.071], ['10',1.2321], ['11',0.9395], ['12',0.7174], ['13',1.1829], ['14',0.6849], ['15',1.544],
+      ['16',1.3375], ['17',1.0], ['18',0.9593], ['19',1.5523]]},
+    {title:'Los seis hurones mágicos 2', pages:[
+      ['02',0.7872], ['20',0.9477], ['21',1.1829], ['22',0.664], ['23',0.6465], ['24',1.1846], ['25',0.7186],
+      ['26',0.8837], ['27',1.1928], ['28',1.079], ['29',0.6674], ['30',0.6535,.62], ['31',1.0], ['32',1.1846],
+      ['33',0.9477], ['34',0.6465], ['35',1.1829], ['36',1.3375], ['37',0.6465], ['38',1.3804], ['39',1.5552]]}]},
   {color:'pink', name:'Web design',         shape:1, items:[
     {title:'MYOOZ InC',image:'./liquid/web/inc.webp',video:'./liquid/web/inc.mp4',from:0,link:'https://www.myoozinc.com/'},
     {title:'MYOOZ Labs',image:'./liquid/web/labs.webp',video:'./liquid/web/labs.mp4',from:0,link:'https://www.myoozinc.com/labs/'},
@@ -297,6 +268,7 @@ const SETS=[
   {color:'blue', name:'Cover art',          shape:1,     items:[]}
 ];   // green is kept for the educational work: nothing hangs there yet
 /* ============================================================ */
+for(const w of SETS)for(const t of w.items)if(t.pages)t.pages=t.pages.map(([n,a,s=1])=>({image:'./liquid/books/'+n+'.webp',a,s}));
 const WORDS={
   es:{dark:"Versión oscura",light:"Versión clara",lang:"Idioma",sets:[["Videoclips"], ["Ilustraciones", "de libros"], ["Diseño", "web"], ["Portadas"]],drag:"clic y arrastra",contact:"Contacto",close:"Cerrar",f_h:"Contrata un servicio",f_service:"Servicio",f_other:"A cotizar",f_name:"Tu nombre",f_text:"Cuéntanos tu proyecto",f_send:"Enviar por correo",copymsg:"Copiar mensaje",sent:"Tu correo se abre con el mensaje listo: solo tienes que enviarlo. Si no se abrió, copia el mensaje y escríbenos a ",swipe:'desliza',tap:'Doble toque para abrir',soon:'Muy pronto',visit:'Visitar web',copy:'Copiar enlace',copied:'Copiado',denied:'No permitido',sms:'Mensajes'},
   en:{dark:"Dark version",light:"Light version",lang:"Language",sets:[["Videoclips"], ["Book", "illustrations"], ["Web", "design"], ["Cover art"]],drag:"click and drag",contact:"Contact",close:"Close",f_h:"Order a service",f_service:"Service",f_other:"Ask for a quote",f_name:"Your name",f_text:"Tell us about your project",f_send:"Send by email",copymsg:"Copy message",sent:"Your email app opens with the message ready: you only have to send it. If it did not open, copy the message and write to ",swipe:'swipe',tap:'Double tap to open',soon:'Coming soon',visit:'Visit website',copy:'Copy link',copied:'Copied',denied:'Not allowed',sms:'Messages'},
@@ -1171,15 +1143,25 @@ function player(T){
 const poster=t=>{const m=t.video&&t.video.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return t.image||(m?'https://i.ytimg.com/vi/'+m[1]+'/maxresdefault.jpg':'');};
 const list=w=>w.items.length?w.items:[{title:UI().soon,soon:true}], still_=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const warm=[]; setTimeout(async()=>{ for(const u of ['balloon','gloss']){const m=$('img');m.src='./liquid/'+u+'.webp';warm.push(m);if(m.decode)await m.decode().catch(()=>{});}
-  for(const w of SETS)for(const t of list(w)){ if(OPEN)await new Promise(r=>setTimeout(r,1500)); if(t.im)continue; if(t.image){t.im=$('img');t.im.src=t.image;if(t.im.decode)await t.im.decode().catch(()=>{});} else if(t.video){const m=$('img');m.src=poster(t);warm.push(m);} } },900);
+  for(const w of SETS)for(const t of list(w).flatMap(t=>t.pages||[t])){ if(OPEN)await new Promise(r=>setTimeout(r,1500)); if(t.im)continue; if(t.image){t.im=$('img');t.im.src=t.image;if(t.im.decode)await t.im.decode().catch(()=>{});} else if(t.video){const m=$('img');m.src=poster(t);warm.push(m);} } },900);
+const leaf=(t,p)=>{ const g=t.pages[p]; if(!g.im){g.im=$('img');g.im.src=g.image;} g.im.alt='';g.im.draggable=false; g.im.getAnimations?.().forEach(m=>m.cancel()); t.p=p;t.im=g.im;t.image=g.image;t.a=g.a;t.s=g.s; return g.im; };
+// a book: the balloon turns on itself, its picture goes round the side and the next one comes into view
+function turn(T,d,wait=3.2){
+  if(T.busy||!OPEN)return; const t=T.t, me=OPEN, n=t.pages.length, p=(t.p+d+n)%n, g=t.pages[p]; if(!g.im){g.im=$('img');g.im.src=g.image;} T.busy=true;
+  const go=()=>{ if(OPEN!==me){T.busy=false;return;} const old=t.im, im=leaf(t,p); T.a=t.a; T.key=null; T.lens.append(im); T.next=OPEN.t+wait+1; t.pages[(p+d+n)%n].im||(t.pages[(p+d+n)%n].im=Object.assign($('img'),{src:t.pages[(p+d+n)%n].image})); if(KIN[shown]===T)caption();
+    const done=()=>{ if(old!==t.im)old.remove(); T.busy=false; }; if(still_()||!im.animate){done();return;}
+    const r=T.S*.5, at=(q)=>({transform:'translate(-50%,-50%) translateZ('+(-r)+'px) rotateY('+q+'deg) translateZ('+r+'px)',opacity:Math.max(0,Math.min(1,(84-Math.abs(q))/26))}), run=(el,a,b)=>{ const k=[]; for(let i=0;i<=20;i++){const u=i/20,e=u*u*(3-2*u);k.push(at(a+(b-a)*e));} return el.animate(k,{duration:1150,easing:'linear',fill:'both'}); };
+    run(old,0,-84*d); const m=run(im,84*d,0); m.onfinish=()=>{m.oncancel=null;done();m.cancel();}; m.oncancel=()=>{T.busy=false;}; };
+  if(g.im.decode)g.im.decode().then(go,go); else go();
+}
 function fill(w){
-  bag=[]; KIN=list(w).map((t,i)=>{
+  bag=[]; KIN=list(w).map((t,i)=>{ if(t.pages)leaf(t,0);
     const el=$('div','bb'+(t.soon?' word':'')), a=t.a||w.shape||1, T={t,el,a,i,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:.86+.28*((i*7+3)%11)/10}; el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label',t.title+' '+(i+1));
     const lens=T.lens=$('div','lens'); el.append(lens); const src=poster(t); if(src){ const im=t.im||(t.im=$('img')); im.alt='';im.draggable=false; const yt=!t.image;
       const plain=()=>{ if(yt&&/maxres/.test(im.src)){im.src=src.replace('maxresdefault','hqdefault');im.style.transform='translate(-50%,-50%) scale(1.37)';}   // the small cover comes with black bars above and below: they stay outside
          else if(im.isConnected){const n=$('span','ph');n.textContent=t.title;im.replaceWith(n);} };
       im.onerror=plain; im.onload=()=>{if(yt&&im.naturalWidth<=120)plain();}; if(im.getAttribute('src')!==src)im.src=src;
-      lens.append(im); T.cut=w.cut; if(w.cut)el.classList.add('art'); }
+      lens.append(im); T.cut=w.cut; if(w.cut)el.classList.add('art'); if(t.pages){el.classList.add('book');T.z=1;T.next=2.4+i*1.5;} }
     else { const n=$('span','ph'); n.textContent=t.title; if(t.soon)n.dataset.ui='soon'; el.append(n); }
     if(t.video&&!t.link)el.append($('span','play','<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'));
     return T; });
@@ -1199,10 +1181,10 @@ function pack(first){ if(!OPEN)return; capH=cap.offsetHeight||60; const key=[OPE
 function arrange(first,tight){
   if(!OPEN)return 0; const W=VW, H=VH, top=barEl.getBoundingClientRect().bottom+10, bot=H-capH-22, w=W-20, h=bot-top, m=Math.min(w,h), n=KIN.length;
   const big=KIN[shown], bz=big?(big.t.max||1)*(pinned?.47:.33)*m:0;
-  const area=Math.max(w*h*.1,w*h-Math.PI*(bz*1.12)**2), sum=KIN.reduce((s,T)=>s+(T===big?0:T.z*T.z),0), u=Math.min(Math.sqrt((big?.46:.52)*area/(Math.PI*Math.max(1,sum))),m*(n<4?.27:.235))*tight;
+  const area=Math.max(w*h*.1,w*h-Math.PI*(bz*1.12)**2), sum=KIN.reduce((s,T)=>s+(T===big?0:T.z*T.z),0), u=Math.min(Math.sqrt((big?.46:.52)*area/(Math.PI*Math.max(1,sum))),m*(KIN[0].t.pages?.36:n<4?.27:.235))*tight;
   if(first){ let best=0; for(let q=1;q<=n;q++){const v=Math.min(w/q*.6,h/Math.ceil(n/q)*.46); if(v>best){best=v;C=q;}} LANES=Array.from({length:C},(_,k)=>10+w*(k+.5)/C); }
   const rows=Math.ceil(n/C);
-  KIN.forEach((T,i)=>{ T.R=T===big?bz:T.contact?Math.max(u*(n>12?1.35:1),Math.min(42,m*.13)):u*T.z;
+  KIN.forEach((T,i)=>{ T.R=T===big?bz:T.contact?Math.max(u*(n>12?1.35:KIN[0].t.pages?.55:1),Math.min(42,m*.13)):u*T.z;
     if(first){ const j=i%C, k=Math.floor(i/C), last=n-k*C<C, odd=j%2; T.lx=10+w*((last?Math.round((j+.5)*C/(n-k*C)-.5):j)+.5)/C; T.hx=T.lx; T.hy=top+h*(rows===1?(odd?.68:.32):(k+(odd?.74:.26))/rows); }
     T.tx=T.hx;T.ty=T.hy; });
   if(big){big.tx=W/2;big.ty=(top+bot)/2;}
@@ -1221,7 +1203,7 @@ function govern(){ if(!OPEN)return; const on=KIN[shown], F=KIN.filter(T=>T.V&&T.
   F.forEach((T,i)=>{ const run=i<n; if(run===T.V.run)return; T.V.run=run; run?T.V.play():T.V.stop(); }); }
 const hush=()=>KIN.forEach(T=>{if(T.V&&T.V.want)T.V.sound(false);});
 function show(i){ hush(); shown=i; KIN.forEach((T,k)=>{T.el.classList.toggle('on',k===i);T.el.classList.toggle('full',k===i&&pinned);}); pack(); caption(); govern(); }
-function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3)return; clock=setTimeout(()=>{ if(!OPEN||!OPEN.to||pinned)return;
+function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3||KIN[0].t.pages)return; clock=setTimeout(()=>{ if(!OPEN||!OPEN.to||pinned)return;
   if(document.hidden||grab||svc.open){wander(1000);return;}
   if(shown>=0){show(-1);wander(1300);return;}
   if(!bag.length){bag=KIN.map((_,i)=>i).filter(i=>!KIN[i].contact&&!KIN[i].t.calm);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]];}}   // everyone gets a turn before anyone repeats
@@ -1234,13 +1216,13 @@ function release(){ pinned=false; show(-1); wander(2200); }
 let pokeT=0, pokeK=null;
 function poke(T){ const n=performance.now(); if(pokeK===T&&n-pokeT<600)return; pokeK=T;pokeT=n;   // two quick taps are one
   if(T.contact){openServices(OPEN&&OPEN.b.w.name);return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ if(T.t.link)visit=T.t.link; else release(); return; } pin(T.i); }
-function caption(){ if(!OPEN)return; const T=KIN[shown]; capT.textContent=T?T.t.title:named(OPEN.b.w); const u=T&&(T.t.link||T.t.video); outEl.hidden=!u; if(u)outEl.href=u; prev.hidden=next_.hidden=KIN.length<3; }
-function slide(d){ const n=KIN.length-1; if(OPEN&&OPEN.to&&n>1)pin(((shown<0?(d>0?-1:0):shown)+d+n)%n); }
+function caption(){ if(!OPEN)return; const T=KIN[shown]; capT.textContent=T?T.t.title+(T.t.pages?' · '+(T.t.p+1)+'/'+T.t.pages.length:''):named(OPEN.b.w); const u=T&&(T.t.link||T.t.video); outEl.hidden=!u; if(u)outEl.href=u; prev.hidden=next_.hidden=KIN.length<3; }
+function slide(d){ const B=pinned&&KIN[shown]; if(B&&B.t.pages){turn(B,d,7);return;} const n=KIN.length-1; if(OPEN&&OPEN.to&&n>1)pin(((shown<0?(d>0?-1:0):shown)+d+n)%n); }
 prev.onclick=()=>slide(-1); next_.onclick=()=>slide(1);
 let grab=null;
 pool.addEventListener('pointerdown',e=>{ if(e.button>0||!OPEN||!OPEN.to||OPEN.t<.7||(grab&&!e.isPrimary))return; const el=e.target.closest('.bb'), T=el&&KIN.find(q=>q.el===el); grab={T,x:e.clientX,y:e.clientY,moved:false,ox:T?e.clientX-T.x:0,oy:T?e.clientY-T.y:0}; if(T)try{pool.setPointerCapture(e.pointerId);}catch(_){} });
 pool.addEventListener('pointermove',e=>{ if(!grab)return; if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)>8)grab.moved=true; grab.px=e.clientX;grab.py=e.clientY; });
-pool.addEventListener('pointerup',()=>{ const g=grab; grab=null; if(!g||g.moved)return; if(g.T)poke(g.T); else if(shown>=0&&pinned)release(); else shutWork(); });
+pool.addEventListener('pointerup',()=>{ const g=grab; grab=null; if(g&&g.moved&&g.T&&g.T.t.pages&&Math.abs(g.px-g.x)>36&&Math.abs(g.px-g.x)>1.3*Math.abs(g.py-g.y)){turn(g.T,g.px<g.x?1:-1,7);return;} if(!g||g.moved)return; if(g.T)poke(g.T); else if(shown>=0&&pinned)release(); else shutWork(); });
 pool.addEventListener('touchend',e=>{ if(e.cancelable)e.preventDefault(); tell(); },{passive:false}); pool.addEventListener('click',tell);
 pool.addEventListener('pointercancel',()=>{grab=null;});
 addEventListener('resize',()=>{ if(OPEN&&measure())pack(true); });
@@ -1280,9 +1262,10 @@ function stepBurst(dt,still){
   dtA=dtA*.97+dt*.03; if(o.t>2.5&&dtA>.0205&&o.t-(o.cut||0)>1.6){ o.cut=o.t; dtA=.0167; const now=KIN.filter(T=>T.V&&T.V.size&&T.V.run).length;
     if(now>1&&!pinned){most=now-1;govern();} else if(dropD>1.5)dropD=1.5; else halfDrip=true; }
   drip(dt,W,H,tt,o);
+  if(o.to&&!still&&!grab&&!document.hidden)for(const T of KIN)if(T.next&&o.t>T.next&&!T.busy)turn(T,1);
   for(const T of KIN){ const want=Math.ceil(Math.max(T.R,T.r*.8)*2); if(!T.S||want>T.S*1.02||(T.r<T.R*1.08&&want<T.S*.6)){T.S=want;T.el.style.width=T.el.style.height=want+'px';if(T.V&&T.V.size)T.V.f.style.transform='translate(-50%,-50%) scale('+want/T.V.size+')';}
     const z=T.r*2/T.S; T.el.style.transform='translate('+(T.x-T.S/2)+'px,'+(T.y-T.S/2)+'px) scale('+Math.max(z,.001)+')'; const vis=T.r>=1; if(T.vis!==vis){T.vis=vis;T.el.style.visibility=vis?'visible':'hidden';}
-    const im=T.t.im; if(im&&im.parentNode===T.lens){ const inside=T.cut||(!T.t.video&&!T.t.link&&T.el.classList.contains('full')), q=Math.sqrt(1+T.a*T.a), iw=inside?.8*T.a/q:1, ih=inside?.8/q:1, key=iw+','+ih; if(T.key!==key){T.key=key;T.lens.classList.toggle('whole',inside);im.style.width=iw*100+'%';im.style.height=ih*100+'%';} } }
+    const im=T.t.im; if(im&&im.parentNode===T.lens){ const inside=T.cut||(!T.t.video&&!T.t.link&&T.el.classList.contains('full')), q=Math.sqrt(1+T.a*T.a), fs=(T.t.pages?.93:.8)*(T.t.s||1), iw=inside?fs*T.a/q:1, ih=inside?fs/q:1, key=iw+','+ih; if(T.key!==key){T.key=key;T.lens.classList.toggle('whole',inside);im.style.width=iw*100+'%';im.style.height=ih*100+'%';} } }
 }
 // the paint: one stream per column, straight down. what it touches gets a film that runs round it and drips on; the rest stays clean glass
 const HUE={orange:['#d9531c','#ff7f35'],pink:['#cf5c94','#f78cc4'],brown:['#94604d','#cb9580'],green:['#5f9440','#a0d070'],blue:['#123096','#3a66ea']};
@@ -1546,17 +1529,17 @@ else{
     const S=512,k=document.createElement('canvas');k.width=S*4;k.height=S*2;const x=k.getContext('2d');x.lineCap=x.lineJoin='round';
     const cell=(i,f)=>{x.save();x.translate((i%4+.5)*S,(Math.floor(i/4)+.5)*S);x.fillStyle=x.strokeStyle='#161616';f();x.restore();};
     const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();};
-    const O='#ff6a26', dot=(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,7);x.fill();};
+    const O='#ff6a26', Hu={blue:'#2f5eed',brown:'#bd6a4c',pink:'#f0539e',green:'#6cab43'}, dot=(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,7);x.fill();};
     cell(0,()=>{x.lineWidth=27;rr(-108,-108,216,216,64);x.stroke();x.beginPath();x.arc(0,0,51,0,7);x.stroke();x.fillStyle=O;dot(62,-62,17);});
     cell(1,()=>{x.lineWidth=27;x.beginPath();x.moveTo(-60,-22);x.lineTo(-92,-22);x.lineTo(-92,112);x.lineTo(92,112);x.lineTo(92,-22);x.lineTo(60,-22);x.stroke();x.strokeStyle=O;x.beginPath();x.moveTo(0,42);x.lineTo(0,-122);x.moveTo(-50,-74);x.lineTo(0,-124);x.lineTo(50,-74);x.stroke();});
-    const G=[
-      ()=>{x.lineWidth=22;x.beginPath();x.moveTo(-36,-50);x.lineTo(50,0);x.lineTo(-36,50);x.closePath();x.fill();x.stroke();},
-      ()=>{x.lineWidth=15;rr(-46,-62,92,124,10);x.stroke();x.beginPath();x.moveTo(-22,-62);x.lineTo(-22,62);x.stroke();},
-      ()=>{x.lineWidth=15;rr(-80,-56,160,112,18);x.stroke();x.beginPath();x.moveTo(-80,-22);x.lineTo(80,-22);x.stroke();},
-      ()=>{dot(0,0,64);x.fillStyle='#fff';dot(0,0,22);x.fillStyle='#161616';dot(0,0,8);},
+    let H=O; const G=[
+      ()=>{x.lineWidth=22;x.beginPath();x.moveTo(-36,-50);x.lineTo(50,0);x.lineTo(-36,50);x.closePath();x.fillStyle=x.strokeStyle=H;x.fill();x.stroke();},
+      ()=>{x.lineWidth=15;x.fillStyle=H;x.fillRect(-14,-60,60,120);rr(-46,-62,92,124,10);x.stroke();x.beginPath();x.moveTo(-14,-62);x.lineTo(-14,62);x.stroke();},
+      ()=>{x.lineWidth=15;x.save();rr(-80,-56,160,112,18);x.clip();x.fillStyle=H;x.fillRect(-80,-56,160,38);x.restore();rr(-80,-56,160,112,18);x.stroke();x.beginPath();x.moveTo(-80,-14);x.lineTo(80,-14);x.stroke();},
+      ()=>{x.fillStyle=H;dot(0,0,64);x.fillStyle='#fff';dot(0,0,22);x.fillStyle='#161616';dot(0,0,8);},
       ()=>{x.lineWidth=15;x.beginPath();x.moveTo(-56,56);x.lineTo(-46,16);x.lineTo(34,-64);x.lineTo(64,-34);x.lineTo(-16,46);x.closePath();x.stroke();x.beginPath();x.moveTo(12,-42);x.lineTo(42,-12);x.stroke();}];
     SETS.forEach((w,i)=>{ if(i>4)return; cell(i+2,()=>{
-      const L=label(w), two=L.length>1; x.save();x.translate(0,two?-86:-54);G[i]();x.restore();
+      H=Hu[w.color]||O; const L=label(w), two=L.length>1; x.save();x.translate(0,two?-86:-54);G[i]();x.restore();
       x.textAlign='center';x.textBaseline='middle'; let z=two?76:78; const F=()=>x.font='800 '+z+'px "Avenir Next","Futura","Montserrat","Segoe UI",system-ui,sans-serif'; F(); while(Math.max(...L.map(t=>x.measureText(t).width))>372){z--;F();}
       L.forEach((t,j)=>x.fillText(t,0,(two?36:66)+j*z*.98)); }); });
     gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,inkTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
