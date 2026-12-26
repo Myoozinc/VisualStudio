@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="color-scheme" content="light">
   <title>Visual Studio — MYOOZ InC</title>
   <meta name="description" content="MYOOZ Visual Studio — Edición de videoclips, producción visual con IA y campañas de difusión vertical.">
@@ -32,7 +32,6 @@
 
   <style>
     :root {
-      color-scheme: light;
       --orange: #FF5A14;
       --orange-soft: #FF914D;
       --ink: #0A0A0C;
@@ -40,34 +39,8 @@
       --line: rgba(10, 10, 12, 0.22);
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
 
-    body {
-      min-block-size: 100dvh;
-      font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
-      background-color: var(--orange);
-      color: var(--ink);
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
 
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(ellipse 68% 58% at 15% 15%, rgba(255, 162, 86, 0.55), transparent 65%),
-        radial-gradient(ellipse 64% 64% at 88% 85%, rgba(160, 42, 0, 0.20), transparent 65%);
-      z-index: 0;
-    }
 
     .wrap {
       position: relative;
@@ -78,9 +51,6 @@
       padding-inline: clamp(1.25rem, 4vw, 2.75rem);
     }
 
-    header {
-      padding-block: 1.35rem 0.5rem;
-    }
 
     .topbar {
       display: flex;
@@ -145,13 +115,6 @@
       background: var(--ink);
     }
 
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      padding-block: clamp(3rem, 8vh, 5rem);
-    }
 
     .hero {
       display: grid;
@@ -211,7 +174,7 @@
       margin-block-end: 0.55rem;
     }
 
-    h1 {
+    .info h1 {
       font-family: 'Unbounded', sans-serif;
       font-weight: 900;
       font-size: clamp(2.1rem, 1.2rem + 3.8vw, 4.4rem);
@@ -228,7 +191,7 @@
       line-height: 1.3;
     }
 
-    .grid {
+    .info .grid {
       list-style: none;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
@@ -262,12 +225,6 @@
       color: var(--muted);
     }
 
-    footer {
-      padding-block: 1.5rem 2.25rem;
-      border-block-start: 1px solid var(--line);
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
 
     .footer-inner {
       display: flex;
@@ -284,14 +241,79 @@
       border-block-end: 2px solid var(--ink);
     }
   </style>
+  <style>
+html,body{margin:0;overscroll-behavior:none;background:#fff;color:#6b6252;color-scheme:light}
+body{font:14px system-ui,sans-serif}
+.stage{position:fixed;inset:0;overflow:hidden}canvas{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:0}
+#view{position:absolute;left:0;top:0;z-index:0;overflow:hidden;background:#eef2f7;visibility:hidden}
+#view.up{z-index:4}
+#rail{position:absolute;left:50%;top:50%;transform-origin:0 0;touch-action:manipulation}
+.tile{position:absolute;left:0;top:0;padding:0;border:0;background:none;transform-origin:0 0;transition:transform .9s cubic-bezier(.3,.9,.25,1),opacity .6s;cursor:zoom-in;color:#4b5563;font:600 28px system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+.tile.on{z-index:3;cursor:zoom-out}.tile.off{z-index:2}
+#rail.lit .tile:not(.on){opacity:.22}
+.tile>img,.tile>iframe,.tile>video{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;display:block;pointer-events:none}
+.tile>iframe,.tile>video{pointer-events:auto;background:#000}
+.tile>.taste{pointer-events:none;opacity:0;transition:opacity .6s}.tile>.taste.seen{opacity:1}
+.tile>.note{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:#161616;color:#fff;font-size:clamp(13px,4cqw,20px);line-height:1.4}
+.tile>.ph{position:absolute;inset:0;display:grid;place-items:center;border-radius:14px;background:#d5dde8}
+.tile{container-type:size}.tile .play svg{width:42%;height:42%}.tile .ph{text-align:center;padding:14px;box-sizing:border-box}.tile .ph:has(~.play){place-items:end center;font-size:clamp(11px,4.6cqw,24px);padding:0 4% 5%}
+.tile .play{position:absolute;left:50%;top:46%;width:min(84px,19%);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#161616;color:#fff;display:grid;place-items:center}
+.tile .go{position:absolute;right:14px;bottom:14px;padding:13px 20px;border-radius:99px;background:#161616;color:#fff;text-decoration:none;font-size:15px;visibility:hidden}.tile.on .go{visibility:visible}
+.tile:focus-visible{outline:4px solid #161616;outline-offset:4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}}
+.hot{position:absolute;left:0;top:0;z-index:0;padding:0;border:0;background:none;opacity:0}
+#sheet{border:0;padding:24px;width:min(400px,calc(100vw - 32px));box-sizing:border-box;border-radius:32px;background:#f4f5f7f2;-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);color:#161616;font:400 13px system-ui,sans-serif;box-shadow:0 12px 48px #0003;touch-action:manipulation}
+#sheet::backdrop{background:#0002}
+#sheet header{padding-bottom:16px;border-bottom:1px solid #0002}#sheet header b{display:block;font-size:17px}#sheet small{font-size:14px;color:#5d636c}
+#sheet div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding-top:18px}
+#sheet a,#sheet button{display:grid;justify-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:none;cursor:pointer;border-radius:14px}
+#sheet a:focus-visible,#sheet button:focus-visible{outline:2px solid #161616;outline-offset:4px}
+#sheet i{width:60px;height:60px;border-radius:15px;display:grid;place-items:center}#sheet i svg{width:36px;height:36px}
+.focus{position:absolute;z-index:3;left:0;top:0;border:2px solid #161616;border-radius:50%;pointer-events:none;display:none}
+.icon{position:absolute;left:0;top:0;z-index:3;pointer-events:none;color:#161616}
+.icon b{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap;font:600 12px system-ui,sans-serif;background:#161616;color:#fff;padding:6px 11px;border-radius:99px;opacity:0;transition:opacity .2s}
+.icon.say b{opacity:1}
+#cap{position:absolute;z-index:5;left:0;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:#fff;color:#161616;border-radius:99px;padding:5px;font:600 14px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;box-shadow:0 1px 8px #0002;box-sizing:border-box;max-width:calc(100% - 16px);width:max-content}
+#cap button,#out{flex:none}#out{width:44px;height:44px;display:grid;place-items:center;color:#161616;border-radius:50%}#out[hidden]{display:none}
+#cap.on{opacity:1;pointer-events:auto}
+#cap button{width:44px;height:44px;border:0;border-radius:50%;background:#161616;color:#fff;cursor:pointer;display:grid;place-items:center}
+#cap .arr{background:none;color:#161616}#cap .arr:disabled{opacity:.25;cursor:default}#capT{padding:0 6px;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums}
+@media (max-width:400px){#cap{white-space:normal;gap:0;font-size:13px}#capT{text-wrap:balance}}
+#cap button:focus-visible,#out:focus-visible,.go:focus-visible{outline:2px solid #161616;outline-offset:3px}
+#msg:empty{display:none}
+.hint{position:absolute;z-index:2;top:calc(env(safe-area-inset-top,0px) + 58px);right:4px;display:flex;flex-direction:column;align-items:center;gap:2px;color:#6f675a;font-size:9px;letter-spacing:.12em;text-transform:lowercase;pointer-events:none}
+.arrow{display:inline-block;width:12px;height:12px;transition:transform 1.4s cubic-bezier(.45,0,.25,1)}.arrow svg{display:block}
+#msg{position:absolute;top:40vh;left:16px;right:16px;margin:0;text-align:center}
+
+/* ---- the page round the scene ---- */
+html{scroll-behavior:auto}
+.topbar,.topbar *,.info,.info *,.info *::before{box-sizing:border-box}
+:where(.info *,.topbar *){margin:0;padding:0}
+#cap [hidden]{display:none}#cap:has(#prev[hidden]) #capT{padding-inline:14px 8px}
+.bar{position:fixed;inset:0 0 auto;z-index:20;pointer-events:none;padding-top:env(safe-area-inset-top,0px);font-family:'Space Grotesk',system-ui,sans-serif;color:var(--ink)}
+.bar .topbar{padding-block:10px;max-inline-size:none;padding-inline:clamp(.6rem,2.2vw,1.6rem);gap:.4rem;justify-content:flex-start}
+.bar .topbar>*{pointer-events:auto}
+.bar .back-link,.bar .lang-bar,.bar .to-services{background:rgba(255,255,255,.82)}
+.bar .back-link,.bar .to-services{min-height:34px}
+.bar .to-services{display:inline-flex;align-items:center;margin-inline-start:auto;padding:0 .7rem;border-radius:999px;border:1px solid rgba(10,10,12,.24);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--ink);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bar .lang-btn{min-height:28px;padding:.26rem .5rem}
+.bar a:focus-visible,.bar button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.low .to-services{visibility:hidden}
+@media (max-width:460px){.bar .back-link span{display:none}.bar .back-link{padding:.3rem .5rem}.bar .back-link::before{content:"←"}.bar .lang-btn{padding:.26rem .4rem}}
+.info{position:relative;z-index:10;will-change:transform;background:var(--orange);color:var(--ink);font-family:'Space Grotesk',system-ui,sans-serif;font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;scroll-margin-top:0}
+.info::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 68% 58% at 15% 15%,rgba(255,162,86,.55),transparent 65%),radial-gradient(ellipse 64% 64% at 88% 85%,rgba(160,42,0,.20),transparent 65%)}
+.info main{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(5rem,12vh,7rem) clamp(3rem,8vh,5rem)}
+.info footer{padding-block:1.5rem 2.25rem;border-block-start:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+</style>
 </head>
 <body>
-  <header>
+<header class="bar">
     <div class="wrap topbar">
       <a class="back-link" href="https://www.myoozinc.com/">
         <img src="./logo-visual-on-light.png" alt="MYOOZ Visual Studio">
         <span>← MYOOZ InC</span>
       </a>
+      <a class="to-services" href="#services" data-i18n="serv">Servicios</a>
       <div class="lang-bar" role="group" aria-label="Language">
         <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
         <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
@@ -301,7 +323,18 @@
     </div>
   </header>
 
-  <main>
+<div class="stage"><canvas id="c" aria-label="Ink pouring through a grid of circles."></canvas>
+<div class="hint" aria-hidden="true"><span class="arrow" id="arrow"><svg viewBox="0 0 24 24" width="12" height="12"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span data-ui="swipe">swipe</span></div>
+<div id="view"><div id="rail"></div></div><div class="focus" id="focus"></div>
+<div id="cap" role="status"><button class="arr" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="capT"></span><button class="arr" id="next" aria-label="Next"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a id="out" target="_blank" rel="noopener" hidden aria-label="Open in a new tab"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6h9v9M18 6L6.500 17.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
+<dialog id="sheet" aria-label="Share"><header tabindex="-1" autofocus style="outline:0"><b>MYOOZ Visual Studio</b><small></small></header><div>
+<a data-k="sms"><i style="background:#34c759"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.200 9 7.300s-4 7.300-9 7.300c-.9 0-1.800-.1-2.600-.3L5 20.500l.9-3.700C4.100 15.500 3 13.500 3 11.300 3 7.200 7 4 12 4z" fill="#fff"/></svg></i><span data-ui="sms">Messages</span></a>
+<a data-k="wa" target="_blank" rel="noopener"><i style="background:#0f8a5f"><svg viewBox="0 0 24 24"><path d="M4 20l1.200-4A8 8 0 1 1 8.300 19z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M8.500 11h7M8.500 14h4.500" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></i><span>WhatsApp</span></a>
+<a data-k="mail"><i style="background:#1d7bf2"><svg viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500" fill="#fff"/><path d="M4 7.500l8 6 8-6" fill="none" stroke="#1d7bf2" stroke-width="1.800"/></svg></i><span>Mail</span></a>
+<button data-k="copy"><i style="background:#d9dce1"><svg viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round"><rect x="8.500" y="8.500" width="11" height="12" rx="2.500"/><path d="M15.500 5.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg></i><span>Copy link</span></button>
+</div></dialog><div id="tall"></div>
+<div class="info" id="services">
+<main>
     <div class="wrap">
       <section class="hero">
         <div class="hero-logo-wrap">
@@ -333,17 +366,1276 @@
       </ul>
     </div>
   </main>
-
-  <footer>
+<footer>
     <div class="wrap footer-inner">
       <span>© 2026 MYOOZ Visual Studio · <span data-i18n="pay">Facturación internacional vía PayPal Invoice</span></span>
       <a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a>
     </div>
   </footer>
+</div><p id="msg"></p>
+<script>
+/* ============ YOUR CONTENT: edit only this block ============
+   one balloon per set. put as many pieces as you like in each: they are laid out as a grid, and the grid fits itself to them.
+   image  picture file or address      video  YouTube, Vimeo or .mp4 address      link  address of the website
+   max    how much of the balloon it may fill when it grows (0.9 if left out)      calm  true = never picked by the random zoom
+   from   second of the clip where its silent excerpt starts (40 if left out)
+   shape  width/height of the pieces that have no picture yet                                                   */
+const INSTAGRAM='https://www.instagram.com/myooz.inc_visualstudio?fqnt=dXp1d2QzamllMW95';
+const SETS=[
+  {color:'blue', name:'Videoclips',         print:['Videoclips'],            shape:16/9,  items:[
+    {title:'Rasta Mia ft. GGBBeats — DJ Barbie',image:'',video:'https://www.youtube.com/watch?v=S_6mH75vzLo'},
+    {title:'Joss — Fantasma',image:'',video:'https://www.youtube.com/watch?v=LvDWDlps7Qc'},
+    {title:'Joss — 4:20',image:'',video:'https://www.youtube.com/watch?v=9rSUZMFYnqg'},
+    {title:'Rasta Mia — Harley Quinn',image:'',video:'https://www.youtube.com/watch?v=YhSD1uX_y0Y'}]},
+  {color:'brown',name:'Book illustrations', print:['Book','illustrations'],  shape:4/5,   items:[
+    {"title": "Los seis hurones mágicos", "a": 0.7919, "image": "./liquid/books/01.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.7872, "image": "./liquid/books/02.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.986, "image": "./liquid/books/03.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.6442, "image": "./liquid/books/04.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.6744, "image": "./liquid/books/05.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.2181, "image": "./liquid/books/06.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.6512, "image": "./liquid/books/07.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.7628, "image": "./liquid/books/08.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.071, "image": "./liquid/books/09.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.2321, "image": "./liquid/books/10.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.9395, "image": "./liquid/books/11.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.7174, "image": "./liquid/books/12.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.1829, "image": "./liquid/books/13.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.6849, "image": "./liquid/books/14.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.544, "image": "./liquid/books/15.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.3375, "image": "./liquid/books/16.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.0, "image": "./liquid/books/17.webp"},
+    {"title": "Los seis hurones mágicos", "a": 0.9593, "image": "./liquid/books/18.webp"},
+    {"title": "Los seis hurones mágicos", "a": 1.5523, "image": "./liquid/books/19.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.9477, "image": "./liquid/books/20.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.1829, "image": "./liquid/books/21.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.664, "image": "./liquid/books/22.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/23.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.1846, "image": "./liquid/books/24.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.7186, "image": "./liquid/books/25.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.8837, "image": "./liquid/books/26.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.1928, "image": "./liquid/books/27.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.079, "image": "./liquid/books/28.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.6674, "image": "./liquid/books/29.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.6535, "image": "./liquid/books/30.webp", "max": 0.5, "calm": true},
+    {"title": "Los seis hurones mágicos 2", "a": 1.0, "image": "./liquid/books/31.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.1846, "image": "./liquid/books/32.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.9477, "image": "./liquid/books/33.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/34.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.1829, "image": "./liquid/books/35.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.3375, "image": "./liquid/books/36.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/37.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.3804, "image": "./liquid/books/38.webp"},
+    {"title": "Los seis hurones mágicos 2", "a": 1.5552, "image": "./liquid/books/39.webp"}]},
+  {color:'pink', name:'Web design',         print:['Web','design'],          shape:16/10, items:[]},
+  {color:'blue', name:'Cover art',          print:['Cover art'],             shape:1,     items:[]}
+];   // green is kept for the educational work: nothing hangs there yet
+/* ============================================================ */
+const ART={};
+const WORDS={
+  es:{swipe:'desliza',tap:'Doble toque para abrir',soon:'Muy pronto',visit:'Visitar web',copy:'Copiar enlace',copied:'Copiado',denied:'No permitido',sms:'Mensajes',note:'Esta ventana no permite YouTube.<br>Abre el video con la flecha de abajo.'},
+  en:{swipe:'swipe',tap:'Double tap to open',soon:'Coming soon',visit:'Visit website',copy:'Copy link',copied:'Copied',denied:'Not allowed',sms:'Messages',note:'This window does not allow YouTube.<br>Open the clip with the arrow below.'},
+  fr:{swipe:'glisser',tap:'Double appui pour ouvrir',soon:'Bientôt',visit:'Voir le site',copy:'Copier le lien',copied:'Copié',denied:'Non autorisé',sms:'Messages',note:'Cette fenêtre bloque YouTube.<br>Ouvrez le clip avec la flèche ci-dessous.'},
+  pt:{swipe:'deslize',tap:'Toque duplo para abrir',soon:'Em breve',visit:'Visitar site',copy:'Copiar link',copied:'Copiado',denied:'Não permitido',sms:'Mensagens',note:'Esta janela não permite o YouTube.<br>Abra o vídeo com a seta abaixo.'}};
+const UI=()=>WORDS[document.documentElement.lang]||WORDS.es;
+const c=document.getElementById('c'), gl=c.getContext('webgl');
+const R=0.37, PI=Math.PI;
 
-  <script>
+const fs=`#extension GL_EXT_shader_texture_lod : enable
+precision highp float;
+uniform vec2 res;
+uniform float worldW;
+uniform vec4 pseg[20]; // diverted exit stream, straight pieces: from xy to zw
+uniform float plen[20]; // distance travelled at the start of each piece
+uniform vec4 pring[5]; // wrapped bubbles: centre, radius, distance travelled on arrival
+uniform vec2 pland[5]; // direction from each centre to where the stream lands
+uniform vec4 parc[5];    // rounded turns of the diverted stream: centre, radius (sign = side it turns from), distance travelled at the start
+uniform float acol[5];   // colour index of each turn
+uniform float scol[20]; // colour index of each straight piece of the diverted stream
+uniform vec4 pcol[5];   // each wrapped bubble: colour index on arrival, on leaving, and the angle from landing to the exit point
+uniform vec4 seg[9];
+uniform float wid[9];
+uniform float time;
+uniform vec4 slug[20]; // paint in each column, four lengths of it at most: where its leading tip is, the same on a bubble's film, where its draining end is, the same on a film
+uniform float cover;   // 1 = the side pour feeds the whole grid, 0 = the grid holds only the paint its columns still have
+uniform vec2 link;     // threads between the rows: how far they have dripped down, how far they have drained away
+uniform float snap;    // sideways links letting go: they thin in the middle and draw back into the shapes
+uniform vec3 pathS;    // diverted stream: on/off, which side it leaves from, which way it falls
+uniform float headB;   // how far the diverted stream has drained from its start
+uniform float vy;      // -1: the side pour is running upwards, so the whole paint field is mirrored (letters stay upright)
+uniform float flowDir; // 1 falls, -1 rises
+uniform float head;    // how far the diverted stream has travelled
+uniform float legFall; // 1 = side pour: a disappearing leg drains onward, with the pour
+uniform float legS; // 1 = M and Z legs out, 0 = drawn up for the side pour
+uniform float rvL;   // the legs' copy of rv, same pace as the rest of the paint
+uniform float rv; // 0 = pours downward, 1 = pours upward (mirrored)
+uniform float flow; // signed flow clock: gears of the pour
+uniform sampler2D sdfT; // smooth silhouette distance of each balloon letter
+uniform sampler2D sph; // translucent balloon sphere
+uniform sampler2D tex; // balloon letters atlas, five 1x1 cells side by side
+uniform sampler2D logoT;
+uniform vec4 bub[12]; // every movable balloon: x, y, radius
+uniform vec2 roll[12]; // how far each balloon has rolled, so its print turns with it
+uniform sampler2D printT; // what is printed on the balloons, eight cells
+uniform float oprint;  // the print on the balloon being blown up
+uniform float camY;    // bottom edge of the view
+uniform vec4 obox;     // the bubble being blown up: centre, half width, half height
+uniform vec3 oinf;     // its corner radius, its column, how far it is open
+uniform float swap; // 0 = pouring down, 1 = pouring right, -1 = pouring left
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float legMode=0., legOut=9.;   // legMode 1: column() hands its legs back separately instead of merging them
+float legR=1.; // 1 = the letter drips its legs into the sphere below, 0 = no legs (they retract while the side pour has taken over)
+float yflip=1.; // -1 while a mirrored copy of the pour is evaluated, so the letters never turn upside down
+float sg(vec2 p,vec2 a,vec2 b){vec2 pa=p-a,ba=b-a;return length(pa-ba*clamp(dot(pa,ba)/dot(ba,ba),0.,1.));}
+// outward plane distance for one edge of a convex polygon (m = a point inside)
+float pl(vec2 p,vec2 a,vec2 b,vec2 m){vec2 e=b-a;vec2 n=normalize(vec2(e.y,-e.x));n*=sign(dot(a-m,n));return dot(p-a,n);}
+// exact signed distance to a convex quad: crisp straight edges, true round offset outside
+float qd(vec2 p,vec2 a,vec2 b,vec2 c,vec2 d){
+  vec2 m=(a+b+c+d)*.25;
+  float ins=max(max(pl(p,a,b,m),pl(p,b,c,m)),max(pl(p,c,d,m),pl(p,d,a,m)));
+  if(ins<0.) return ins;
+  return min(min(sg(p,a,b),sg(p,b,c)),min(sg(p,c,d),sg(p,d,a)));
+}
+// M Y O O Z as clean heavy geometric capitals (signed distance, negative inside the letter)
+float letterD(vec2 q,float id){
+  if(id<.5) return min(min(qd(q,vec2(-.37,-.26),vec2(-.22,-.26),vec2(-.22,.26),vec2(-.37,.26)),qd(q,vec2(.22,-.26),vec2(.37,-.26),vec2(.37,.26),vec2(.22,.26))),min(qd(q,vec2(-.37,.26),vec2(-.20,.26),vec2(.17,-.14),vec2(0.,-.14)),qd(q,vec2(.37,.26),vec2(.20,.26),vec2(-.17,-.14),vec2(0.,-.14))));
+  if(id<1.5) return min(min(qd(q,vec2(-.30,.26),vec2(-.14,.26),vec2(.075,0.),vec2(-.075,0.)),qd(q,vec2(.30,.26),vec2(.14,.26),vec2(-.075,0.),vec2(.075,0.))),qd(q,vec2(-.075,-.26),vec2(.075,-.26),vec2(.075,.02),vec2(-.075,.02)));
+  if(id<3.5) return abs(length(vec2(q.x*.9,q.y))-.19)-.075;
+  return min(min(qd(q,vec2(-.27,.11),vec2(.27,.11),vec2(.27,.26),vec2(-.27,.26)),qd(q,vec2(-.27,-.26),vec2(.27,-.26),vec2(.27,-.11),vec2(-.27,-.11))),qd(q,vec2(.05,.15),vec2(.27,.15),vec2(-.05,-.15),vec2(-.27,-.15)));
+}
+// the O has one inner stream (the round shapes have two) that swells in the middle to make the O's centre
+float lens(vec2 q,float id){
+  if(id<1.5||id>3.5) return 9.;
+  float ws=.011+.072*pow(1.-clamp(abs(q.y)/.2,0.,1.),2.);
+  return max(abs(q.x)-ws,abs(q.y)-.34);
+}
+// inner streams of each letter, along its strokes from rim to rim (like the two inner streams of the round shapes)
+// M: down both sides and through the middle V. Y: down the stem. Z: along the diagonal. O: the one swelling centre stream
+float vs(vec2 q,float id){
+  float d=9.;
+  if(id>1.5&&id<3.5) return lens(q,id);
+  if(id<.5){
+    d=min(abs(abs(q.x)-.295)-.013,abs(q.x)-(.012+.042*pow(1.-clamp(abs(q.y+.04)/.16,0.,1.),2.)));
+  }else if(id<1.5){
+    d=abs(q.x)-(.012+.03*pow(1.-clamp(abs(q.y+.12)/.14,0.,1.),2.));
+  }else{
+    vec2 u=normalize(vec2(.32,.30)); float a=dot(q,u), n=dot(q,vec2(-u.y,u.x));
+    d=abs(n)-(.012+.03*pow(1.-clamp(abs(a)/.2,0.,1.),2.));
+  }
+  return max(d,letterD(q,id)-.07);   // only inside the letter's paint rim
+}
+// the see-through inside of the letter (positive inside); paint rims it by .07
+float letterOpen(vec2 q,float id){return -letterD(q,id);}
+// one ring turned so its three bubbles lean along the flow (a = angle of the flow axis, pi/2 = upright)
+float ringD(vec2 p,vec2 c,float a,float dr,float tw,float rot,float li){
+  vec2 d=p-c; float ca=cos(1.5708-a),sa=sin(1.5708-a);
+  vec2 l=vec2(ca*d.x-sa*d.y,sa*d.x+ca*d.y);
+  float th=tw*(1.-smoothstep(0.,.37,length(l)))+rot; // vortex: twist is strongest in the middle, none at the rim
+  l=vec2(cos(th)*l.x-sin(th)*l.y,sin(th)*l.x+cos(th)*l.y);
+  float body=li>-.5?max(abs(l.y-.03*sin(l.x*8.5))-.012,abs(l.x)-.37):length(l)-.37;   // middle row: a letter-shaped body instead of a sphere
+  if(li>-.5){ body=body; }
+  else for(int k=-1;k<=1;k++){
+    float side=abs(float(k));
+    vec2 r=mix(vec2(.18,.345),vec2(.087,.265),side);
+    float hole=-smin((1.-length((l-vec2(float(k)*.266,0.))/r))*r.x,.366-length(l),.1);
+    body=max(body,-(hole+.011*dr));
+  }
+  return body;
+}
+float segP(vec2 p,vec2 a,vec2 b,out float t){vec2 pa=p-a,ba=b-a;t=clamp(dot(pa,ba)/dot(ba,ba),0.,1.);return length(pa-ba*t);}
+// serpentine: top row right to left, down, middle row left to right, down, bottom row right to left
+float snake(vec2 p,out float s){
+  vec2 P0=vec2(2.,4.8),P1=vec2(2.,1.),P2=vec2(-2.,1.),P3=vec2(-2.,0.),P4=vec2(2.,0.),P5=vec2(2.,-1.),P6=vec2(-2.,-1.),P7=vec2(-2.,-6.);
+  float t,d,e;
+  d=segP(p,P0,P1,t); s=t*3.8-2.;
+  e=segP(p,P1,P2,t); if(e<d)s=1.8+t*4.; d=smin(d,e,.05);
+  e=segP(p,P2,P3,t); if(e<d)s=5.8+t; d=smin(d,e,.05);
+  e=segP(p,P3,P4,t); if(e<d)s=6.8+t*4.; d=smin(d,e,.05);
+  e=segP(p,P4,P5,t); if(e<d)s=10.8+t; d=smin(d,e,.05);
+  e=segP(p,P5,P6,t); if(e<d)s=11.8+t*4.; d=smin(d,e,.05);
+  e=segP(p,P6,P7,t); if(e<d)s=15.8+t*5.; d=smin(d,e,.05);
+  return d;
+}
+float balloonA(vec2 q,float id){ if(abs(q.x)>.5||abs(q.y)>.5) return 0.; return texture2D(tex,vec2((id+q.x+.5)/5.,q.y+.5)).a; }
+float sdfL(vec2 q,float id){ if(abs(q.x)>.5||abs(q.y)>.5) return .14; return (texture2D(sdfT,vec2((id+q.x+.5)/5.,q.y+.5)).r-.5)*.28; }
+float bx(float a,float lo,float hi,float w){return smoothstep(lo-w,lo,a)*(1.-smoothstep(hi,hi+w,a));}
+float tri(vec2 p,vec2 a,vec2 b,vec2 c){
+  vec2 m=(a+b+c)/3.;
+  float ins=max(max(pl(p,a,b,m),pl(p,b,c,m)),pl(p,c,a,m));
+  if(ins<0.) return ins;
+  return min(min(sg(p,a,b),sg(p,b,c)),sg(p,c,a));
+}
+// filled triangle (signed distance, negative inside)
+float triF(vec2 p,vec2 a,vec2 b,vec2 c){
+  vec2 e0=b-a,e1=c-b,e2=a-c,v0=p-a,v1=p-b,v2=p-c;
+  vec2 q0=v0-e0*clamp(dot(v0,e0)/dot(e0,e0),0.,1.);
+  vec2 q1=v1-e1*clamp(dot(v1,e1)/dot(e1,e1),0.,1.);
+  vec2 q2=v2-e2*clamp(dot(v2,e2)/dot(e2,e2),0.,1.);
+  float sg0=sign(e0.x*e2.y-e0.y*e2.x);
+  vec2 d=min(min(vec2(dot(q0,q0),sg0*(v0.x*e0.y-v0.y*e0.x)),vec2(dot(q1,q1),sg0*(v1.x*e1.y-v1.y*e1.x))),vec2(dot(q2,q2),sg0*(v2.x*e2.y-v2.y*e2.x)));
+  return -sqrt(d.x)*sign(d.y);
+}
+// M only: the stream pools in the V notch and runs down the centre seam of the letter
+float ovfM(vec2 q,float bd){
+  float w=.014+.012*bd;
+  float pool=tri(q,vec2(-.094,.24),vec2(.094,.24),vec2(0.,.105))-.004;
+  return smin(pool,sg(q,vec2(0.,.22),vec2(0.,-.165))-w,.04);
+}
+// a drip leg under M and Z: a full-width start under the letter rim, an even thread, a gentle flare into the sphere (no hairline, no step)
+float legD(vec2 q,float sk,float xd,float dd,float t){
+  // the leg is fed from the letter: it grows out of the letter in the direction the pour is flowing until it reaches the sphere,
+  // and when the current changes it drains back up into the letter. one free tip, never a second one growing from the sphere
+  t=clamp(t,0.,1.);
+  if(t<.002) return 9.;
+  float ys=-1.+sqrt(max(.1369-xd*xd,0.));        // where the sphere meets this leg
+  vec2 a=vec2(sk*xd,-.318), b=vec2(sk*xd*.97,ys-.03);
+  float hh=max(-.318-q.y,0.), hb=max(q.y-ys,0.);
+  float w0=.0175+.007*dd;
+  float fa=smoothstep(0.,.25,t);
+  float W=w0+(.008*exp(-hh*18.)+.05*exp(-hb*10.))*fa;   // one width along the whole leg
+  float tipw=mix(.1,1.,smoothstep(.9,1.,t));     // pointed free tip while the leg is still moving
+  vec2 s0=a, e=mix(a,b,t);
+  if(legFall>.5){ s0=mix(a,b,1.-t); e=b; }
+  vec2 pa=q-s0, ba=e-s0; float h=clamp(dot(pa,ba)/max(dot(ba,ba),1e-5),0.,1.);
+  return length(pa-ba*h)-W*mix(1.,tipw,smoothstep(.55,1.,legFall>.5?1.-h:h));
+}
+// solid liquid body first, then big bubbles cut out of it (negative = liquid)
+float column(vec2 p,float x,vec3 o,float ln){
+    if(abs(p.y)>1.8){legOut=9.;return 9.;}
+    float front=-9.; // already poured when the page opens
+    float upk=(yflip<0.)?1.28:1.;   // legs going up are as thick as the ones going down
+    
+    float w=mix(.012,.0105,smoothstep(1.3,1.75,abs(p.y)));   // the stream never gets thinner than a visible thread, so it can't look cut
+    // the stream bends from one sphere to the next, always falling top to bottom
+    float bend=mix(mix(o.x,o.y,smoothstep(-.8,-.2,p.y)),o.z,smoothstep(.2,.8,p.y));
+    bend+=.011*sin(p.y*3.1+flow*.7); // the thread drifts a little as it falls
+    bend*=1.-smoothstep(1.35,1.75,abs(p.y));
+    
+    float strm=abs(p.x-x-bend)-w-.007*(1.-smoothstep(.25,.6,abs(p.y)))*((x>-.5&&x<1.5)?0.:1.);   // the centre stream is fatter where it passes the letter
+    strm=max(strm,abs(p.y)-1.15);   // outside the grid the threads are drawn from the paint that is really there
+    float body=mix(9.,strm,ln); // ln=0: rings only, no straight stream
+    for(int j=-1;j<=1;j++)
+      body=smin(body,(j==0?9.:length(p-vec2(x+o[j+1],float(j)))-.37),mix(.002,.14,ln)); // wide k = soft, fluid necks. the middle one is letter-shaped
+    // heavy drops with long tails falling fast, one after another
+    float u=fract((p.y+flow*.8)/1.);
+    float drop=smoothstep(0.,.16,u)*(1.-smoothstep(.16,.85,u));
+    drop*=ln; // ring drops in snake mode come from the path instead
+    body-=.016*drop;
+    {
+      // paint traces the balloon letter's own silhouette
+      vec2 qq=vec2(p.x-(x+o.y),p.y*yflip), qs=vec2(p.x-(x+o.y),p.y); float lid=x+2.;
+      float isO=(lid>1.5&&lid<3.5)?1.:0.;
+      // overflow: a bead leaves the notch with the stream's own drip, runs out over the top edges, then down both sides
+      float Lp=abs(qs.x)+max(0.,.26-qs.y);
+      float ub=fract(.26+flow*.8-Lp*1.1);
+      float bead=mix(smoothstep(0.,.16,ub)*(1.-smoothstep(.16,.85,ub)),drop,isO);
+      float thin=1.;
+      if(lid>.5&&lid<1.5) thin=1.;   // Y: same thickness on the stem as on the arms
+      if(lid>3.5) thin=mix(1.,.6,smoothstep(0.,.3,Lp));               // Z: thinner once the stream has split
+      float hw=(.0165+.012*bead)*thin;
+      float ol=max(abs(sdfL(qq,lid)-(hw-.009))-hw,abs(p.y)-.5);   // no space between letter and stream
+      if(lid>.5&&lid<1.5) ol=smin(ol,triF(qq,vec2(-.09,.31),vec2(.09,.31),vec2(0.,.11)),.04);   // Y: the stream pools in the V notch, no white slivers beside it
+      // M and Z: a drip from each leg into the sphere below. Y: a drip off each arm tip
+      float st=9.;
+      float tz=(lid>3.5?1.3:1.)*upk;
+      for(int k=0;k<2;k++){
+        float sk=k==0?-1.:1.;
+        float dr=.009+.011*drop+.004*(1.-smoothstep(-.9,-.5,qs.y));
+        if(lid<.5||lid>3.5){
+          float xd=lid<.5?.28:.238;
+          // same clock as the bead running round the letter, continued past the bottom corner
+          float ud=fract(.26+flow*.8-1.1*(xd+.26+.31)+(qs.y+.31));
+          float dd=smoothstep(0.,.16,ud)*(1.-smoothstep(.16,.85,ud));
+          float wd=.009+.011*dd+.004*(1.-smoothstep(-.9,-.5,qs.y));
+          st=min(st,legD(qs,sk,xd,dd,legR));
+        }
+      }
+      body=smin(body,mix(9.,ol,ln),mix(.05,.035,isO));
+      float kst=mix(.04,.04,smoothstep(-.5,-.72,qs.y));   // small fillet at the letter, wide soft flare where the drip meets the sphere
+      legOut=mix(9.,st,ln);
+      if(legMode<.5) body=smin(body,legOut,kst);
+    }
+    // wide soft curves under the M and Z side drips and the O's. the middle drips of M and Z, and the Y, stay plain
+    {
+      vec2 qf=vec2(p.x-(x+o.y),p.y); float lf=x+2.;   // same side as the drips, also when the pour runs upwards
+      float h=-.325-qf.y;                        // distance below the letter's paint
+      if(h>-.03 && h<.34){
+        float open=exp(-max(h,0.)*13.);
+        float fl=abs(qf.x)-(.09*open*(1.+.18*drop)+.004);                            // O
+        if(lf>.5&&lf<1.5) fl=abs(qf.x)-(.085*open*(1.+.18*drop)+.004);                // Y: same drip, kept within the stem
+        if(lf<.5) fl=9.;   // M: the legs carry their own flare now
+        if(lf>3.5) fl=9.;  // Z: the legs carry their own flare now
+        fl=max(fl,max(-h-.02,h-.3*legR));
+        body=smin(body,mix(9.,fl,ln),.03);
+      }
+    }
+    float cy=clamp(floor(p.y+.5),-1.,1.);
+    float breathe=0.;
+    float ox=cy<-.5?o.x:cy>.5?o.z:o.y;
+    for(int k=-1;k<=1;k++){
+      float side=abs(float(k));   // 0 = big middle bubble, 1 = side bubbles
+      vec2 r=mix(vec2(.18,.345),vec2(.087,.265),side)+vec2(0.,.012*breathe);
+      vec2 q=p-vec2(x+ox+float(k)*.266,cy);
+      float hole=-smin((1.-length(q/r))*r.x, .366-length(p-vec2(x+ox,cy)), .1); // rounded corners // keeps a thin rim
+      if(side>.5 && abs(cy)>.5 && (x<-1.5||x>1.5)){   // the drip lands on solid paint: no sliver of hole beside it
+        float xdl=x<0.?.28:.238;
+        hole=max(hole,.05-length(p-vec2(x+ox+float(k)*xdl*.97,-.745)));
+      }
+      if(abs(cy)>.5)body=max(body,-(hole+.008*drop)); // drops also run down the inner lines
+    }
+    // the two inner streams of each sphere swell as the paint runs down them
+    vec2 in0=p-vec2(x+ox,cy);
+    float run=abs(abs(in0.x)-.179)-(.002+.011*drop)+(abs(cy)<.5?9.:0.);
+    body=smin(body,max(run,length(in0)-.366),.015);
+    return max(body,front-p.y);
+}
+// how much of the film has already run off at height h, when the paint is draining past height b: thin film goes first, pooled paint last
+float worn(float h,float b){ return .1*smoothstep(b-.75,b+.1,h)+2.*max(h-b,0.)-.005*smoothstep(b-1.5,b-1.,h)*(1.-smoothstep(b-.95,b-.7,h)); }
+vec3 g3(vec3 a,vec3 b,vec3 c,float t){return mix(mix(a,b,clamp(t*2.,0.,1.)),c,clamp(t*2.-1.,0.,1.));}
+void main(){
+  vec2 uv=gl_FragCoord.xy/res;
+  float worldH=worldW*res.y/res.x;
+  vec2 p=vec2((uv.x-.5)*worldW,uv.y*worldH+camY);   // the picture now runs 2.6 further down, so the stream is longer
+  float aa=worldW/res.x;
+  {   // most of the picture is white: leave at once where no paint, balloon or stream can be
+    float cx=clamp(floor(p.x+.5),-2.,2.); bool near=abs(p.x-cx)<.2||(abs(p.y)<1.85&&abs(p.x)<2.75)||(pathS.x>0.&&p.y*pathS.z<-1.);
+    if(!near) for(int i=0;i<12;i++) if(length(p-bub[i].xy)<bub[i].z+.2&&bub[i].z>.03) near=true;
+    if(obox.z>0.&&abs(p.x-obox.x)<obox.z+.2&&abs(p.y-obox.y)<obox.w+.2) near=true;
+    if(!near){ gl_FragColor=vec4(0.); return; }
+  }
+  bool sideways=abs(swap)>.003||snap<1.;   // the sideways picture is only worked out while it shows
+  float lv=vy;   // rising pour: inside M and Y the inner flow is NOT mirrored, the letters read exactly as when it pours down
+  if(vy<0.&&abs(p.y)<.55&&p.x>-1.5&&p.x<-.5) lv=1.;   // Y has nothing above or below in the side pour, so its whole cell is the falling picture: no seam, no stub
+  if(vy<0.&&abs(p.y)<.36&&p.x<=-1.5){   // M: its face and V notch keep the falling picture; the streams outside it still rise
+    if(sdfL(vec2(p.x+2.,p.y),0.)<.003) lv=1.;
+  }
+  float ry=p.y; p.y*=lv; yflip=lv;
+  vec2 g=abs(fract(p*9.)-.5)/9.;
+  float grid=(1.-smoothstep(.004,.004+aa,length(g)))*.18;
+  // upright pour, and the same pour with every sphere turned on its side
+  float way=swap<0.?-1.:1.;
+  vec2 ph=way*vec2(p.y,-p.x);
+  float down=10., downB=10., across=10.; vec2 pm=vec2(p.x,-p.y);
+  float cxn=clamp(floor(p.x+.5),-2.,2.);   // only the nearest column can touch this pixel
+  float lr=legS;   // M (swiping left) and Z (swiping right) have no legs in the side pour: they draw up into the letter and run back down on return
+  float retr=((cxn<-1.5&&swap<0.)||(cxn>1.5&&swap>0.))?lr:1.;
+  float yb=(camY+worldH*.5)*vy+(worldH*.5+.3)*(2.*rv-1.), kf=smoothstep(yb-.18,yb+.18,p.y);   // below the front: rising picture, above it: falling
+  legMode=1.;
+float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   // M and Z hang on legs above and below
+  if(kf>0.||hasLegs){down=column(p,cxn,vec3(0.),1.); legsN=legOut;}
+  yflip=-lv; legR=retr; if(kf<1.||hasLegs){downB=column(pm,cxn,vec3(0.),1.); legsB=legOut;} yflip=lv;
+  legMode=0.; legR=1.;
+  float sgn=swap<0.?1.:-1.;
+  float sS=0., sd=9.; if(sideways) sd=snake(vec2(p.x*sgn,p.y),sS);
+  vec2 cc=clamp(floor(p+.5),vec2(-2.,-1.),vec2(2.,1.));
+  float sC=0.; if(sideways) snake(vec2(cc.x*sgn,cc.y),sC);
+  float uS=fract(flow*.8-sS-.2), uC=fract(flow*.8-sC-.2);
+  float dS=smoothstep(0.,.16,uS)*(1.-smoothstep(.16,.85,uS));   // identical bead shape and phase to the vertical stream, so the switch to sideways doesn't make the drop jump   // blunt head, tail thinning behind it: the bulge travels with the paint
+  float dC=smoothstep(0.,.16,uC)*(1.-smoothstep(.16,.85,uC));
+  // inside a ring, the paint's position follows the flow direction through that ring (smooth, no seams)
+  vec2 dp=normalize(vec2(abs(cc.y)<.5?1.:-1.,abs(cc.x)>1.5?-1.:0.)); dp.x*=sgn;
+  float uR=fract(flow*.8-sC-.2-dot(p-cc,dp));
+  float dR=smoothstep(0.,.35,uR)*(1.-smoothstep(.35,.9,uR));
+  // other side, the rings the pour drops out of: in from the middle, both ways round, out the bottom
+  if(cc.x*sgn<-1.5 && abs(cc.y)>.5){
+    vec2 q0=p-cc; q0.x*=sgn;
+    float cw=mod(-atan(q0.y,q0.x),6.2832);
+    float along=cw<1.5708?cw/1.5708:(6.2832-cw)/4.7124;
+    float uRim=fract(flow*.8-sC-.2-(along-.5));
+    float uIn=fract(flow*.8-sC-.2+q0.y*1.6);   // through the middle: downward
+    float dRim=smoothstep(0.,.35,uRim)*(1.-smoothstep(.35,.9,uRim));
+    float dIn=smoothstep(0.,.35,uIn)*(1.-smoothstep(.35,.9,uIn));
+    dR=mix(dIn,dRim,smoothstep(.25,.33,length(q0)));
+  }
+  // the two entry-side corner rings: flow follows the drawn arrows
+  if(cc.x*sgn>1.5 && abs(cc.y)>.5){
+    vec2 q0=p-cc; q0.x*=sgn;               // same picture for either swipe
+    // rim: enters at the top and leaves toward the middle, the short way and the long way round
+    float ang=mod(atan(q0.y,q0.x)-1.5708,6.2832);
+    float along=ang<1.5708?ang/1.5708:(6.2832-ang)/4.7124;
+    float uRim=fract(flow*.8-sC-.2-(along-.5));
+    // inside: top ring runs right above and left below; bottom ring the other way
+    float uInA=fract(flow*.8-sC-.2-cc.y*q0.x*1.6), uInB=fract(flow*.8-sC-.2+cc.y*q0.x*1.6);
+    float dRim=smoothstep(0.,.35,uRim)*(1.-smoothstep(.35,.9,uRim));
+    float dIn=mix(smoothstep(0.,.35,uInB)*(1.-smoothstep(.35,.9,uInB)),smoothstep(0.,.35,uInA)*(1.-smoothstep(.35,.9,uInA)),smoothstep(-.16,.16,q0.y));   // blended across the centre line: no seam
+    dR=mix(dIn,dRim,smoothstep(.25,.33,length(q0)));
+  }
+  sd-=mix(.012,.0105,smoothstep(1.3,1.75,abs(p.y)))+.016*dS+.0045*(1.-smoothstep(.35,.6,abs(p.y)));   // exactly the same thickness as the vertical stream                      // heavy drops with tails run along the line
+  sd=max(sd,abs(p.y)-1.15);
+  if(abs(cc.y)>.5) sd=max(sd,.37-length(p-cc));   // middle row: the stream runs on into and through the letters           // the line only shows between rings
+  // flow axis per ring: middle column lies on its side, the blue and orange rings lean with the turns
+  float aq=abs(cc.x)<1.5?0.:2.3562;   // corner rings lean exactly like the side rings of the middle row
+  float ae=mix(1.5708,sgn>0.?aq:3.14159-aq,smoothstep(0.,1.,abs(swap)));
+  float turn=((cc.x*sgn>0.)?-1.:1.)*sgn;   // which way the pour bends in this ring
+  float tw=abs(cc.x)>1.5?turn*1.5*smoothstep(0.,1.,abs(swap)):0.;
+  float rot=0.;
+  float lid=abs(cc.y)<.5?cc.x+2.:-1.;   // middle row carries the letters, always upright
+  if(lid>-.5){ae=1.5708;tw=0.;} // no spinning: shapes hold still and the paint travels through them
+  float rings=9.; if(sideways) rings=ringD(p,cc,ae,dR,tw,rot,lid)-(.004+.014*dR); // each ring swells where the paint is passing, not all at once
+  float neck=.14;
+  if(lid>-.5){   // sideways, the paint hugs each upright letter just as it does in the vertical pour
+    float hw=.0165+.012*dR;
+    rings=abs(sdfL((p-cc)*vec2(1.,lv),lid)-(hw-.009))-hw;
+    neck=(lid<.5)?.04:(lid>3.5)?.13:.09;
+  }
+  // M and Y: no line across the face; the paint goes round them
+  if(lid>-.5 && lid<1.5) sd=max(sd,.006-sdfL((p-cc)*vec2(1.,lv),lid));
+  float side=smin(rings,sd,neck);
+  if(lid>.5&&lid<1.5){
+    vec2 qy=p-cc;
+    float udy=fract(flow*.8+qy.y);
+    float ddy=smoothstep(0.,.16,udy)*(1.-smoothstep(.16,.85,udy));
+    float ys=sg(qy,vec2(0.,.2),vec2(0.,-.3))-(.0135+.006*ddy);
+    side=smin(side,ys,.04);
+  }
+  // M: one explicit centre thread, built from the column centre so it can never drift off the legs
+  float lm=0.; float side2=side; float band_c=0.;
+  if(sgn<0.){   // M leaves the pour (swiping right): the seam runs from the V notch down into the sphere below
+    vec2 qs=p-vec2(-2.,0.);
+    float udm=fract(flow*.8+qs.y);
+    float ddm=smoothstep(0.,.16,udm)*(1.-smoothstep(.16,.85,udm));
+    float hdm=max(qs.y+.63,0.);
+    float ms=sg(qs,vec2(0.,.10),vec2(0.,-.64))-(.0125+.007*ddm+.05*exp(-hdm*11.));
+    ms=max(ms,.372-length(p-vec2(-2.,-1.)));
+    side2=smin(side2,ms,.05);
+  }
+  if(sgn>0.){   // M is where the row starts (swiping left): the thread runs from the sphere above, through the V notch and the letter, into the sphere below
+    vec2 qs=p-vec2(-2.,0.);
+    float udm=fract(flow*.8+qs.y);
+    float ddm=smoothstep(0.,.16,udm)*(1.-smoothstep(.16,.85,udm));
+    float hu=max(.63-qs.y,0.), hd=max(qs.y+.63,0.);
+    float ms=sg(qs,vec2(0.,.64),vec2(0.,-.64))-(.0125+.008*ddm+.075*(exp(-hu*11.)+exp(-hd*11.)));
+    ms=max(ms,max(.372-length(p-vec2(-2.,1.)),.372-length(p-vec2(-2.,-1.))));
+    side2=smin(side2,ms,.05);
+  }
+  if(sgn<0.){   // Z is where the row starts (swiping right): one continuous inner thread, sphere above -> through the letter -> sphere below
+    vec2 qz=p-vec2(2.,0.);
+    float udc=fract(flow*.8+qz.y);
+    float ddc=smoothstep(0.,.16,udc)*(1.-smoothstep(.16,.85,udc));
+    float wz=.0125+.008*ddc;
+    float hu=max(.63-qz.y,0.), hd=max(qz.y+.63,0.);
+    float fl=.075*(exp(-hu*11.)+exp(-hd*11.));   // teardrop flare at each sphere
+    float th=sg(qz,vec2(0.,.64),vec2(0.,-.64))-(wz+fl);
+    th=max(th,max(.372-length(p-vec2(2.,1.)),.372-length(p-vec2(2.,-1.))));   // only outside the spheres
+    side2=smin(side2,th,.07);
+  }
+  if(sgn>0.){   // swiping left: the row stream ends in the Z. Same inner centre bar as the vertical pour, the stream joins it in a clean T
+    vec2 qz=p-vec2(2.,0.);
+    float udc=fract(flow*.8+qz.y);
+    float ddc=smoothstep(0.,.16,udc)*(1.-smoothstep(.16,.85,udc));
+    float bar=sg(qz,vec2(0.,.27),vec2(0.,-.27))-(.0125+.007*ddc);
+    side2=smin(side2,bar,.07);
+  }
+  float mz=0.;
+  { vec2 qz=p-vec2(-2.,0.); mz=bx(qz.x,-.40,.40,.10)*bx(qz.y,-.66,sgn<0.?.42:.45,.12);  vec2 qz2=p-vec2(2.,0.); mz=max(mz,bx(qz2.x,-.30,.30,.20)*bx(qz2.y,-.66,sgn>0.?.42:.45,.12)); }   // the whole M and its drips use the vertical pour's colours, no pale patch in the middle
+  float lmc=max(lm,max(mz,(sgn<0.)?band_c:0.));
+  float swc=abs(swap)*(1.-lmc);
+  float swl=abs(swap)*(1.-lm);   // how "sideways" this pixel is
+  float dv0=(kf<=0.?downB:kf>=1.?down:mix(downB,down,kf))-.02*kf*(1.-kf);   // keeps threads whole where the two meet
+  float hF=ry*flowDir;   // height measured along the flow: paint always travels towards smaller hF
+  float dvm=dv0, dgo=9.;
+  if(abs(cxn)<1.5&&abs(p.y)<.8&&abs(p.y)>.2){   // the gap between two rows
+    float cs=p.y>0.?1.:-1.;
+    float lim=min(length(p-vec2(cxn,cs))-.37,sdfL(vec2(p.x-cxn,p.y*lv),cxn+2.)-.03);   // the shapes themselves are never cut
+    if(lim>0.){
+      float s=(hF>0.?.63:-.31)-hF, dx=abs(p.x-cxn);
+      dvm=max(dv0,min(lim,s-link.x+1.4*max(dx-.012,0.)*(1.-smoothstep(.15,.4,link.x))));   // a drip grows out of the shape above until it reaches the one below
+      if(link.y<1.) dgo=max(dv0+.03*(1.-smoothstep(link.y-.3,link.y,s)),link.y-.3-s);   // or lets go of it and runs down into the one below
+    }
+  }
+  float d=min(sideways?mix(dvm,side2,smoothstep(0.,1.,swl)):dvm,dgo);
+  if(snap<1.){   // sideways links: surface tension pulls them apart in the middle, back into each shape
+    float dm=abs(abs(p.x-cc.x)-.5), rs=-.12+.5*snap;
+    d=min(d,max(side2+.09*(1.-smoothstep(rs-.12,rs+.12,dm)),abs(cc.y)<.5?.02-sdfL((p-cc)*vec2(1.,lv),cc.x+2.):dm-.13));
+  }
+  { float legs=max(min(legsN,legsB),max(.372-length(p-vec2(cxn,-1.)),.372-length(p-vec2(cxn,1.)))); d=smin(d,legs,.04); }   // wide k = soft fluid necks, like the upright pour
+  float bdD=fract(p.y+flow*.8), bdU=fract(-p.y+flow*.8);
+  float bead=mix(smoothstep(0.,.16,bdU)*(1.-smoothstep(.16,.85,bdU)),smoothstep(0.,.16,bdD)*(1.-smoothstep(.16,.85,bdD)),kf);
+  p.y=ry; yflip=1.; vec2 pf=vec2(p.x,p.y*pathS.z);
+  if(vy<0.&&abs(p.x+2.)<.2&&abs(p.y)<.52){   // rising pour: a soft stem joins the M's inner flow to the stream above (and below), no gap or flat end
+    float tt, k=smoothstep(.5,.95,abs(swap)), st=segP(p,vec2(-2.,.12),vec2(-2.,.31),tt)-.0125;
+    if(sgn>0.) st=min(st,segP(p,vec2(-2.,-.12),vec2(-2.,-.31),tt)-.016);
+    d=mix(d,smin(d,st,.07),k);
+  }   // back to real coordinates for colour, glass and bubbles
+  float th=9.;
+  {   // paint is never switched off: every column carries lengths of it, each with a tip that falls and an end that drains after it
+    float g=9., dx=p.x-cxn, ay=abs(p.y);
+    float w=mix(.012,.0105,smoothstep(1.3,1.75,ay))+.016*bead;
+    float ddx=abs(dx-.011*sin(ry*vy*3.1+flow*.7)*(1.-smoothstep(1.35,1.75,ay)));
+    for(int i=0;i<5;i++){ if(abs(cxn-(float(i)-2.))<.5) for(int k=0;k<4;k++){
+      vec4 S=slug[i*4+k];
+      if(S.x>50.) continue;
+      float wn=worn(hF,S.z);
+      g=min(g,max(d+wn,S.x-.1-hF));
+      if(ay>1.&&S.y<50.){
+        float h=hF-S.x, ln=ddx-w;
+        if(h<.6){   // blunt nose, long thinning tail, softly rounded tip
+          float nose=mix(.021,.008,smoothstep(.1,.75,h))*sqrt(clamp(h/.1,0.,1.))+.002*(1.-smoothstep(.05,.25,h))*sqrt(clamp(h/.05,0.,1.));
+          float lead=h>0.?ddx-nose:length(vec2(ddx,h));
+          ln=mix(lead,min(ln,lead),smoothstep(.3,.6,h));
+          ln=smin(ln,length(vec2(ddx,(h-.04)*.75))-.022,.035);
+        }
+        th=min(th,ln+wn*.4);
+      }
+    } }
+    if(ay<1.6) d=mix(min(g,d+.12),d,cover);
+    float rs=length(p-vec2(cxn,p.y>0.?1.:-1.));
+    if(ay>1.&&rs>.352) d=smin(d,th,.14);
+  }
+  // each column of spheres keeps its colour; they blend where the pour crosses
+  vec3 paint=mix(vec3(.11,.27,.85),vec3(.86,.12,.35),smoothstep(-.75,-.25,p.x));
+  paint=mix(paint,vec3(.95,.62,.02),smoothstep(.25,.75,p.x));
+  // sideways, the three colours melt into one smooth gradient
+  vec3 grad=mix(vec3(.11,.27,.85),vec3(.86,.12,.35),smoothstep(-1.4,0.,p.x));
+  grad=mix(grad,vec3(.95,.62,.02),smoothstep(0.,1.4,p.x));
+  paint=mix(paint,grad,smoothstep(0.,1.,swc));
+  // free glass bubbles: paint never runs through them. it clings only to a bubble the stream really touches,
+  // wraps it in a thin film that both streams of paint run down (beads travel with the flow), and leaves from its lowest point
+  float pathCol=-9.;
+  float xEx=-2.*pathS.y, divW=pathS.x;
+  if(pf.y<-1.2&&divW>0.){
+    float sEx; snake(vec2(xEx*pathS.y,-1.45),sEx);
+    float dv=9., bestD=9.;
+    for(int i=0;i<20;i++){
+      vec2 A=pseg[i].xy, B=pseg[i].zw;
+      if(distance(A,B)>.001){
+        float tt; float e=segP(pf,A,B,tt);
+        float u=fract(flow*.8-sEx-(plen[i]+tt*distance(A,B))-.2);
+        float eS=max(e-(.0105+.016*smoothstep(0.,.3,u)*(1.-smoothstep(.3,.95,u))),plen[i]+tt*distance(A,B)-head)+.04*(1.-smoothstep(headB,headB+.75,plen[i]+tt*distance(A,B)));
+        dv=smin(dv,eS,.004);   // tiny blend: joined pieces don't swell into knots
+        if(eS<bestD){bestD=eS; pathCol=scol[i];}
+      }
+    }
+    for(int i=0;i<5;i++){
+      if(parc[i].z!=0.){
+        float R=abs(parc[i].z), dr=sign(parc[i].z); vec2 aq=pf-parc[i].xy;
+        float a=clamp(atan(aq.x*dr,aq.y),0.,1.5708);
+        float u=fract(flow*.8-sEx-(parc[i].w+a*R)-.2);
+        float eA=length(aq-R*vec2(dr*sin(a),cos(a)))-(.0105+.016*smoothstep(0.,.3,u)*(1.-smoothstep(.3,.95,u)));
+        eA=max(eA,parc[i].w+a*R-head)+.04*(1.-smoothstep(headB,headB+.75,parc[i].w+a*R));
+        dv=smin(dv,eA,.004);
+        if(eA<bestD){bestD=eA; pathCol=acol[i];}
+      }
+    }
+    for(int i=0;i<5;i++){
+      if(pring[i].z>0.){
+        vec2 lq=pf-pring[i].xy; float l=max(length(lq),1e-4);
+        float an=acos(clamp(dot(lq/l,pland[i]),-1.,1.));
+        float u=fract(flow*.8-sEx-(pring[i].w+an*pring[i].z)-.2);
+        float hv=(.029+.024*smoothstep(0.,.3,u)*(1.-smoothstep(.3,.95,u)))*clamp(pow(pring[i].z/.37,.3),.3,1.23);
+        float eR=abs(l-pring[i].z-(hv-.013)*.5)-(hv+.013)*.5;
+        eR=max(eR,pring[i].w+an*pring[i].z-head)+.08*(1.-smoothstep(headB,headB+.75,pring[i].w+an*pring[i].z));
+        dv=smin(dv,eR,.16);   // soft necks, like the fixed spheres
+        if(eR<bestD){bestD=eR; pathCol=mix(pcol[i].x,pcol[i].y,smoothstep(0.,max(pcol[i].z,.3),an));}   // gradient round the bubble: arrival colour to leaving colour
+      }
+    }
+    // keep the bottom spheres whole: only paint outside their circle is replaced by the diverted stream
+    float keep=max(d,length(pf-vec2(clamp(floor(pf.x+.5),-2.,2.),-1.))-.376);
+    if(pf.y<-1.25) d=min(d,smin(keep,dv,.05));
+    if(bestD>min(th,.12)) pathCol=-9.;   // paint still falling in its own column keeps its own colour
+  }
+  float bubCol=-9., d0=d, fd=9., bestR=9.;   // each film melts into its own streams only, never into the balloon beside it
+  for(int i=0;i<12;i++){
+    vec2 qb=p-bub[i].xy; float rb=bub[i].z;
+    float dB=length(qb)-rb;
+    if(rb<.03||dB>.45) continue;
+    d0=max(d0,-(dB+.004)); float rm=9.;
+    float num=0., den=0., tch=0.;                         // colour of the film = the streams it touches, weighted by closeness to where each one lands
+    float cxp=clamp(floor(p.x+.5),-2.,2.);
+    for(int j=0;j<5;j++){
+      float xs=float(j)-2., dxs=abs(bub[i].x-xs);
+      if(dxs>=rb*.96) continue;
+      float dU=flowDir;                      // which way this stream is travelling
+      float W=1.-smoothstep(rb*.62,rb*.96,dxs);
+      if(W<=.01) continue;
+      float cutF=9., bh=bub[i].y*dU, ph=p.y*dU;   // the film covers only what the paint has reached and not yet left
+      for(int k=0;k<4;k++){ vec4 S=slug[j*4+k]; if(S.x<50.&&S.y<bh+rb&&S.w>bh-rb-.1) cutF=min(cutF,max(S.y-ph,-.2)+.6*worn(ph,S.w)+(S.y>ph?1.:0.)*.0); }
+      if(cutF>8.) continue;
+      float gW=W*exp(-pow((p.x-xs)/(.7*rb),2.));
+      num+=gW*xs; den+=gW; if(abs(xs-cxp)<.5) tch=1.;
+      vec2 T=vec2(xs,bub[i].y+dU*sqrt(max(rb*rb-dxs*dxs,0.)));    // where this stream lands
+      float ang=acos(clamp(dot(qb/max(length(qb),1e-4),normalize(T-bub[i].xy)),-1.,1.));
+      // paint runs round the outside as it does on the header spheres: heavy where the stream lands and where it gathers to leave,
+      // and swollen by the same falling beads as the stream, so each drop is seen going down both sides
+      float uD=fract(p.y*dU+flow*.8), bs=smoothstep(0.,.3,uD)*(1.-smoothstep(.3,.95,uD));
+      float az=(3.14159-ang), hv=(.024+.004*W+.023*bs+.034*exp(-ang*ang*1.7)+.028*exp(-az*az*1.9))*clamp(pow(rb/.37,.3),.3,1.23);
+      float ring=abs(dB-(hv-.013)*.5)-(hv+.013)*.5;
+      ring=max(ring+max(cutF+.2,0.),cutF);      // the film grows from the side the stream comes from, and wears off from there too
+      fd=min(fd,smin(d0,ring,mix(abs(xs-cxp)<.5?.16:.03,.01,bub[i].w)*min(1.,rb*3.))); rm=min(rm,ring);
+    }
+    if(den>1e-5&&rm<bestR&&(rm<.02||(dB<.16&&tch>.5))){ bestR=rm; bubCol=num/den; }   // only the film itself and the touched streams: the neighbours keep their own colour
+  }
+  d=min(d0,fd);
+  for(int i=0;i<12;i++) if(bub[i].z>.03) d=max(d,-(length(p-bub[i].xy)-bub[i].z+.008));   // one clean round inner edge: no notches inside the film
+  float dO=9.;
+  if(obox.z>0.){   // the blown-up bubble: a round balloon that stretches to the shape of the work, with its paint stretched round it
+    vec2 b=abs(p-obox.xy)-(obox.zw-oinf.x);
+    dO=length(max(b,0.))+min(max(b.x,b.y),0.)-oinf.x;
+    d=max(d,-(dO+.004));
+    float uo=fract(flow*.8+p.y*flowDir*.7), bo=smoothstep(0.,.45,uo)*(1.-smoothstep(.45,1.,uo));
+    d=smin(d,abs(dO-.012-.011*bo)-(.026+.011*bo),.12);
+    d=max(d,-(dO+.008));
+    if(dO<.06) bubCol=oinf.y;
+  }
+  float liquid=1.-smoothstep(-aa,aa,d+.0025); // a touch thinner everywhere
+  // ink: deeper, muted, with uneven density that drifts along with the flow
+  vec2 f=mix(p+vec2(0.,time*.25),p-vec2(time*.25*sign(swap),0.),swc);
+  float soak=sin(f.x*11.+2.*sin(f.y*4.))*sin(f.y*6.+2.*sin(f.x*5.));
+  // columns left to right: blue, yellow, orange. each has its own logo gradient
+  float colx=mix(clamp(floor(p.x+.5),-1.,1.),clamp(p.x/.95,-1.,1.),smoothstep(0.,1.,swc));
+  float lx=p.x-clamp(floor(p.x+.5),-2.,2.);
+  float sw=smoothstep(0.,1.,swc);
+  float t=clamp(.5+.4*lx*(1.-sw)+.28*p.y,0.,1.); // no per-cell seams once sideways
+  // the five MYOOZ colours, left to right: Visual Studio orange, Labs pink, Editorial terracotta, MYOOZ U green, Record Label blue
+  // each runs from its light glow through its base colour to its deep shade, taken from the site's own backgrounds
+  vec3 magG=g3(vec3(.996,.486,.200),vec3(1.,.353,.078),vec3(.851,.302,.067),t);
+  vec3 blueG=g3(vec3(.961,.502,.718),vec3(.925,.373,.627),vec3(.788,.318,.533),t);
+  vec3 yellowG=g3(vec3(.765,.525,.439),vec3(.663,.408,.322),vec3(.565,.349,.275),t);
+  vec3 orangeG=g3(vec3(.569,.765,.376),vec3(.451,.659,.271),vec3(.384,.561,.231),t);
+  vec3 purG=g3(vec3(.165,.333,.820),vec3(.063,.204,.651),vec3(.055,.173,.553),t);
+  float rowDir=1.-2.*(1.-smoothstep(.45,.55,abs(p.y)));   // the middle row runs the other way
+  float shf=.25*clamp(swap,-1.,1.)*rowDir;
+  float px=p.x; if(bubCol>-8.) px=bubCol;   // sideways the colours push into their neighbours along the flow
+  float colU=bubCol>-8.?bubCol:clamp(floor(p.x+.5),-2.,2.);   // normal pour: every column keeps its own colour, no mixing
+  float pathM=pathCol>-8.?divW*(1.-smoothstep(-1.5,-1.36,pf.y)):0.;
+  colU=mix(colU,pathCol,pathM); float swp=sw*(1.-pathM)*(1.-smoothstep(1.3,1.5,abs(p.y)));   // the diverted stream steps along the palette, one colour per bubble
+  float s1=mix(clamp(colU+2.,0.,1.),smoothstep(-1.95+shf,-1.05+shf,px),swp);
+  float s2=mix(clamp(colU+1.,0.,1.),smoothstep(-.95+shf,-.05+shf,px),swp);
+  float s3=mix(clamp(colU,0.,1.),smoothstep(.05+shf,.95+shf,px),swp);
+  float s4=mix(clamp(colU-1.,0.,1.),smoothstep(1.05+shf,1.95+shf,px),swp);
+  vec3 inkc=mix(mix(mix(mix(magG,blueG,s1),yellowG,s2),orangeG,s3),purG,s4)+.03*soak*(1.-4.*swc*(1.-swc));
+  // sideways: light pulses ride the streams from entry to exit, following the serpentine
+  float inRing=1.-smoothstep(.37,.43,length(p-cc));
+  float pulse=mix(dS,dR,inRing);
+  // the same wash runs with the upright pour (mirrored when it pours upward)
+  // side pour keeps its wash. upright: a still, soft watercolour tone that never travels
+  float still=.5+.5*sin(p.y*2.9+1.7*sin(p.x*3.1))*sin(p.x*4.3+p.y*1.3);
+  inkc=mix(inkc,vec3(1.),.12*mix(.6*still,pulse,sw));   // a light watercolour wash only, so the colours stay the site's own
+  // clear glass spheres, barely there
+  vec2 q=p-clamp(floor(p+.5),vec2(-2.,-1.),vec2(2.,1.));
+  float RAD=.37, inB=0., big=0., pid=-1.; vec2 rol=vec2(0.);
+  for(int i=0;i<12;i++){ vec2 qb=p-bub[i].xy; if(length(qb)<bub[i].z*1.04){ q=qb; RAD=bub[i].z; inB=1.; big=i==2?1.:0.; rol=roll[i]; pid=i==2?9.:i>4?float(i)-5.:-1.; } }
+  if(dO<aa*2.){ q=(p-obox.xy)/obox.zw; q=mix(q,q*max(abs(q.x),abs(q.y))/max(length(q),1e-4),smoothstep(0.,.4,oinf.z)); RAD=1.; inB=1.; big=0.; rol=vec2(0.); pid=oprint; }
+  float r=length(q)/RAD;
+  float glass=1.-smoothstep(1.-aa*3.,1.+aa*3.,r);
+  float rr=min(r,1.);
+  float cosa=dot(normalize(q+1e-5),vec2(-.6,.8));
+  float arc=(1.-smoothstep(0.,.035,abs(r-.84)))*smoothstep(.6,.95,cosa)*glass;   // faint curved reflection, upper left
+  float shade=glass*(.10+.14*pow(rr,3.)+.10*clamp(-cosa,0.,1.)*rr*rr)+smoothstep(.88,.985,r)*glass*.30+arc*.28;   // soft translucent balloon sheen, kept subtle
+  vec3 gcol=mix(vec3(.84,.91,.99),vec3(.62,.74,.94),clamp(pow(rr,3.)*.9+clamp(-cosa,0.,1.)*rr*.4,0.,1.));
+  gcol=mix(gcol,vec3(1.),arc*.8);
+  float inL=(abs(cc.y)<.5&&inB<.5)?1.:0.;
+  if(inL>.5){
+    vec2 ql=p-cc; float ba=balloonA(ql,cc.x+2.);
+    vec4 T=(abs(ql.x)>.5||abs(ql.y)>.5)?vec4(0.):texture2D(tex,vec2((cc.x+2.+ql.x+.5)/5.,ql.y+.5));
+    gcol=T.rgb/max(T.a,.001); shade=T.a;   // the translucent balloon asset itself, premultiplied
+  }
+  if(inL<.5){
+    vec2 tq=q/(RAD*2.054)+.5;   // the balloon sphere fills the circle
+    vec4 T=(tq.x<0.||tq.x>1.||tq.y<0.||tq.y>1.)?vec4(0.):texture2D(sph,tq);
+    float ta=T.a*.75*glass;
+    gcol=mix(gcol,T.rgb/max(T.a,.001),ta);
+    shade=max(shade*.2,ta);
+  }
+  if(dO<aa*2.) shade*=1.-smoothstep(.1,.9,oinf.z);   // the skin turns clear as the balloon fills
+  shade*=1.-.55*big;   // the large bubble is more transparent
+  float lw=liquid, ga=shade*(1.-lw);
+  vec4 col=vec4(inkc*lw+gcol*ga,lw+ga);
+  if(pid>-.5){   // ink on the skin of the balloon: it wraps round the sphere, rolls with it, and takes its light and reflections
+    vec2 n2=q/RAD; float r2=min(dot(n2,n2),.999);
+    vec3 N=vec3(n2,sqrt(1.-r2)), V=N;
+    float ca=cos(rol.x),sa=sin(rol.x); V=vec3(ca*V.x-sa*V.z,V.y,sa*V.x+ca*V.z);
+    ca=cos(rol.y);sa=sin(rol.y); V=vec3(V.x,ca*V.y-sa*V.z,sa*V.y+ca*V.z);
+    float a=acos(clamp(V.z,-1.,1.));
+    vec2 uvL=V.xy/max(length(V.xy),1e-4)*a/(pid>8.?1.62:1.9)+.5;
+    // the sharpness level is worked out from the size of the balloon, never guessed from neighbouring pixels: no seam where the print ends
+    float inside=step(abs(uvL.x-.5),.498)*step(abs(uvL.y-.5),.498); uvL=clamp(uvL,.004,.996);
+    vec2 uvP=(vec2(mod(pid,4.),1.-floor(pid/4.))+uvL)/vec2(4.,2.);
+#ifdef GL_EXT_shader_texture_lod
+    float lod=max(0.,log2(512.*aa/(min(RAD,1.)*(pid>8.?1.62:1.9)))-.4); if(dO<aa*2.) lod=1.;
+    vec4 L=(pid>8.?texture2DLodEXT(logoT,uvL,lod):texture2DLodEXT(printT,uvP,lod))*inside;
+#else
+    vec4 L=(pid>8.?texture2D(logoT,uvL):texture2D(printT,uvP))*inside;
+#endif
+    L*=glass*.95*(dO<aa*2.?1.-smoothstep(0.,.35,oinf.z):1.);
+    vec4 T=texture2D(sph,n2/2.054+.5); vec3 skin=T.rgb/max(T.a,.001);
+    float lum=dot(skin,vec3(.333));
+    float sheen=smoothstep(.84,1.,lum)*.42+pow(max(dot(N,normalize(vec3(-.5,.62,.6))),0.),14.)*.30+pow(1.-N.z,2.5)*.5;   // window light, soft glare, pale rim
+    vec3 ink=L.rgb*(.80+.25*max(dot(N,normalize(vec3(-.4,.6,.7))),0.))+L.a*skin*sheen;
+    col=vec4(min(ink,vec3(L.a)),L.a)+col*(1.-L.a);
+  }
+  gl_FragColor=col;
+}`;
+
+// Each pattern returns [angle, half-length, thickness, offsetX, offsetY]
+const patterns=[
+  (x,y)=>[(x+y)%2?0:PI/2, .13, .004, 0,0],
+  (x,y)=>[PI/2, .72, .085, 0,0],
+  (x,y)=>[x&&y?PI/4*x*y:0, .7, .08, 0,0],
+  (x,y)=>x||y?[Math.atan2(y,x)+PI/2, x&&y?.5:.75, .09, x*R,y*R]:[0,.55,.07,0,0],
+  (x,y)=>[Math.atan2(y,x), x||y?.6:.1, x||y?.1:.2, 0,0],
+  (x,y)=>[x==y?PI/4:-PI/4, x==y?.75:.35, .08, 0,0]
+];
+
+let target=0, last=0, pointer=null, down=null;
+const state=[];
+for(let i=0;i<9;i++){const x=i%3-1,y=Math.floor(i/3)-1;state.push({x,y,v:patterns[0](x,y)});}
+
+function next(){target=(target+1)%patterns.length;last=performance.now();}
+
+function at(e){
+  const b=c.getBoundingClientRect();
+  return [((e.clientX-b.left)/b.width-.5)*3.5, (.5-(e.clientY-b.top)/b.height)*3.5];
+}
+c.onpointerdown=e=>{pointer=at(e);down=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId);};
+c.onpointermove=e=>{pointer=at(e);};
+c.onpointerup=e=>{
+  if(down&&Math.hypot(e.clientX-down[0],e.clientY-down[1])<8)next();
+  down=null; if(e.pointerType!=='mouse')pointer=null;
+};
+c.onpointerleave=c.onpointercancel=()=>{pointer=null;down=null;};
+c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}};
+
+// swipe left or right: pour sideways. swipe up or down: back to normal
+let goal=0, now_=0, from=null;
+const gears=[...document.querySelectorAll(".logo img")]; let spin=0,dirS=1,lastN=0,flow=0,fd=1,fdL=1,legS=1,flipGoal=1;
+c.style.cursor='grab';
+// five free bubbles under the stream: drag any of them anywhere on the canvas. the biggest is the middle one
+// every balloon except the ones in the header grid can be dragged. five plain ones start on the first screen (the big one carries the logo);
+// Instagram, Share and the five sets of work hang further down, on the stream of their colour, and open with a double tap
+const COLX={orange:-2,pink:-1,brown:0,green:1,blue:2};
+const DROP=[[-2,-.38],[-1.95,.71],[2,0],[0,.5],[-.88,1.86],[2,1.95]];   // x, and how far below the first screen: Instagram, Share, then the sets
+const BUB=[[-.02,2.72],[-.9,1.95],[-2,2.66],[1.05,2.09],[2.01,2.72]].map(([x,y],i)=>({x,y,r:i===2?.7:.37,at:0}))
+  .concat(DROP.map(([x,y],i)=>({x,y:-y,r:0,R:i<2?.37:.73,at:null,w:i<2?null:SETS[i-2],col:i<2?-2:COLX[SETS[i-2].color]})));
+BUB.forEach((b,i)=>Object.assign(b,{i,vx:0,vy:0,pop:0,a:0,b:0,v:0,d:b.r}));
+const WK=BUB.slice(7), HUNG=BUB.slice(5), ORDER=[5,7,8,6,9,10];   // the order they come out in
+let held=-1, grabX=0, grabY=0, tgtX=0, tgtY=0;
+let WW=7.4, HH=5.65, Y0=-1.52, cam=-1.52, PX=100;   // Y0 = bottom of the first screen, cam = bottom of what is in view, PX = pixels per unit
+const barEl=document.querySelector('.topbar'), bar=()=>Math.max(0,barEl.getBoundingClientRect().height-4);
+let baseY=null, pageLow=-9;
+function fit(){const w=c.clientWidth||1,h=c.clientHeight||1;WW=Math.max(5.62,5.65*w/h);HH=WW*h/w;PX=w/WW;Y0=3.53+bar()/PX-HH;   // everything hangs from the top of the screen
+  if(baseY===null){baseY=-2.5;HUNG.forEach(b=>{b.y+=baseY;});}
+  const end=baseY-1.95-.73-.45; pageLow=Math.min(Y0,end);
+  const tall=Math.round(h+Math.max(0,Y0-end)*PX)+'px', el=document.getElementById('tall');
+  if(el.style.height!==tall)el.style.height=tall;
+  cam=Y0-Math.max(0,scrollY)/PX;
+  const hint=document.querySelector('.hint');if(hint){hint.style.right='auto';hint.style.left=(50+(w<560?1.5:2.75)/WW*100)+'%';hint.style.transform='translateX(-50%)';hint.style.opacity=Math.max(0,1-scrollY/120);}}
+function toP(e){const b=c.getBoundingClientRect();return [((e.clientX-b.left)/b.width-.5)*WW,(1-(e.clientY-b.top)/b.height)*HH+cam];}
+const hitB=(px,py)=>{let k=-1,best=1e9;BUB.forEach((b,i)=>{const d=Math.hypot(px-b.x,py-b.y);if(b.r>.2&&d<Math.max(b.r*1.05,24/PX)&&d<best){best=d;k=i;}});return k;};
+let tapAt=null, lastTap={k:-2,t:0};
+c.onpointerdown=e=>{
+  if(e.button>0)return;
+  if(OPEN){shutWork();tapAt=null;return;}
+  const [px,py]=toP(e); held=hitB(px,py); tapAt={x:e.clientX,y:e.clientY,b:held};
+  try{c.setPointerCapture(e.pointerId);}catch(_){}
+  if(held>=0){ptr=[e.clientX,e.clientY];grabX=px-BUB[held].x;grabY=py-BUB[held].y;tgtX=BUB[held].x;tgtY=BUB[held].y;return;}
+  from=[e.clientX,e.clientY];
+};
+c.onpointermove=e=>{
+  if(tapAt&&Math.hypot(e.clientX-tapAt.x,e.clientY-tapAt.y)>9)tapAt=null;
+  if(held>=0){ptr=[e.clientX,e.clientY];return;}
+  if(!from){ if(e.pointerType==='mouse'){const [px,py]=toP(e),b=hitB(px,py);c.style.cursor=b>4?'pointer':'grab';} return; }
+  const dx=e.clientX-from[0], dy=e.clientY-from[1];
+  if(Math.max(Math.abs(dx),Math.abs(dy))<35)return;
+  if(Math.abs(dx)>Math.abs(dy))pour(Math.sign(dx)); else if(e.pointerType==='mouse'){goal=0;flipGoal=dy<0?-1:1;}
+  from=null;
+};
+c.onpointerup=e=>{
+  const t=tapAt; from=null;held=-1;tapAt=null; if(!t)return;
+  const now=performance.now(), twice=lastTap.k===t.b&&now-lastTap.t<450; lastTap=twice?{k:-2,t:0}:{k:t.b,t:now};
+  if(t.b<0){ if(twice&&goal!==0)goal=0; return; }     // double tap on the white: the pour falls straight again
+  if(t.b<5)return;
+  BUB[t.b].pop=1; if(twice){ if(e.pointerType==='mouse')act(t.b); else {due=t.b;setTimeout(runDue,60);} } else say(t.b,UI().tap);
+};
+let due=-1; function runDue(){const k=due;due=-1;if(k>=0)act(k);}
+c.addEventListener('touchend',runDue);
+function act(k){ if(k===5)goInstagram(); else if(k===6)goShare(); else openWork(k-7); }
+let ptr=[0,0];
+function follow(){ if(held<0)return; const h=c.clientHeight, e=tapAt?0:ptr[1]>h-56?1:ptr[1]<56?-1:0;   // holding a balloon at the edge scrolls the page along
+  if(e){const y0=scrollY; scrollBy(0,e*7); if(scrollY!==y0)cam=Y0-Math.max(0,scrollY)/PX;}
+  const [px,py]=toP({clientX:ptr[0],clientY:ptr[1]}); tgtX=px-grabX; tgtY=py-grabY; }
+c.onpointercancel=()=>{from=null;held=-1;tapAt=null;};
+const pour=d=>{goal=d;};   // works anywhere on the page, and scrolling never changes it
+const atEnd=()=>scrollY>=document.documentElement.scrollHeight-innerHeight-2;
+// touch: a finger on a movable bubble drags it, anywhere else it scrolls. pulling down at the very top turns the flow round
+let pull=null;
+c.addEventListener('touchstart',e=>{const q=e.touches[0],[px,py]=toP(q);pull=null;
+  if(e.touches.length===1&&!OPEN&&hitB(px,py)>=0){if(e.cancelable)e.preventDefault();}
+  else if(e.touches.length===1&&(scrollY<=1||atEnd()))pull=[q.clientX,q.clientY,scrollY<=1,atEnd()];},{passive:false});
+c.addEventListener('touchend',e=>{const q=e.changedTouches[0];
+  if(pull){const dx=q.clientX-pull[0],dy=q.clientY-pull[1];   // pulling past the top or the bottom of the page
+    if(Math.abs(dy)>60&&Math.abs(dy)>Math.abs(dx)*1.5&&(dy>0?pull[2]&&scrollY<=1:pull[3]&&atEnd())){if(goal!==0)goal=0;else flipGoal=-flipGoal;}} pull=null;});
+// trackpad: two fingers sideways count once per gesture, however long the glide lasts
+let wheelT=0, wheelX=0, wheelDone=false;
+addEventListener('wheel',e=>{
+  if(OPEN){e.preventDefault();return;}
+  if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||e.ctrlKey)return;
+  e.preventDefault(); const t=performance.now(); if(t-wheelT>160){wheelX=0;wheelDone=false;} wheelT=t; wheelX+=e.deltaX;
+  if(!wheelDone&&Math.abs(wheelX)>45&&!OPEN){wheelDone=true;pour(-Math.sign(wheelX));}
+},{passive:false});
+addEventListener('scroll',()=>{ document.documentElement.classList.toggle('low',scrollY>document.getElementById('tall').offsetHeight-innerHeight*.5); if(OPEN&&OPEN.to&&Math.abs(scrollY-OPEN.sy)>50)shutWork(); },{passive:true});
+// link bubbles
+const stage=document.querySelector('.stage'), $=(t,cl,h)=>{const e=document.createElement(t);if(cl)e.className=cl;if(h)e.innerHTML=h;return e;};
+const tip=$('div','icon','<b></b>'); let tipK=5; stage.append(tip);
+let sayT=0; function say(k,t){tipK=k;tip.firstChild.textContent=t;tip.classList.add('say');clearTimeout(sayT);sayT=setTimeout(()=>tip.classList.remove('say'),1500);}
+function goInstagram(){open(INSTAGRAM,'_blank','noopener');}
+// Share opens the device's own menu (AirDrop, Messages, WhatsApp...). where the browser has none, or forbids it, a menu of the page takes its place
+const sheet=document.getElementById('sheet');
+async function goShare(){
+  const u=location.href, data={title:document.title,url:u};
+  if(navigator.share){try{await navigator.share(data);return;}catch(err){if(err.name==='AbortError')return;}}
+  const T=encodeURIComponent(document.title+' '+u), q=k=>sheet.querySelector('[data-k='+k+']');
+  q('wa').href='https://wa.me/?text='+T; q('sms').href='sms:?&body='+T; q('mail').href='mailto:?subject='+encodeURIComponent(document.title)+'&body='+encodeURIComponent(u);
+  sheet.querySelector('small').textContent=location.host||'myooz'; q('copy').lastChild.textContent=UI().copy; if(!sheet.open)sheet.showModal();
+}
+sheet.addEventListener('click',async e=>{
+  if(e.target===sheet){sheet.close();return;}
+  const b=e.target.closest('[data-k]'); if(!b)return;
+  if(b.dataset.k!=='copy'){sheet.close();return;}
+  let ok=true; try{await navigator.clipboard.writeText(location.href);}catch(_){ const t=$('textarea');t.value=location.href;sheet.append(t);t.select();try{ok=document.execCommand('copy');}catch(_){ok=false;}t.remove(); }
+  b.lastChild.textContent=ok?UI().copied:UI().denied; if(ok)setTimeout(()=>sheet.close(),700);
+});
+// the balloons that open: one set each, its pieces side by side
+let OPEN=null; const cap=document.getElementById('cap'), focusEl=document.getElementById('focus'), view=document.getElementById('view'), rail=document.getElementById('rail'), capT=document.getElementById('capT'), prev=document.getElementById('prev'), next_=document.getElementById('next');
+HUNG.forEach(b=>{
+  const el=b.el=$('button','hot'); el.setAttribute('aria-label',b.w?'Open '+b.w.name:b.i===5?'Instagram':'Share this page');
+  el.onfocus=()=>{ if(!OPEN&&el.matches(':focus-visible')){HUNG.forEach(q=>{q.at=q.at||performance.now();});scrollTo({top:(Y0-(b.y-HH/2))*PX});} };
+  el.onclick=()=>{ if(!OPEN)act(b.i); };
+  stage.insertBefore(el,c);
+});
+// taste = a silent excerpt while the piece is stepping forward by itself. it only shows once it is really playing; until then the cover stays
+function player(u,taste,from=40){
+  let m=u.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/); let src=null; const yt=!!m;
+  if(m)src='https://www.youtube-nocookie.com/embed/'+m[1]+'?autoplay=1&playsinline=1&rel=0&enablejsapi=1'+(taste?'&mute=1&controls=0&disablekb=1&fs=0&start='+from:'');
+  else if((m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/)))src='https://player.vimeo.com/video/'+m[1]+'?autoplay=1'+(taste?'&muted=1&background=1#t='+from+'s':'');
+  const cls='live'+(taste?' taste':'');
+  if(!src){const v=$('video',cls);v.src=u;v.autoplay=v.playsInline=true;v.muted=!!taste;v.controls=!taste;if(taste){v.onloadedmetadata=()=>{v.currentTime=Math.min(from,v.duration/3);};v.onplaying=()=>v.classList.add('seen');}return v;}
+  const f=$('iframe',cls);f.src=src;f.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';f.allowFullscreen=true;f.title='Video';f.referrerPolicy='strict-origin-when-cross-origin';
+  if(!yt){f.onload=()=>f.classList.add('seen');return f;}
+  let heard=false, tries=0; const hear=e=>{ if(e.source!==f.contentWindow)return; heard=true; let d;try{d=JSON.parse(e.data);}catch(_){return;}
+    if((d.event==='onStateChange'&&d.info===1)||(d.info&&d.info.playerState===1))f.classList.add('seen'); };
+  addEventListener('message',hear);
+  const ask=setInterval(()=>{ tries++;
+    if(!f.isConnected){ if(tries>4){clearInterval(ask);removeEventListener('message',hear);} return; }
+    if(!heard)try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');}catch(_){}
+    if(!heard&&!taste&&tries>28){ clearInterval(ask);removeEventListener('message',hear); const n=$('span','live note',UI().note); f.replaceWith(n); }
+  },250);
+  return f;
+}
+const poster=t=>{const m=t.video&&t.video.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return t.image||(m?'https://i.ytimg.com/vi/'+m[1]+'/maxresdefault.jpg':'');};
+// the grid: rows of equal width, as many as fill the balloon best. then, now and then, one piece at random steps forward for a moment
+const list=w=>typeof w.items==='string'?(ART[w.items]||[]):w.items.length?w.items:[{title:UI().soon,soon:true}], still_=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+let tiles=[], bag=[], clock=0, pinned=false, shown=-1;
+function fill(w){
+  clearTimeout(clock); pinned=false; shown=-1; bag=[]; rail.classList.remove('lit');
+  tiles=list(w).map((t,i)=>{
+    const el=$('div','tile'), src=poster(t), T={t,el,a:t.a||w.shape||1}; el.tabIndex=0;el.setAttribute('role','button');el.setAttribute('aria-label',t.title+' '+(i+1));
+    el.onkeydown=e=>{ if(e.target===el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();el.click();} };
+    if(src){const im=t.im||(t.im=$('img'));im.alt='';im.draggable=false;const yt=!t.image; if(yt)im.style.objectFit='cover';
+      const plain=()=>{ if(yt&&/maxres/.test(im.src))im.src=src.replace('maxresdefault','hqdefault'); else if(im.isConnected){const n=$('span','ph');n.textContent=t.title;im.replaceWith(n);} };
+      im.onerror=plain; im.onload=()=>{ if(yt){ if(im.naturalWidth<=120)plain(); return; } const a=im.naturalWidth/im.naturalHeight;if(!t.a&&Math.abs(a-T.a)>.02){T.a=a;lay();}};if(im.getAttribute('src')!==src)im.src=src;el.append(im);}
+    else{const n=$('span','ph');n.textContent=t.title;el.append(n);}
+    if(t.video)el.append($('span','play','<svg viewBox="0 0 24 24" width="34" height="34"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'));
+    if(t.soon){el.style.pointerEvents='none';el.removeAttribute('role');el.tabIndex=-1;el.lastChild.style.background='none';}
+    if(t.link){const g=$('a','go',UI().visit);g.href=t.link;g.target='_blank';g.rel='noopener';el.append(g);}
+    el.onclick=e=>{ if(e.target.closest('.go'))return;
+      if(shown===i&&pinned){ if(t.video&&!el.querySelector('.live:not(.taste)'))el.append(player(t.video)); else release(); }
+      else { pin(i); if(t.video)el.append(player(t.video)); } };
+    return T; });
+  rail.replaceChildren(...tiles.map(T=>T.el)); lay();
+}
+setTimeout(()=>SETS.forEach(w=>list(w).forEach(t=>{ if(t.image&&!t.im){t.im=$('img');t.im.src=t.image;t.im.decode&&t.im.decode().catch(()=>{});} })),1500);   // ready before anyone opens them
+function lay(){
+  if(!OPEN||!tiles.length)return; const W=OPEN.hx*2*PX, H=OPEN.hy*2*PX, m=Math.max(10,W*.022), g=Math.max(4,W*.009), w=W-2*m, h=H-2*m, n=tiles.length;
+  rail.style.width=W+'px'; rail.style.height=H+'px'; let best=null;
+  for(let R=1;R<=n;R++){   // share the pieces out over R rows of about the same length
+    const sum=tiles.reduce((s,T)=>s+T.a,0), rows=[]; let row=[],acc=0;
+    tiles.forEach((T,i)=>{ row.push(T);acc+=T.a; if(acc>=sum*(rows.length+1)/R-T.a*.5&&rows.length<R-1&&n-i-1>=R-rows.length-1){rows.push(row);row=[];} }); if(row.length)rows.push(row);
+    const hs=rows.map(r=>(w-g*(r.length-1))/r.reduce((s,T)=>s+T.a,0)), total=hs.reduce((a,b)=>a+b,0), k=Math.min(1,(h-g*(rows.length-1))/total);
+    const area=total*k*k*w*Math.pow(Math.min(...hs)/Math.max(...hs),.8); if(!best||area>best.area)best={area,rows,hs,k,total};
+  }
+  const {rows,hs,k,total}=best; let y=(H-total*k-g*(rows.length-1))/2;
+  rows.forEach((r,j)=>{ const rh=hs[j]*k; let x=(W-rh*r.reduce((s,T)=>s+T.a,0)-g*(r.length-1))/2;
+    for(const T of r){ const z=T.t.max||.9, bw=Math.min(W*z,H*z*T.a), bh=bw/T.a;   // every piece is laid out at its large size and shown small, so it stays sharp when it grows
+      T.el.style.width=bw+'px';T.el.style.height=bh+'px'; T.small='translate('+x+'px,'+y+'px) scale('+rh/bh+')'; T.big='translate('+(W-bw)/2+'px,'+(H-bh)/2+'px)'; x+=rh*T.a+g; }
+    y+=rh+g; });
+  tiles.forEach((T,i)=>{T.el.style.transform=i===shown?T.big:T.small;});
+}
+const hush=()=>rail.querySelectorAll('.live').forEach(n=>n.remove());
+function show(i){ hush(); const o=tiles[shown]; if(o){o.el.classList.remove('on');o.el.classList.add('off');o.el.style.transform=o.small;setTimeout(()=>o.el.classList.remove('off'),900);}
+  shown=i; const T=tiles[i]; rail.classList.toggle('lit',!!T); if(T){T.el.classList.remove('off');T.el.classList.add('on');T.el.style.transform=T.big;} caption(); }
+function wander(wait){ clearTimeout(clock); if(still_()||tiles.length<2)return; clock=setTimeout(()=>{ if(!OPEN||!OPEN.live||pinned)return;
+  if(document.hidden){wander(1000);return;}
+  if(shown>=0){show(-1);wander(1300);return;}
+  if(!bag.length){bag=tiles.map((_,i)=>i).filter(i=>!tiles[i].t.calm);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]];}}   // everyone gets a turn before anyone repeats
+  const i=bag.pop(), t=tiles[i].t; show(i);
+  if(t.video){ setTimeout(()=>{ if(OPEN&&shown===i&&!pinned&&!tiles[i].el.querySelector('.live'))tiles[i].el.append(player(t.video,true,t.from)); },700); wander(11000); }   // clips play a little, without sound
+  else wander(3000); },wait); }
+function pin(i){ pinned=true; clearTimeout(clock); show(i); }
+function release(){ pinned=false; show(-1); wander(2200); }
+rail.onclick=e=>{ if(e.target===rail&&shown>=0)release(); };
+function caption(){ if(!OPEN)return; const T=tiles[shown]; capT.textContent=T&&!T.t.soon?T.t.title:OPEN.b.w.name; const u=T&&(T.t.video||T.t.link), o=document.getElementById('out'); o.hidden=!u; if(u)o.href=u; prev.hidden=next_.hidden=tiles.length<2; prev.disabled=next_.disabled=false; }
+function slide(d){ if(OPEN&&OPEN.live&&tiles.length)pin(((shown<0?(d>0?-1:0):shown)+d+tiles.length)%tiles.length); }
+prev.onclick=()=>slide(-1); next_.onclick=()=>slide(1);
+addEventListener('resize',()=>{ if(OPEN){fit();measure(OPEN);lay();} });
+function measure(o){ const f=HH-bar()/PX; o.hx=Math.min(WW*.462,4.4); o.hy=f*.405; o.y=cam+f/2+.12; }
+function openWork(i){
+  const b=WK[i]; obox.set([b.x,b.y,b.r,b.r]); OPEN={b,k:0,v:0,to:1,sy:scrollY,hx:1,hy:1,y:cam+HH/2+.12,r:b.r,live:false}; measure(OPEN); fill(b.w); caption();
+}
+function shutWork(){ if(!OPEN||!OPEN.to)return; OPEN.to=0; clearTimeout(clock); show(-1); view.classList.remove('up'); cap.classList.remove('on'); if(cap.contains(document.activeElement)||view.contains(document.activeElement))OPEN.b.el.focus({preventScroll:true}); }
+document.getElementById('shut').onclick=shutWork;
+addEventListener('keydown',e=>{if(!OPEN)return;if(e.key==='Escape')shutWork();if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1);});
+const obox=new Float32Array(4), oinf=new Float32Array(3);
+function stepWorks(now,dt,still){
+  let free=true;   // they come out one after another, never out of turn
+  ORDER.forEach((k,n)=>{ const b=BUB[k];
+    if(b.at===null&&free&&b.y+b.R*.6>cam&&(n===0||now-BUB[ORDER[n-1]].at>130||still))b.at=now;
+    if(b.at===null){free=false;return;}
+    if(still)b.r=b.R; else for(let j=0;j<2;j++){b.v+=((b.R-b.r)*150-b.v*13)*dt/2;b.r=Math.max(0,b.r+b.v*dt/2);} });
+  obox.fill(0);
+  if(OPEN){ const o=OPEN,b=o.b;
+    if(still){o.k=o.to;o.v=0;} else for(let k=0;k<2;k++){o.v+=((o.to-o.k)*(o.to?95:150)-o.v*(o.to?14:22))*dt/2;o.k+=o.v*dt/2;}
+    const k=Math.max(0,o.k), m=(p,q)=>p+(q-p)*k, hx=m(b.r,o.hx), hy=m(b.r,o.hy);
+    const e=Math.min(1,k), cr=Math.min(hx,hy)*(1-e)+Math.min(.14,hy)*e;
+    obox.set([m(b.x,0),m(b.y,o.y),hx,hy]); oinf.set([cr,b.col,e]);
+    if(o.to&&!o.live&&k>.97){ o.live=true; view.classList.add('up'); cap.classList.add('on'); wander(1200); }
+    cap.style.left='50%'; cap.style.top=Math.min((cam+HH-(o.y-o.hy))*PX+18,c.clientHeight-62)+'px';
+    if(!o.to&&k<.012&&Math.abs(o.v)<.3){OPEN=null;obox.fill(0);}
+  }
+  for(const b of BUB){ const o=OPEN; b.d=b.r;   // the bubbles behind let their air out while the chosen one takes it
+    if(o&&!path&&o.b!==b&&Math.abs(b.x)<o.hx+b.r&&b.y-b.r<o.y+o.hy+.1&&b.y+b.r>o.y-o.hy-.75)b.d=b.r*(1-Math.min(1,Math.max(0,o.k)*1.25)); }
+  let f=null;
+  for(const b of HUNG){ const el=b.el, h=b.d, on=h>.03&&b.y+h>cam&&b.y-h<cam+HH;
+    el.style.width=el.style.height=2*Math.max(h,.1)*PX+'px'; el.style.transform=on?'translate('+((b.x-h+WW/2)*PX)+'px,'+((cam+HH-b.y-h)*PX)+'px)':'translate(-9999px,0)';
+    if(!OPEN&&el.matches(':focus-visible'))f=b; }
+  view.style.visibility=OPEN?'visible':'hidden';
+  if(OPEN){ const e=oinf[2], z=Math.max(obox[2]/OPEN.hx,obox[3]/OPEN.hy); rail.style.transform='scale('+z+') translate(-50%,-50%)'; view.style.width=2*obox[2]*PX+'px';view.style.height=2*obox[3]*PX+'px';view.style.borderRadius=oinf[0]*PX+'px';view.style.opacity=Math.min(1,Math.max(0,(e-.12)/.5));
+    view.style.transform='translate('+((obox[0]-obox[2]+WW/2)*PX)+'px,'+((cam+HH-obox[1]-obox[3])*PX)+'px)'; }
+  focusEl.style.display=f?'block':'none';
+  if(f){const R=(f.r+.09)*PX;focusEl.style.width=focusEl.style.height=2*R+'px';focusEl.style.transform='translate('+((f.x+WW/2)*PX-R-2)+'px,'+((cam+HH-f.y)*PX-R-2)+'px)';}
+  {const b=BUB[tipK];tip.style.transform='translate('+(Math.max(-WW/2+.85,Math.min(WW/2-.85,b.x))+WW/2)*PX+'px,'+(cam+HH-b.y)*PX+'px)';tip.firstChild.style.marginTop=-(b.r*PX+20)+'px';}
+}
+// the letters and the spheres round them act as one closed block: no balloon can slip in between them.
+// where the window leaves no room beside the block it reaches from edge to edge, so nothing gets wedged at the sides either
+const roomBeside=r=>WW/2-r>=2.37+r+.03;
+function outside(x,y,r,b){   // the nearest place out of the block; the way out already taken is kept until another is clearly closer
+  const m=.382+r, Y=1+m;
+  if(b.down>0&&y<Y&&y>-Y&&(Math.abs(x)<2+m||!roomBeside(r)))return [x,-Y];
+  if(!roomBeside(r)){
+    if(Math.abs(y)>=Y){b.way=y>0?0:1;return [x,y];}
+    const d=[-y,y]; if(b.way>1||b.way===undefined)b.way=y>=0?0:1; if(d[b.way]>.25)b.way=1-b.way;
+    return [x,b.way?-Y:Y];
+  }
+  const qx=Math.max(-2,Math.min(2,x)),qy=Math.max(-1,Math.min(1,y)),dx=x-qx,dy=y-qy,d=Math.hypot(dx,dy);
+  if(d>=m)return [x,y];
+  if(d>1e-4)return [qx+dx/d*m,qy+dy/d*m];
+  const D=[1-y,1+y,2+x,2-x]; let k=D.indexOf(Math.min(...D)); if(b.way!==undefined&&D[b.way]<D[k]+.2)k=b.way; b.way=k;
+  return k===0?[x,Y]:k===1?[x,-Y]:k===2?[-2-m,y]:[2+m,y];
+}
+function solid(b){
+  b.down=Math.max(0,(b.down||0)-1);
+  const [x,y]=outside(b.x,b.y,b.r,b), d=Math.hypot(x-b.x,y-b.y);
+  if(d<=.1){b.x=x;b.y=y;} else {const k=Math.min(1,Math.max(.08,d*.1)/d);b.x+=(x-b.x)*k;b.y+=(y-b.y)*k;}   // caught deep inside (let go halfway across): it glides out by itself
+}
+function stepBubbles(){
+  follow();
+  for(const b of BUB){ const [x,y]=outside(b.x,b.y,b.r,b); b.jam=Math.max(0,(b.jam||0)+(Math.hypot(x-b.x,y-b.y)>.02?1:-.5)); if(b.jam>40&&!b.down){b.jam=0;b.down=600;} }   // no space left above: it leaves through the bottom, where there is plenty
+  BUB.forEach((b,i)=>{
+    const px=b.x,py=b.y;
+    if(i===held){   // it follows the finger, but only to places outside the block: carried past the middle, it crosses to the other side in one go
+      const [x,y]=outside(tgtX,tgtY,b.r,b), dx=x-b.x,dy=y-b.y,d=Math.hypot(dx,dy),k=d>.3?.3/d:1; b.x+=dx*k;b.y+=dy*k;
+    }else{b.x+=b.vx;b.y+=b.vy;b.vx*=.92;b.vy*=.92;solid(b);}
+    b.vx=b.x-px;b.vy=b.y-py;
+    if(i!==held){b.vx*=.9;b.vy*=.9;}
+  });
+  for(let k=0;k<3;k++){
+    for(let i=0;i<BUB.length;i++)for(let j=i+1;j<BUB.length;j++){   // bubbles push each other
+      const a=BUB[i],b=BUB[j],dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1e-3,m=a.r+b.r+.02;
+      if(d<m){const push=(m-d),nx=dx/d,ny=dy/d,wa=i===held?0:(j===held?1:.5),wb=j===held?0:(i===held?1:.5);
+        a.x-=nx*push*wa;a.y-=ny*push*wa;b.x+=nx*push*wb;b.y+=ny*push*wb;}
+    }
+    BUB.forEach((b,i)=>{if(i!==held)solid(b);b.x=Math.max(-WW/2+b.r,Math.min(WW/2-b.r,b.x));b.y=Math.max(pageLow+b.r,Math.min(Y0+HH-b.r-bar()/PX,b.y));});
+  }
+}
+const bubArr=new Float32Array(48), rollArr=new Float32Array(24);
+// where the exit stream goes: it lands on a bubble, runs all round it, leaves from its side like the fixed spheres,
+// then carries on into a neighbouring bubble or turns and falls
+let vy=1;
+function exitPath(sgn,vy){
+  const B=BUB.filter(b=>b.r>.12).map(b=>OPEN&&OPEN.b===b&&obox[2]>0?{x:obox[0],y:obox[1]*vy,r:Math.min(obox[2],obox[3])}:{x:b.x,y:b.y*vy,r:b.r});   // the stream follows the balloon that is being blown up
+  const seg=new Float32Array(80), len=new Float32Array(20), ring=new Float32Array(20), land=new Float32Array(10), scol=new Float32Array(20), pcol=new Float32Array(20), arc=new Float32Array(20), acol=new Float32Array(5);
+  let na=0;
+  let x=-2*sgn, y=-1.36, L=-.09, n=0, k=0; const used=new Set();
+  // the stream zigzags: the row above it (the fixed spheres) flowed towards the exit column, so the first row of bubbles flows back the other way (dir = sgn),
+  // and every level after that turns round again. the colour steps one place along the palette per bubble, in that same sense
+  let lvl=sgn, ci=Math.max(-2,Math.min(2,-2*sgn));
+  const line=(ax,ay,bx,by)=>{if(k<20){seg.set([ax,ay,bx,by],k*4);len[k]=L;scol[k]=ci;k++;L+=Math.hypot(bx-ax,by-ay);}};
+  const wrap=(b,lx,ly,dout)=>{used.add(b);ring.set([b.x,b.y,b.r,L],n*4);const m=Math.hypot(lx-b.x,ly-b.y)||1;const ux=(lx-b.x)/m,uy=(ly-b.y)/m;land.set([ux,uy],n*2);
+    const th=Math.acos(Math.max(-1,Math.min(1,ux*dout)));   // angle from where it lands to where it leaves (the side facing the flow)
+    const c0=ci; ci=Math.max(-2,Math.min(2,ci+sgn)); pcol.set([c0,ci,th,0],n*4); n++;};
+  while(n<5){
+    let hit=null, top=-1e9;
+    for(const b of B){const dx=x-b.x; if(used.has(b)||b.y>=y||Math.abs(dx)>=b.r*.97)continue; const t=b.y+Math.sqrt(b.r*b.r-dx*dx); if(t<y+.3&&t>top){top=t;hit=b;}}
+    if(!hit)break;
+    const dir=lvl; lvl=-lvl;
+    line(x,y,x,top); wrap(hit,x,top,dir); L+=hit.r*Math.PI/2;
+    let cur=hit;
+    for(;;){   // along the row: any bubble level with this one, close by on the outgoing side
+      let nx=null;
+      for(const b of B){const g=(b.x-cur.x)*dir; if(used.has(b)||g<=0||g>cur.r+b.r+.9||Math.abs(b.y-cur.y)>Math.max(b.r,cur.r)*.8)continue; if(!nx||g<(nx.x-cur.x)*dir)nx=b;}
+      if(!nx||n>=5)break;
+      line(cur.x+dir*cur.r,cur.y,nx.x-dir*nx.r,nx.y); wrap(nx,nx.x-dir*nx.r,nx.y,dir); L+=nx.r*Math.PI; cur=nx;
+    }
+    x=cur.x+dir*(cur.r+.006); y=cur.y;   // it leaves where the surface turns vertical and simply falls: no hook in mid air
+  }
+  line(x,y,x,vy>0?cam-1:-(Y0+HH)-1);
+  return {seg,len,ring,land,scol,pcol,arc,acol,total:L,used,B};
+}
+// the paint in each column. nothing is ever switched off: a length of paint has a tip (L) that falls and an end (B) that drains after it.
+// heights run against the flow: upstream is positive, whichever way it pours. {s: where that end started, t: when it was let go (null = holds still)}
+const FAR=40, hold=s=>({s,t:null}), drop=(s,t)=>({s,t});
+const COL=[0,1,2,3,4].map(()=>[{L:hold(-FAR),B:hold(FAR)}]);
+let gP=0, fP=1, path=null, wait=null, gapL=null, gapB=null, snapT=null, coverV=0;
+const up=()=>(flipGoal>0?Y0+HH:-cam)+.15, low=()=>-(flipGoal>0?-cam:Y0+HH)-.3;
+// where a falling end has got to. every free bubble on the way costs the time it takes to run round it
+function fall(e,i,now){
+  if(e.t===null)return [e.s,e.s];
+  const u=Math.max(0,(now-e.t)/1000); let f=e.s-.45*u-.85*u*u;
+  const on=BUB.filter(b=>b.r>.1).filter(b=>Math.abs(b.x-(i-2))<b.r*.96).map(b=>({h:b.y*flipGoal,r:b.r,w:Math.sqrt(b.r*b.r-(b.x-(i-2))**2)})).filter(b=>b.h+b.w<e.s).sort((a,b)=>(b.h+b.w)-(a.h+a.w));
+  for(const b of on){ const top=b.h+b.w; if(f>=top)break; const D=Math.PI*b.r*1.15, t=top-f;
+    if(t<D)return [Math.max(f,b.h),top-2*b.w*t/D];
+    f+=D-2*b.w; }
+  return [f,f];
+}
+function pourStep(now,g){
+  const F=flipGoal, ms=1000, each=fn=>COL.forEach((c,i)=>fn(c,i,i-2));
+  const fresh=(c,t)=>c.push({L:drop(up(),t),B:hold(FAR)});
+  const run=(t,d)=>Math.max(0,(now-t)/ms-d), q0=c=>c.forEach(q=>{q.exit=0;});
+  const endless=c=>c.some(q=>q.B.s===FAR);
+  if(F!==fP){   // the flow turned round: what was the tip is now the end
+    each((c,i)=>{ for(const q of c){ const l=Math.max(fall(q.L,i,now)[0],q.min||-FAR), b=fall(q.B,i,now)[0];
+      q.L=b>=FAR?hold(-FAR):drop(-b,now); q.B=l<=-FAR?hold(FAR):drop(-l+.6,now); q.min=0; }
+      q0(c); if(g===0&&gP===0&&!endless(c))fresh(c,now); });
+    if(gP===0&&path&&!path.ret){ if(path.back!==null){path.keep=-.85+1.2*run(path.back,0)+1.6*run(path.back,0)**2;path.back=null;} path.ret=now; }
+  }
+  if(g!==gP){
+    if(g!==0){
+      const entry=-2*g;
+      each((c,i,x)=>{
+        const out=[];
+        for(const q of c){
+          const l=fall(q.L,i,now)[0], b=fall(q.B,i,now)[0];
+          if(gP===0)out.push({L:hold(l),B:hold(b),grid:1});   // what is on the shapes stays there while the side pour takes over
+          if(gP!==0){ if(x!==entry&&q.B.s===FAR)q.B=drop(up()+.7,now); out.push(q); continue; }
+          if(b>1.4)out.push({L:q.L,B:q.B.s===FAR&&x!==entry?drop(up()+.7,now):q.B,min:.9});          // above the grid: the tap closes, the rest of the stream falls in
+          if(l<-1.3)out.push({L:q.L,B:b>-.65?drop(-.65,now):q.B});                                    // below it: the stream lets go of the sphere and falls away
+        }
+        c.length=0; c.push(...out);
+        if(x===entry&&!out.some(q=>q.B.s===FAR&&!q.grid)){ fresh(c,now); c[c.length-1].min=.9; }
+      });
+      if(gP===0){ gapB=now; gapL=null; snapT=null; } else { gapL=now+1e9; snapT=now; }
+      const n={sgn:-g,vy,t:now,back:null,ret:null};
+      if(!path)path=n; else if(path.sgn!==n.sgn||path.vy!==n.vy||path.back!==null||path.ret){ wait=n; if(path.back===null&&!path.ret)path.back=now; }
+    }else{   // back to the upright pour: the paint on every shape stays where it is and starts to run off
+      const same=F===vy, entry=-2*gP; wait=null;
+      each((c,i,x)=>{
+        const t=now+(2-gP*x)*120, q={L:drop(-1.3,now+100),B:drop(2.1,t)};
+        const k=x===entry?c.findIndex(q=>same?q.B.s===FAR&&fall(q.L,i,now)[0]<1.4:q.L.s===-FAR):-1;
+        const g0=c.findIndex(o=>o.grid); if(g0>=0)c.splice(g0,1);
+        if(k>=0){ c.splice(k,1); if(same)q.B=hold(FAR); else q.L=hold(-FAR); }   // the column that was already pouring simply keeps going
+        if(same&&path&&path.back===null&&!path.ret&&x===-entry){ q.L=hold(-1.3); q.exit=1; }
+        for(let j=c.length-1;j>=0;j--){ const o=c[j]; if(o.min&&o.B.s<FAR&&fall(o.L,i,now)[0]<1.4){ if(q.B.s<FAR)q.B=o.B; c.splice(j,1); } else o.min=0; }   // what is still falling in joins the paint below it
+        c.unshift(q); if(!endless(c))fresh(c,t);
+      });
+      if(!same&&path&&!path.ret)path.ret=now;
+      gapL=now; gapB=null; snapT=now; coverV=0;
+    }
+  }
+  gP=g; fP=F;
+  const dt=1/18; coverV=g!==0?Math.min(1,coverV+dt):0;
+  const arr=new Float32Array(80).fill(99);
+  each((c,i)=>{
+    for(let j=c.length-1;j>=0;j--){ const q=c[j], l=fall(q.L,i,now), b=fall(q.B,i,now);
+      if(q.exit&&b[0]<-.7){ if(path&&path.back===null)path.back=now; c.splice(j,1); continue; }
+      if(b[0]<low()||(q.grid&&coverV>=1)||(q.min&&b[0]<1.3)){ c.splice(j,1); continue; }
+      if(l[0]<low()-.3&&q.L.t!==null)q.L=hold(-FAR);
+    }
+    c.sort((a,b)=>fall(b.L,i,now)[0]-fall(a.L,i,now)[0]); if(c.length>4)c.length=4;
+    c.forEach((q,k)=>{ const l=fall(q.L,i,now), b=fall(q.B,i,now), m=q.min||-FAR; arr.set([Math.max(l[0],m),q.grid?60:Math.max(l[1],m),b[0],b[1]],(i*4+k)*4); });
+  });
+  let P=null, head=0, back=-9;
+  if(path){
+    P=exitPath(path.sgn,path.vy);
+    head=run(path.t,0)*3;
+    if(path.ret){ const u=run(path.ret,0); head=Math.min(run(path.t,0)*3-u*3,P.total)-1.2*u-3*u*u; }
+    if(path.keep!==undefined)back=path.keep;
+    if(path.back!==null){ const u=run(path.back,0); back=-.85+1.2*u+1.6*u*u; }
+    if(back>P.total||(path.ret&&head<Math.max(-.2,back))){ path=null; P=null; if(wait){ path=wait; path.t=now; wait=null; P=exitPath(path.sgn,path.vy); head=0; back=-9; } }
+  }
+  if(!P)P=exitPath(1,1);
+  const near=BUB.map((b,i)=>{ if(!path)return 0; for(let k=0;k<5;k++)if(P.ring[k*4+2]>0&&Math.abs(P.ring[k*4]-b.x)<.001&&Math.abs(P.ring[k*4+1]*path.vy-b.y)<.001){
+    const L=P.ring[k*4+3], c=v=>Math.max(0,Math.min(1,v)); return c((head-L)/.5+1)*(1-c((back-L-Math.PI*b.r)/.3)); } return 0; });
+  const ul=gapL===null?9:run(gapL,.05), ub=gapB===null?9:run(gapB,0);
+  return {arr,P,head,back,near,link:[ul>2?9:.4*ul+1.6*ul*ul,ub>1?9:.5*ub+2.2*ub*ub],snap:snapT===null?1:Math.min(1,run(snapT,0)/.55)};
+}
+c.onpointerleave=null;
+c.tabIndex=0;
+addEventListener('keydown',e=>{ if(OPEN||sheet.open)return;
+  if(e.key==='ArrowRight')pour(1); else if(e.key==='ArrowLeft')pour(-1);
+  else if(e.key==='ArrowUp'&&scrollY<=1){e.preventDefault();goal=0;flipGoal=-1;}
+  else if(e.key==='ArrowDown'&&scrollY<=1&&(goal!==0||flipGoal<0)){e.preventDefault();goal=0;flipGoal=1;} });
+if(!gl){document.getElementById('msg').textContent='This animation needs WebGL, which this browser has turned off.';}
+else{
+  gl.getExtension('EXT_shader_texture_lod');
+  const prog=gl.createProgram(), locs={}, find=gl.getUniformLocation.bind(gl); gl.getUniformLocation=(p,n)=>n in locs?locs[n]:(locs[n]=find(p,n));   // looked up once, not every frame
+  let sharp=0, floor=1, slow=0, prevT=0;
+  [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]].forEach(([t,src])=>{
+    const s=gl.createShader(t);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(prog,s);
+  });
+  gl.linkProgram(prog);gl.useProgram(prog);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+  const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+  gl.uniform1i(gl.getUniformLocation(prog,'tex'),0);
+  const sdfTex=gl.createTexture();gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,sdfTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+  gl.uniform1i(gl.getUniformLocation(prog,'sdfT'),1);
+  const sdfImg=new Image();
+  sdfImg.onload=()=>{gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,sdfTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.NONE);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sdfImg);gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL,gl.BROWSER_DEFAULT_WEBGL);gl.activeTexture(gl.TEXTURE0);};
+  sdfImg.src='./liquid/letters-outline.webp';
+  const logoTex=gl.createTexture();gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,logoTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+  gl.uniform1i(gl.getUniformLocation(prog,'logoT'),3);
+  const logoImg=new Image();
+  logoImg.onload=()=>{gl.activeTexture(gl.TEXTURE3);gl.bindTexture(gl.TEXTURE_2D,logoTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,logoImg);crisp();gl.activeTexture(gl.TEXTURE0);};
+  logoImg.src='./liquid/flower.png';
+  const lodOK=!!gl.getExtension('EXT_shader_texture_lod');
+  const crisp=()=>{ if(!lodOK)return; gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);};
+  const inkTex=gl.createTexture();
+  function printAll(){   // drawn at high resolution, then wrapped on the balloons by the shader
+    const S=512,k=document.createElement('canvas');k.width=S*4;k.height=S*2;const x=k.getContext('2d');x.lineCap=x.lineJoin='round';
+    const cell=(i,f)=>{x.save();x.translate((i%4+.5)*S,(Math.floor(i/4)+.5)*S);x.fillStyle=x.strokeStyle='#161616';f();x.restore();};
+    const rr=(a,b,w,h,r)=>{x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath();};
+    const O='#ff6a26', dot=(a,b,r)=>{x.beginPath();x.arc(a,b,r,0,7);x.fill();};
+    cell(0,()=>{x.lineWidth=27;rr(-108,-108,216,216,64);x.stroke();x.beginPath();x.arc(0,0,51,0,7);x.stroke();x.fillStyle=O;dot(62,-62,17);});
+    cell(1,()=>{x.lineWidth=27;x.beginPath();x.moveTo(-60,-22);x.lineTo(-92,-22);x.lineTo(-92,112);x.lineTo(92,112);x.lineTo(92,-22);x.lineTo(60,-22);x.stroke();x.strokeStyle=O;x.beginPath();x.moveTo(0,42);x.lineTo(0,-122);x.moveTo(-50,-74);x.lineTo(0,-124);x.lineTo(50,-74);x.stroke();});
+    const G=[
+      ()=>{x.lineWidth=22;x.beginPath();x.moveTo(-36,-50);x.lineTo(50,0);x.lineTo(-36,50);x.closePath();x.fill();x.stroke();},
+      ()=>{x.lineWidth=15;rr(-46,-62,92,124,10);x.stroke();x.beginPath();x.moveTo(-22,-62);x.lineTo(-22,62);x.stroke();},
+      ()=>{x.lineWidth=15;rr(-80,-56,160,112,18);x.stroke();x.beginPath();x.moveTo(-80,-22);x.lineTo(80,-22);x.stroke();},
+      ()=>{dot(0,0,64);x.fillStyle='#fff';dot(0,0,22);x.fillStyle='#161616';dot(0,0,8);},
+      ()=>{x.lineWidth=15;x.beginPath();x.moveTo(-56,56);x.lineTo(-46,16);x.lineTo(34,-64);x.lineTo(64,-34);x.lineTo(-16,46);x.closePath();x.stroke();x.beginPath();x.moveTo(12,-42);x.lineTo(42,-12);x.stroke();}];
+    SETS.forEach((w,i)=>{ if(i>4)return; cell(i+2,()=>{
+      const L=w.print||[w.name], two=L.length>1; x.save();x.translate(0,two?-86:-54);G[i]();x.restore();
+      x.textAlign='center';x.textBaseline='middle'; let z=two?76:78; const F=()=>x.font='800 '+z+'px "Avenir Next","Futura","Montserrat","Segoe UI",system-ui,sans-serif'; F(); while(Math.max(...L.map(t=>x.measureText(t).width))>372){z--;F();}
+      L.forEach((t,j)=>x.fillText(t,0,(two?36:66)+j*z*.98)); }); });
+    gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,inkTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);crisp();gl.activeTexture(gl.TEXTURE0);
+  }
+  gl.uniform1i(gl.getUniformLocation(prog,'printT'),4); printAll();
+  gl.activeTexture(gl.TEXTURE0);
+  const balloons=new Image();
+  balloons.onload=()=>{gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,balloons);};
+  balloons.src='./liquid/letters.webp';
+  const sphTex=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,sphTex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
+  [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([k,v])=>gl.texParameteri(gl.TEXTURE_2D,k,v));
+  gl.uniform1i(gl.getUniformLocation(prog,'sph'),2);
+  const sphImg=new Image();
+  sphImg.onload=()=>{gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,sphTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,sphImg);gl.activeTexture(gl.TEXTURE0);};
+  sphImg.src='./liquid/balloon.webp';
+  gl.activeTexture(gl.TEXTURE0);
+  const uRes=gl.getUniformLocation(prog,'res'),uSeg=gl.getUniformLocation(prog,'seg'),uWid=gl.getUniformLocation(prog,'wid'),uTime=gl.getUniformLocation(prog,'time');
+  const seg=new Float32Array(36),wid=new Float32Array(9);
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function frame(now){
+    fit(); const gap=now-prevT; prevT=now;
+    if(!sharp||frame.w!==c.clientWidth||frame.p!==devicePixelRatio){ frame.w=c.clientWidth;frame.p=devicePixelRatio; const D=devicePixelRatio||1;
+      sharp=Math.max(Math.min(D,1.5),Math.min(D,3,Math.sqrt(5.5e6/(c.clientWidth*c.clientHeight||1)))); floor=Math.min(D,D>1.5?1.75:D); sharp=Math.max(sharp,floor); }
+    if(gap<250){ slow=slow*.96+gap*.04; if(slow>30&&now>3000&&sharp>floor){sharp=Math.max(floor,sharp*.9);slow=14;} }   // never below what looks sharp on this screen
+    const size=Math.round(c.clientWidth*sharp);
+    const hpx=Math.round(size*c.clientHeight/c.clientWidth);
+    if(c.width!==size||c.height!==hpx){c.width=size;c.height=hpx;gl.viewport(0,0,c.width,c.height);}
+    if(!calm&&!pointer&&now-last>2600)next();
+    const t=calm?20:now/1000;
+    gl.uniform1f(uTime,t);
+    
+    const g=(goal!==0&&flipGoal!==vy&&Math.abs(now_)>=.02)?0:goal;   // a new side pour that must run the other way waits until the picture is upright again
+    if(Math.abs(now_)<.02) vy=(goal!==0&&flipGoal<0)?-1:1;   // swapping here is invisible: both pictures are the same
+    if(calm){   // no motion wanted: go straight to the settled picture
+      if(g!==gP||flipGoal!==fP){ gP=g; fP=flipGoal; coverV=g?1:0; path=g?{sgn:-g,vy,t:now-1e6,back:null,ret:null}:null;
+        COL.forEach((c,i)=>{c.length=0; if(!g||i-2===-2*g)c.push({L:hold(-FAR),B:hold(FAR),min:g?.9:0});}); }
+    }
+    const Q=pourStep(now,g);
+    const U=n=>gl.getUniformLocation(prog,n);
+    gl.uniform4fv(U('slug'),Q.arr); gl.uniform1f(U('cover'),coverV); gl.uniform2f(U('link'),Q.link[0],Q.link[1]); gl.uniform1f(U('snap'),Q.snap);
+    gl.uniform3f(U('pathS'),path?1:0,path?path.sgn:1,path?path.vy:1); gl.uniform1f(U('head'),Q.head); gl.uniform1f(U('headB'),Q.back);
+    gl.uniform1f(U('vy'),vy); gl.uniform1f(U('flowDir'),flipGoal);
+    now_+=(g-now_)*.08;
+    gl.uniform1f(gl.getUniformLocation(prog,'swap'),now_);
+    { const dt0=Math.min(.05,(now-(lastN||now))/1000); fd+=Math.max(-dt0*2.2,Math.min(dt0*2.2,flipGoal-fd)); } { const dt=Math.min(.05,(now-(lastN||now))/1000); fdL+=Math.max(-dt*3,Math.min(dt*3,flipGoal-fdL)); const to=g===0?1:0; legS+=Math.max(-dt*1.8,Math.min(dt*1.8,to-legS)); gl.uniform1f(gl.getUniformLocation(prog,'legFall'),g!==0?1:0); gl.uniform1f(gl.getUniformLocation(prog,'legS'),legS); } if(!calm)flow+=.6*(now-(lastN||now))/1000; lastN=now;
+    gl.uniform1f(gl.getUniformLocation(prog,'rv'),(1-fd*vy)/2);
+    gl.uniform1f(gl.getUniformLocation(prog,'rvL'),(1-fdL*vy)/2);
+    gl.uniform1f(gl.getUniformLocation(prog,'flow'),flow);
+
+    state.forEach((s,i)=>{
+      let goal=patterns[target](s.x,s.y).slice();
+      if(pointer){
+        const dx=pointer[0]-s.x,dy=pointer[1]-s.y,near=Math.exp(-(dx*dx+dy*dy)*1.3);
+        goal[0]=Math.atan2(dy,dx);
+        goal[1]=.13+near*.8; goal[2]=.004+near*.11;
+        goal[3]=dx*near*.4; goal[4]=dy*near*.4;
+      }
+      // turn the short way round (a bar looks the same after half a turn)
+      let turn=goal[0]-s.v[0];turn-=PI*Math.round(turn/PI);
+      goal[0]=s.v[0]+turn;
+      // soft spring: overshoots and settles, each cell slightly out of step
+      s.vel=s.vel||[0,0,0,0,0];
+      const stiff=.01+.0015*((i*4)%9)/2;
+      s.v=s.v.map((v,k)=>{s.vel[k]=(s.vel[k]+(goal[k]-v)*stiff)*.87;return v+s.vel[k];});
+      const [a,len,w,ox,oy]=s.v, pulse=1+.12*Math.sin(t*3+s.x*1.7+s.y*2.3);
+      seg.set([s.x+ox,s.y+oy,Math.cos(a)*len*pulse,Math.sin(a)*len*pulse],i*4);
+      wid[i]=w;
+    });
+    stepBubbles(); stepWorks(now,Math.min(.033,(gap||16)/1000),calm);
+    const m=v=>Math.max(-1.1,Math.min(1.1,v));
+    BUB.forEach((b,i)=>{ b.pop*=.9; const on=!(OPEN&&OPEN.b===b)&&b.y+b.r+.5>cam&&b.y-b.r-.5<cam+HH;
+      bubArr.set([b.x,b.y,on?b.d*(1+.1*Math.sin(b.pop*9)*b.pop):0,Q.near[i]],i*4);
+      b.a+=b.vx/Math.max(b.r,.3)*.55; b.b+=b.vy/Math.max(b.r,.3)*.55; b.a*=.965; b.b*=.965;   // the print rolls with the balloon and swings back
+      rollArr.set([m(b.a)+(calm?0:.065*Math.sin(t*.6+i*1.7)),m(b.b)+(calm?0:.05*Math.sin(t*.47+i*2.3))],i*2); });
+    gl.uniform2fv(U('roll'),rollArr); gl.uniform1f(U('oprint'),OPEN?OPEN.b.i-5:-1);
+    gl.uniform4fv(U('bub'),bubArr); gl.uniform1f(U('camY'),cam); gl.uniform4fv(U('obox'),obox); gl.uniform3fv(U('oinf'),oinf);
+    gl.uniform2f(uRes,c.width,c.height); gl.uniform1f(gl.getUniformLocation(prog,'worldW'),WW);
+    { const P=path?exitPath(path.sgn,path.vy):Q.P, u=n=>gl.getUniformLocation(prog,n); gl.uniform4fv(u('pseg'),P.seg); gl.uniform1fv(u('plen'),P.len); gl.uniform4fv(u('pring'),P.ring); gl.uniform2fv(u('pland'),P.land); gl.uniform1fv(u('scol'),P.scol); gl.uniform4fv(u('pcol'),P.pcol); gl.uniform4fv(u('parc'),P.arc); gl.uniform1fv(u('acol'),P.acol); }
+    gl.uniform4fv(uSeg,seg);gl.uniform1fv(uWid,wid);
+    if(scrollY<document.getElementById('tall').offsetHeight)gl.drawArrays(gl.TRIANGLES,0,3);   // hidden behind the services: nothing to paint
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+// the little arrow: points right, up, left, down. it gives two soft pushes in the direction it points, then turns
+(()=>{
+  const arrow=document.getElementById('arrow'); if(!arrow||matchMedia('(prefers-reduced-motion: reduce)').matches||!arrow.animate)return;
+  const svg=arrow.firstElementChild, wait=ms=>new Promise(r=>setTimeout(r,ms)); let ang=0;
+  (async()=>{ for(;;){
+    for(let k=0;k<2;k++){ svg.animate([{transform:'translateX(0)'},{transform:'translateX(1px)'},{transform:'translateX(0)'}],{duration:1600,easing:'ease-in-out'}); await wait(2100); }
+    ang-=90; arrow.style.transform='rotate('+ang+'deg)'; await wait(1900);
+  } })();
+})();
+</script>
+
+
+<script>
     const COPY = {
       es: {
+        serv: "Servicios",
         lead: "Estudio creativo donde hacemos que tu música y tus ideas se vean tan bien como suenan. Construimos universos visuales para llevar tu visión artística del concepto a la realidad.",
         c1_t: "Edición de Videoclip",
         c1_d: "Cortes dinámicos, corrección de color profesional y efectos visuales diseñados para retener a la audiencia.",
@@ -354,6 +1646,7 @@
         pay: "Facturación internacional vía PayPal Invoice"
       },
       en: {
+        serv: "Services",
         lead: "Creative studio where we make your music and ideas look as good as they sound. We build visual universes to bring your artistic vision from concept to reality.",
         c1_t: "Music Video Editing",
         c1_d: "Dynamic cuts, pro color grading, and visual effects engineered for retention.",
@@ -364,6 +1657,7 @@
         pay: "International billing via PayPal Invoice"
       },
       fr: {
+        serv: "Services",
         lead: "Studio créatif où votre musique et vos idées sont aussi belles à voir qu'à écouter. Nous bâtissons des univers visuels pour porter votre vision artistique du concept à la réalité.",
         c1_t: "Montage de Clip",
         c1_d: "Cuts dynamiques, étalonnage pro et effets visuels conçus pour retenir l'audience.",
@@ -374,6 +1668,7 @@
         pay: "Facturation internationale via PayPal Invoice"
       },
       pt: {
+        serv: "Serviços",
         lead: "Estúdio criativo onde fazemos sua música e suas ideias ficarem tão incríveis no visual quanto no som. Construímos universos visuais para levar sua visão artística do conceito à realidade.",
         c1_t: "Edição de Videoclipe",
         c1_d: "Cortes dinâmicos, correção de cor profissional e efeitos visuais focados em retenção.",
@@ -399,6 +1694,7 @@
         const k = el.getAttribute("data-i18n");
         if (COPY[code][k]) el.textContent = COPY[code][k];
       });
+      document.querySelectorAll("[data-ui]").forEach((el) => { el.textContent = UI()[el.dataset.ui]; });
       document.querySelectorAll(".lang-btn").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.lang === code));
       });
