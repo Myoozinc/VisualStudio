@@ -253,11 +253,11 @@ const SETS=[
     {title:'Joss — Mi locura',image:'',video:'https://www.youtube.com/watch?v=1bHw201em-A'},
     {title:'P.O.N.C — En Órbita',image:'',video:'https://www.youtube.com/watch?v=OLPKCbCmMLs'}]},
   {color:'brown',name:'Book illustrations', shape:4/5, cut:true, items:[
-    {title:'Los seis hurones mágicos', pages:[
+    {title:'Los seis hurones mágicos', link:'https://www.amazon.com/-/es/dp/B0BTKY1F4Y', pages:[
       ['01',0.7919], ['03',0.986], ['04',0.6442], ['05',0.6744], ['06',1.2181], ['07',0.6512], ['08',0.7628],
       ['09',1.071], ['10',1.2321], ['11',0.9395], ['12',0.7174], ['13',1.1829], ['14',0.6849], ['15',1.544],
       ['16',1.3375], ['17',1.0], ['18',0.9593], ['19',1.5523]]},
-    {title:'Los seis hurones mágicos 2', pages:[
+    {title:'Los seis hurones mágicos 2', link:'https://www.amazon.com/-/es/dp/B0BW34579Z', pages:[
       ['02',0.7872], ['20',0.9477], ['21',1.1829], ['22',0.664], ['23',0.6465], ['24',1.1846], ['25',0.7186],
       ['26',0.8837], ['27',1.1928], ['28',1.079], ['29',0.6674], ['30',0.6535,.62], ['31',1.0], ['32',1.1846],
       ['33',0.9477], ['34',0.6465], ['35',1.1829], ['36',1.3375], ['37',0.6465], ['38',1.3804], ['39',1.5552]]}]},
@@ -1277,11 +1277,12 @@ function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3||KIN[0].t.
   if(T.t.video&&!T.V){player(T);govern();} wander(T.t.video?(most<3?10000:7000):3000); },wait); }
 function pin(i){ pinned=true; clearTimeout(clock); show(i); if(KIN[i].t.video&&!KIN[i].V)player(KIN[i]); const V=KIN[i].V; if(V&&!KIN[i].t.link){V.want=true;loud=V;setTimeout(tell,60);setTimeout(()=>{if(pinned&&shown===i)V.ask();},6000);} }
 // sound, and films on a device that is saving power, only start inside a real tap
-let loud=null, visit=null; function tell(){ if(!OPEN)return; if(visit){const u=visit;visit=null;window.open(u,'_blank','noopener');return;} KIN.forEach(T=>{if(T.V&&T.V.run&&!T.V.on)T.V.play();}); if(loud){const V=loud;loud=null;V.sound(true);V.play();} }
+let loud=null, visit=null; function tell(){ if(!OPEN)return; if(visit){const u=visit;visit=null;loud=null;hush();window.open(u,'_blank','noopener');return;} KIN.forEach(T=>{if(T.V&&T.V.run&&!T.V.on)T.V.play();}); if(loud){const V=loud;loud=null;V.sound(true);V.play();} }
 function release(){ pinned=false; show(-1); wander(2200); }
-let pokeT=0, pokeK=null;
-function poke(T){ const n=performance.now(); if(pokeK===T&&n-pokeT<600)return; pokeK=T;pokeT=n;   // two quick taps are one
-  if(T.contact){openServices(OPEN&&OPEN.b.w.name);return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ if(T.t.link)visit=T.t.link; else release(); return; } pin(T.i); }
+let pokeT=0, pokeK=null, gone=0;
+function poke(T){ const n=performance.now(); const twice=pokeK===T&&n-pokeT<600, to=T.t.link||T.t.video; pokeK=T;pokeT=n;
+  if(twice){ if(to&&n-gone>1200){gone=n;visit=to;} return; }   // a double tap goes straight to the website, or to the clip on YouTube
+  if(T.contact){openServices(OPEN&&OPEN.b.w.name);return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ if(to){gone=n;visit=to;} else release(); return; } pin(T.i); }
 function caption(){ if(!OPEN)return; const T=KIN[shown]; capT.textContent=T?T.t.title+(T.t.pages?' · '+(T.t.p+1)+'/'+T.t.pages.length:''):named(OPEN.b.w); const u=T&&(T.t.link||T.t.video); outEl.hidden=!u; if(u)outEl.href=u; prev.hidden=next_.hidden=KIN.length<3; }
 function slide(d){ const B=pinned&&KIN[shown]; if(B&&B.t.pages){turn(B,d,7);return;} const n=KIN.length-1; if(OPEN&&OPEN.to&&n>1)pin(((shown<0?(d>0?-1:0):shown)+d+n)%n); }
 prev.onclick=()=>slide(-1); next_.onclick=()=>slide(1);
@@ -1304,8 +1305,8 @@ document.getElementById('shut').onclick=shutWork;
 const backEl=document.querySelector('.back-link'), backLogo=()=>{backEl.querySelector('img').src=document.documentElement.dataset.theme==='dark'?'./logo-visual-on-dark.png':'./logo-visual-on-light.png';}, backTo=open=>{backEl.classList.toggle('in',open);document.getElementById('backT').textContent=open?'Visual Studio':'MYOOZ InC'; backEl.querySelector('img').alt=open?'Visual Studio':'MYOOZ InC';};
 backEl.addEventListener('click',e=>{ if(OPEN){e.preventDefault();shutWork();} });
 addEventListener('keydown',e=>{if(!OPEN||svc.open)return;if(e.key==='Escape')shutWork();if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1);});
-// opening a category: its bubble is blown up, too much, trembles, and pops. what was inside flies out
-const POP=.88, filmEl=document.getElementById('film'), fx=filmEl.getContext('2d'), ART={}; for(const n of ['balloon','gloss']){ART[n]=new Image();ART[n].src='./liquid/'+n+'.webp';}
+// opening a category: its bubble grows in one breath, its skin gives way on the move, and what was inside simply carries on outwards
+const POP=.40, GONE=.17, filmEl=document.getElementById('film'), fx=filmEl.getContext('2d'), ART={}; for(const n of ['balloon','gloss']){ART[n]=new Image();ART[n].src='./liquid/'+n+'.webp';}
 function printOf(i){   // the name printed on the bubble, taken from the sheet the scene uses. on black the ink is white, the colours stay
   const k=document.createElement('canvas'); k.width=k.height=512; const x=k.getContext('2d',{willReadFrequently:true}); if(!window.inkSheet)return k; const c=i+2; x.drawImage(inkSheet,(c%4)*512,(c>>2)*512,512,512,0,0,512,512);
   if(document.documentElement.dataset.theme==='dark'){ const d=x.getImageData(0,0,512,512), p=d.data; for(let j=0;j<p.length;j+=4)if(p[j+3]&&Math.max(p[j],p[j+1],p[j+2])-Math.min(p[j],p[j+1],p[j+2])<70){p[j]=255-p[j];p[j+1]=255-p[j+1];p[j+2]=255-p[j+2];} x.putImageData(d,0,0); }
@@ -1314,18 +1315,15 @@ const disc=(g,x,y,r)=>{g.beginPath();g.arc(x,y,Math.max(0,r),0,7);};
 function film(o,W,H,x,y,r,thin,print,rip){   // thin 0 = as it hangs in the scene, 1 = stretched to the limit. rip = seconds since it broke
   const D=Math.min(1.5,devicePixelRatio||1), g=fx, w=Math.round(W*D), h=Math.round(H*D); if(filmEl.width!==w||filmEl.height!==h){filmEl.width=w;filmEl.height=h;} if(!o.film){o.film=true;filmEl.style.display='block';}
   g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); if(r<2)return; const dark=o.dark;
-  if(rip<.25){ g.save(); const sq=o.wob||0; g.translate(x,y);g.scale(1+sq,1-sq);g.translate(-x,-y); disc(g,x,y,r); g.clip();
+  if(rip<GONE){ g.save(); const sq=o.wob||0; g.translate(x,y);g.scale(1+sq,1-sq);g.translate(-x,-y); disc(g,x,y,r); g.clip();
     g.globalAlpha=1-.52*thin; if(ART.balloon.naturalWidth)g.drawImage(ART.balloon,x-r*1.08,y-r*1.08,r*2.16,r*2.16); if(dark){g.fillStyle='#04060acc';g.fillRect(x-r,y-r,r*2,r*2);}
     g.globalAlpha=dark?.75+.25*thin:.35+.65*thin; if(ART.gloss.naturalWidth)g.drawImage(ART.gloss,x-r,y-r,r*2,r*2);
     g.globalAlpha=thin; const e=g.createRadialGradient(x,y,r*.70,x,y,r); e.addColorStop(0,o.tint+'00'); e.addColorStop(.72,o.tint+'1c'); e.addColorStop(1,o.tint+'70'); g.fillStyle=e; g.fillRect(x-r,y-r,r*2,r*2);   // stretched thin, the skin takes on the colour of its paint at the edge
     if(print>0&&o.ink){ const q=r*1.85; g.globalAlpha=print; g.drawImage(o.ink,x-q/2,y-q/2,q,q); }
-    if(rip>=0){   // it tears open from one spot, and the skin snaps back from there
-      const v=Math.min(1,rip/.26), k=1-(1-v)*(1-v), hx=x+Math.cos(o.tear)*r*.52, hy=y+Math.sin(o.tear)*r*.52, R0=r*1.62*k; g.beginPath();
-      for(let i=0;i<=90;i++){ const a=i/90*2*PI, q=R0*(1+.085*Math.sin(a*3+o.seed)+.05*Math.sin(a*7-o.seed*2+rip*9)+.028*Math.sin(a*13+o.seed*3)); g[i?'lineTo':'moveTo'](hx+Math.cos(a)*q,hy+Math.sin(a)*q); }
-      g.closePath(); g.globalAlpha=1; g.globalCompositeOperation='destination-out'; g.fillStyle='#000'; g.fill(); g.globalCompositeOperation='source-atop'; g.lineJoin='round';   // the lip, where the skin gathers
-      g.globalAlpha=.55; g.strokeStyle=o.tint; g.lineWidth=r*(.03+.07*k); g.stroke(); g.globalAlpha=.95; g.strokeStyle='#fff'; g.lineWidth=r*(.012+.022*k); g.stroke(); g.globalCompositeOperation='source-over'; }
+    if(rip>=0){   // it opens from one side, with no edge to it: the skin is there, and then it is not
+      const v=rip/GONE, k=v*(2-v), hx=x+Math.cos(o.tear)*r*.55, hy=y+Math.sin(o.tear)*r*.55, q=r*(.25+2.6*k), m=g.createRadialGradient(hx,hy,Math.max(0,q-r*(.35+.75*k)),hx,hy,q);
+      m.addColorStop(0,'#000'); m.addColorStop(.35,'#000000c8'); m.addColorStop(.7,'#00000048'); m.addColorStop(1,'#0000'); g.globalAlpha=1; g.globalCompositeOperation='destination-out'; g.fillStyle=m; g.fillRect(x-r*1.1,y-r*1.1,r*2.2,r*2.2); g.globalCompositeOperation='source-over'; }
     g.restore(); }
-  if(rip>=0&&rip<.42){ const v=rip/.42; g.globalAlpha=.40*(1-v)*(1-v); g.strokeStyle=o.tint; g.lineWidth=1+r*.045*(1-v); disc(g,x,y,r*(1+.75*(1-(1-v)**2))); g.stroke(); }   // the puff of air
   g.globalAlpha=1;
 }
 const noFilm=o=>{ if(o.film){o.film=false;filmEl.style.display='none';fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,filmEl.width,filmEl.height);} };
@@ -1335,13 +1333,12 @@ function stepBurst(dt,still){
   o.k=still?o.to:Math.max(0,Math.min(1,o.k+(o.to?dt/(POP+.42):-dt/.5)));
   const big=.45*Math.min(W,H)+.10*Math.max(W,H), rip=o.t-POP; let rad, cx=o.x, cy=o.y; o.wob=0;
   const mid=q=>{cx=o.x+(Math.max(big*.8,Math.min(W-big*.8,W/2))-o.x)*q;cy=o.y+(H*.5-o.y)*q;};
-  if(o.to&&!still){ const u=Math.min(1,o.t/POP), puff=1-(1-u)**2.4, strain=Math.max(0,(u-.62)/.38); mid(.8*u*u*(3-2*u));
-    rad=r0+(big-r0)*(.90*puff+.10*strain*strain); o.wob=.016*Math.sin(o.t*21)*(1-u)+.010*strain*Math.sin(o.t*74); rad*=1+.006*strain*Math.sin(o.t*91);
-    o.ex=cx;o.ey=cy;o.er=rad;
-    if(rip>=0&&!o.popped){ o.popped=true; cap.classList.add('on'); KIN.forEach(T=>{ const a=Math.atan2(T.y-cy,T.x-cx); T.vx+=Math.cos(a)*big*2.2; T.vy+=Math.sin(a)*big*2.2; T.wait=0; }); }
-    if(rip<.45){ film(o,W,H,cx,cy,rad,Math.min(1,puff*1.05)*Math.min(1,u*1.6),Math.max(0,1-Math.max(0,u-.12)*2.6),rip); } else noFilm(o); }
+  if(o.to&&!still){ const g=o.t/POP, u=Math.min(1,g); rad=r0+(big-r0)*(.25*g+.75*g**2.3); mid(1); mid(Math.min(.8*u*u*(3-2*u),(rad-r0)*.96/Math.max(1,Math.hypot(cx-o.x,cy-o.y)))); o.wob=.012*Math.sin(o.t*17)*(1-u);   // one curve from the first moment to the last: it never stops, not even where it breaks
+    o.ex=cx;o.ey=cy;
+    if(rip>=0&&!o.popped){ o.popped=true; cap.classList.add('on'); }
+    if(rip<GONE)film(o,W,H,cx,cy,rad,Math.min(1,u*1.25),Math.max(0,1-Math.max(0,u-.12)*2.2),rip); else noFilm(o); }
   const far=Math.hypot(Math.max(o.ex??cx,W-(o.ex??cx)),Math.max(o.ey??cy,H-(o.ey??cy)))+30;
-  if(o.to&&!still&&rip>=0){ const v=Math.min(1,rip/.34); rad=o.er+(far-o.er)*(1-(1-v)**2); }
+  if(o.to&&!still)rad=Math.min(rad,far);
   if(!o.to){ const e=o.k*o.k*(3-2*o.k); rad=r0+(far-r0)*e*e; const q=Math.min(1,(rad-r0)/Math.max(1,big-r0)); cx=o.x+((o.ex??o.x)-o.x)*q;cy=o.y+((o.ey??o.y)-o.y)*q; if(!still)film(o,W,H,cx,cy,rad,q,Math.max(0,1-q*3),-1); if(q>=1)filmEl.style.opacity=0; else filmEl.style.opacity=1-q*q; }   // going back: a bubble closes round it all and shrinks into its place
   drops.style.opacity=o.to?1:Math.max(0,Math.min(1,(o.k-.45)*3));
   o.cx=cx;o.cy=cy;o.rad=rad; o.full=o.to===1&&o.k>=1;
@@ -1352,10 +1349,10 @@ function stepBurst(dt,still){
   for(let s=0;s<sub;s++){
     for(const T of KIN){ const held=grab&&grab.moved&&grab.T===T, on=o.to&&(o.popped||still), inn=o.to&&!on;
       let X=T.tx+(T.i===shown?0:Math.sin(tt*.7+T.i*1.9)*3), Y=T.ty+(T.i===shown?0:Math.sin(tt*.9+T.i*2.7)*4), R=on?T.R:0;
-      if(!o.to){X=o.cx;Y=o.cy;} else if(inn){ const m=KIN.length, z=Math.max(0,Math.min(1,(tt-.10-.02*T.i)/.4)), ux=(T.tx-W/2)/(W/2), uy=(T.ty-H/2)/(H/2), uq=.74/Math.max(.9,Math.hypot(ux,uy)); X=o.cx+(ux*uq+.02*Math.sin(tt*5+T.i))*o.rad;Y=o.cy+(uy*uq+.02*Math.cos(tt*6+T.i*2))*o.rad; R=Math.min(T.R*.8,o.rad*(m<5?.27:.155))*z; if(!T.in){T.in=true;T.x=X;T.y=Y;} }
+      if(!o.to){X=o.cx;Y=o.cy;} else if(inn){ const m=KIN.length, z=Math.max(0,Math.min(1,(tt-.05-.008*T.i)/.33)), ux=(T.tx-W/2)/(W/2), uy=(T.ty-H/2)/(H/2), uq=.80/Math.max(.95,Math.hypot(ux,uy)); X=o.cx+(ux*uq+.02*Math.sin(tt*5+T.i))*o.rad;Y=o.cy+(uy*uq+.02*Math.cos(tt*6+T.i*2))*o.rad; R=Math.min(T.R*.8,o.rad*(m<5?.27:.155))*z; if(!T.in){T.in=true;T.x=X;T.y=Y;} }
       if(held){X=grab.px-grab.ox;Y=grab.py-grab.oy;}
       if(still){T.x=X;T.y=Y;T.r=R;continue;}
-      const kx=held?420:inn?300:o.to?46:90, c1=held?36:inn?30:o.to?11:14; T.vx+=((X-T.x)*kx-T.vx*c1)*h; T.vy+=((Y-T.y)*kx-T.vy*c1)*h; T.x+=T.vx*h; T.y+=T.vy*h;
+      const kx=held?420:inn?300:o.to?62-16*Math.min(1,Math.max(0,tt-1)):90, c1=held?36:inn?30:o.to?13.5-2.5*Math.min(1,Math.max(0,tt-1)):14; T.vx+=((X-T.x)*kx-T.vx*c1)*h; T.vy+=((Y-T.y)*kx-T.vy*c1)*h; T.x+=T.vx*h; T.y+=T.vy*h;
       T.vr+=((R-T.r)*(o.to?85:160)-T.vr*(o.to?13:24))*h; T.r=Math.max(0,T.r+T.vr*h); }
     if(o.to)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ const a=KIN[i],b=KIN[j],dx=b.x-a.x,dy=b.y-a.y,sum=a.r+b.r+4,dd=dx*dx+dy*dy; if(dd>=sum*sum||a.r<1||b.r<1)continue; const d=Math.sqrt(dd)||.01,q=sum-d;
       const fa=i===shown||(grab&&grab.T===a), fb=j===shown||(grab&&grab.T===b), wa=fa===fb?.5:fa?0:1, p=q*(late(a)||late(b)?.04:.35); a.x-=dx/d*p*wa;a.y-=dy/d*p*wa;b.x+=dx/d*p*(1-wa);b.y+=dy/d*p*(1-wa); }
@@ -1379,7 +1376,7 @@ const swell=u=>{u-=Math.floor(u);const a=u<.68?u/.68:(1-u)/.32;return a*a*(3-2*a
 function drip(dt,W,H,t,o){
   if(halfDrip&&o.t>2&&!grab&&KIN.every(T=>Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(T.vr)<14)&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
   g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G;
-  const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-POP-.15)/1.4))**1.6:H+40, len=200, run=y=>y/len-t*.5;
+  const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-POP-.10)/1.3))**1.6:H+40, len=200, run=y=>y/len-t*.5;
   for(const T of KIN)T.wet=false;
   LANES.forEach((x,k)=>{
     const S=KIN.filter(T=>T.r>8&&Math.abs(T.x-x)<T.r*.8).map(T=>({T,h:Math.sqrt(T.r*T.r-(T.x-x)**2)})).sort((a,b)=>a.T.y-b.T.y);
