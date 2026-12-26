@@ -137,6 +137,7 @@ html{scroll-behavior:auto}
 .lang-btn{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;padding:0 1rem;border:0;background:none;color:var(--soft);font:500 1rem 'Space Grotesk',system-ui,sans-serif;text-align:left;cursor:pointer}
 .lang-btn:hover{color:var(--ink)}.lang-btn[aria-pressed=true]{color:var(--ink);font-weight:700}.lang-btn[aria-pressed=true]::after{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--orange)}
 .back-link:focus-visible,.theme:focus-visible,.lang-open:focus-visible,.lang-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.foot.wet{background:none;min-height:clamp(150px,24vh,230px);align-content:flex-end}
 .foot{--ink:#0a0a0c;position:relative;opacity:.999;z-index:10;will-change:transform;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding:1.1rem clamp(1rem,2.2vw,1.6rem) calc(1.1rem + env(safe-area-inset-bottom,0px));background:var(--orange);color:var(--ink);font:500 .82rem/1.4 'Space Grotesk',system-ui,sans-serif}
 .foot a,.pay a,#sent a{color:inherit;font-weight:700}
 .info{border:0;padding:0;width:min(62rem,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:hidden;border-radius:28px;color:var(--ink);background:var(--panel);font:400 16px/1.5 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;box-shadow:0 30px 90px #1a24402e}
@@ -244,7 +245,10 @@ const SETS=[
     {title:'Rasta Mia ft. GGBBeats — DJ Barbie',image:'',video:'https://www.youtube.com/watch?v=S_6mH75vzLo'},
     {title:'Joss — Fantasma',image:'',video:'https://www.youtube.com/watch?v=LvDWDlps7Qc'},
     {title:'Joss — 4:20',image:'',video:'https://www.youtube.com/watch?v=9rSUZMFYnqg'},
-    {title:'Rasta Mia — Harley Quinn',image:'',video:'https://www.youtube.com/watch?v=YhSD1uX_y0Y'}]},
+    {title:'Rasta Mia — Harley Quinn',image:'',video:'https://www.youtube.com/watch?v=YhSD1uX_y0Y'},
+    {title:'Rasta Mia ft. GGBBeats — Mille et une nuits',image:'',video:'https://www.youtube.com/watch?v=v-3LFU15NpM'},
+    {title:'Joss — Mi locura',image:'',video:'https://www.youtube.com/watch?v=1bHw201em-A'},
+    {title:'P.O.N.C — En Órbita',image:'',video:'https://www.youtube.com/watch?v=OLPKCbCmMLs'}]},
   {color:'brown',name:'Book illustrations', shape:4/5, cut:true, items:[
     {"title": "Los seis hurones mágicos", "a": 0.7919, "image": "./liquid/books/01.webp"},
     {"title": "Los seis hurones mágicos 2", "a": 0.7872, "image": "./liquid/books/02.webp"},
@@ -336,6 +340,8 @@ uniform sampler2D logoT;
 uniform vec4 bub[12]; // every movable balloon: x, y, radius
 uniform vec2 roll[12]; // how far each balloon has rolled, so its print turns with it
 uniform sampler2D printT; // what is printed on the balloons, eight cells
+uniform float poolY;   // surface of the pool of paint at the foot of the page
+uniform vec4 plume[6]; // paint pouring into it: where, colour index, how much has arrived
 uniform float night;    // 1 = black page: dark glass, light prints
 uniform float oprint;  // the print on the balloon being blown up
 uniform float camY;    // bottom edge of the view
@@ -551,17 +557,59 @@ float column(vec2 p,float x,vec3 o,float ln){
 }
 // how much of the film has already run off at height h, when the paint is draining past height b: thin film goes first, pooled paint last
 float worn(float h,float b){ return .1*smoothstep(b-.75,b+.1,h)+2.*max(h-b,0.)-.005*smoothstep(b-1.5,b-1.,h)*(1.-smoothstep(b-.95,b-.7,h)); }
+float poolD(vec2 w){   // distance to the pool: a slow swell, and a small rise where each stream goes in
+  float y=poolY+.020*sin(w.x*2.7+time*.9)+.012*sin(w.x*6.1-time*1.3)+.006*sin(w.x*13.+time*2.1);
+  for(int i=0;i<6;i++){ float dx=w.x-plume[i].x; y+=plume[i].z*(.035*exp(-dx*dx*60.)-.012*exp(-dx*dx*9.)*(1.+cos(abs(dx)*26.-time*4.))); }
+  return w.y-y;
+}
+vec2 curlP(vec2 w){   // the paint folds over itself
+  vec2 q=vec2(sin(w.y*4.1+time*.42+1.5*sin(w.x*2.3+time*.21)),sin(w.x*3.3-time*.33+1.6*sin(w.y*4.7-time*.27)));
+  return q+.5*vec2(sin(q.y*2.3+w.x*5.1+time*.31),sin(q.x*2.1+w.y*6.3-time*.24));
+}
+float poolQ(vec2 w,vec2 q){ return q.x*.6+q.y*.5+.25*sin(w.x*9.+q.y*2.6+time*.5); }
+float poolH(vec2 w){ return poolQ(w,curlP(w)); }
 vec3 g3(vec3 a,vec3 b,vec3 c,float t){return mix(mix(a,b,clamp(t*2.,0.,1.)),c,clamp(t*2.-1.,0.,1.));}
+vec3 poolC(vec2 wp,float pool,vec3 magG,vec3 blueG,vec3 yellowG,vec3 orangeG,vec3 purG){
+    float dep=max(0.,-pool), gr=smoothstep(0.,.55,dep); vec2 q=curlP(wp);
+    float inP=0.;
+    vec3 pc=mix(vec3(1.,.330,.060),vec3(1.,.520,.200),.5+.5*sin(q.x*2.2+q.y*1.7+wp.x));   // the pool itself: orange, in two tones that fold together
+    for(int i=0;i<6;i++){
+      float am=plume[i].z; if(am<.003) continue;
+      float fi=float(i)*1.9, mv=dep*(.10+.42*dep);   // a ribbon that sinks, sways and opens out: one unbroken stroke from the stream down
+      float cxp=plume[i].x+mv*(sin(dep*4.6-time*.55+fi)+.55*sin(dep*9.3-time*.83+fi*2.3))+.05*gr*q.x;
+      float dx=wp.x-cxp, wd=.040+.07*exp(-dep*16.)+.17*dep+.07*dep*sin(dep*7.-time*.7+fi), v=dx/wd; if(abs(v)>3.6) continue;
+      float k=exp(-v*v*.75);
+      k=max(k,.85*gr*exp(-pow((dx-wd*(1.75+.35*q.y))/(wd*.38),2.)));                       // finer threads peel off at its sides
+      k=max(k,.70*gr*exp(-pow((dx+wd*(1.95+.35*q.x))/(wd*.30),2.)));
+      k*=(1.-.38*gr*smoothstep(.2,.9,sin(v*4.2+q.y*2.+dep*5.)))*(1.-smoothstep(.45,1.30,dep+.12*q.x));
+      float ci=plume[i].y; vec3 pk=ci<-1.5?magG:ci<-.5?blueG:ci<.5?yellowG:ci<1.5?orangeG:purG;
+      k=clamp(k*am,0.,1.); pc=mix(pc,pk,k); inP=max(inP,k);
+    }
+    float e=.012, h0=poolQ(wp,q); vec3 N=normalize(vec3((h0-poolH(wp+vec2(e,0.)))/e*.10,(h0-poolH(wp+vec2(0.,e)))/e*.10,1.));
+    float lit=dot(N,normalize(vec3(-.45,.65,.62)));
+    pc*=.90+.22*lit*gr+.02;
+    pc+=vec3(1.,.96,.92)*(pow(max(lit,0.),26.)*.55*gr+.20*(1.-inP)*exp(-pow((dep-.045)/.022,2.)));   // wet light on the folds, and along the surface
+    return pc;
+}
 void main(){
   vec2 uv=gl_FragCoord.xy/res;
   float worldH=worldW*res.y/res.x;
   vec2 p=vec2((uv.x-.5)*worldW,uv.y*worldH+camY);   // the picture now runs 2.6 further down, so the stream is longer
   float aa=worldW/res.x;
   {   // most of the picture is white: leave at once where no paint, balloon or stream can be
-    float cx=clamp(floor(p.x+.5),-2.,2.); bool near=abs(p.x-cx)<.2||(abs(p.y)<1.85&&abs(p.x)<2.75)||(pathS.x>0.&&p.y*pathS.z<-1.);
+    float cx=clamp(floor(p.x+.5),-2.,2.); bool near=p.y<poolY+.22||abs(p.x-cx)<.2||(abs(p.y)<1.85&&abs(p.x)<2.75)||(pathS.x>0.&&p.y*pathS.z<-1.);
     if(!near) for(int i=0;i<12;i++) if(length(p-bub[i].xy)<bub[i].z+.2&&bub[i].z>.03) near=true;
     if(obox.z>0.&&abs(p.x-obox.x)<obox.z+.2&&abs(p.y-obox.y)<obox.w+.2) near=true;
     if(!near){ gl_FragColor=vec4(0.); return; }
+    if(p.y<poolY-.16){   // well under the surface there is only the pool
+      float swc=abs(swap); float sw=smoothstep(0.,1.,swc); float lx=p.x-clamp(floor(p.x+.5),-2.,2.); float t=clamp(.5+.4*lx*(1.-sw)+.28*p.y,0.,1.);
+  vec3 magG=g3(vec3(.996,.486,.200),vec3(1.,.353,.078),vec3(.851,.302,.067),t);
+  vec3 blueG=g3(vec3(.961,.502,.718),vec3(.925,.373,.627),vec3(.788,.318,.533),t);
+  vec3 yellowG=g3(vec3(.765,.525,.439),vec3(.663,.408,.322),vec3(.565,.349,.275),t);
+  vec3 orangeG=g3(vec3(.569,.765,.376),vec3(.451,.659,.271),vec3(.384,.561,.231),t);
+  vec3 purG=g3(mix(vec3(.165,.333,.820),vec3(.330,.500,1.),night),mix(vec3(.063,.204,.651),vec3(.190,.370,.930),night),mix(vec3(.055,.173,.553),vec3(.130,.290,.780),night),t);
+      gl_FragColor=vec4(poolC(p,poolD(p),magG,blueG,yellowG,orangeG,purG),1.); return;
+    }
   }
   bool sideways=abs(swap)>.003||snap<1.;   // the sideways picture is only worked out while it shows
   float lv=vy;   // rising pour: inside M and Y the inner flow is NOT mirrored, the letters read exactly as when it pours down
@@ -826,6 +874,8 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
     d=max(d,-(dO+.008));
     if(dO<.06) bubCol=oinf.y;
   }
+  vec2 wp=vec2(p.x,ry); float pool=9.;
+  if(ry<poolY+.6){ pool=poolD(wp); d=smin(d,pool,.16); }   // the streams widen into the pool, no edge between them
   float liquid=1.-smoothstep(-aa,aa,d+.0025); // a touch thinner everywhere
   // ink: deeper, muted, with uneven density that drifts along with the flow
   vec2 f=mix(p+vec2(0.,time*.25),p-vec2(time*.25*sign(swap),0.),swc);
@@ -860,26 +910,32 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   // side pour keeps its wash. upright: a still, soft watercolour tone that never travels
   float still=.5+.5*sin(p.y*2.9+1.7*sin(p.x*3.1))*sin(p.x*4.3+p.y*1.3);
   inkc=mix(inkc,vec3(1.),.12*mix(.6*still,pulse,sw));   // a light watercolour wash only, so the colours stay the site's own
+  if(pool<.3) inkc=mix(inkc,poolC(wp,pool,magG,blueG,yellowG,orangeG,purG),smoothstep(.14,-.05,pool));
   // clear glass spheres, barely there
   vec2 q=p-clamp(floor(p+.5),vec2(-2.,-1.),vec2(2.,1.));
   float RAD=.37, inB=0., big=0., pid=-1.; vec2 rol=vec2(0.);
   for(int i=0;i<12;i++){ vec2 qb=p-bub[i].xy; if(length(qb)<bub[i].z*1.04){ q=qb; RAD=bub[i].z; inB=1.; big=i==2?1.:0.; rol=roll[i]; pid=i==2?9.:i>4&&i<11?float(i)-5.:-1.; } }
   if(dO<aa*2.){ q=(p-obox.xy)/obox.zw; q=mix(q,q*max(abs(q.x),abs(q.y))/max(length(q),1e-4),smoothstep(0.,.4,oinf.z)); RAD=1.; inB=1.; big=0.; rol=vec2(0.); pid=oprint; }
+  float inL=(abs(cc.y)<.5&&inB<.5)?1.:0., mL=1.; vec2 nL=vec2(0.), ql=p-cc;
+  if(inL>.5){
+    float id=cc.x+2., s0=sdfL(ql,id); mL=1.-smoothstep(-aa,aa,s0);
+    if(mL>0.){
+      float e=mix(.012,.034,clamp(-s0/.09,0.,1.)); vec2 gd=vec2(sdfL(ql+vec2(e,0.),id)-sdfL(ql-vec2(e,0.),id),sdfL(ql+vec2(0.,e),id)-sdfL(ql-vec2(0.,e),id))/(2.*e);
+      float t2=clamp(-s0/.108,0.,1.);
+      nL=gd/max(1.,length(gd))*(1.-t2)*.96+ql*.9*t2;   // round across the stroke, and gently swollen as a whole
+      nL*=min(1.,.985/max(length(nL),1e-4));
+    }
+    q=nL*RAD;
+  }
   float r=length(q)/RAD;
-  float glass=1.-smoothstep(1.-aa*3.,1.+aa*3.,r);
+  float glass=(1.-smoothstep(1.-aa*3.,1.+aa*3.,r))*mL;
   float rr=min(r,1.);
   float cosa=dot(normalize(q+1e-5),vec2(-.6,.8));
   float arc=(1.-smoothstep(0.,.035,abs(r-.84)))*smoothstep(.6,.95,cosa)*glass;   // faint curved reflection, upper left
   float shade=glass*(.10+.14*pow(rr,3.)+.10*clamp(-cosa,0.,1.)*rr*rr)+smoothstep(.88,.985,r)*glass*.30+arc*.28;   // soft translucent balloon sheen, kept subtle
   vec3 gcol=mix(vec3(.84,.91,.99),vec3(.62,.74,.94),clamp(pow(rr,3.)*.9+clamp(-cosa,0.,1.)*rr*.4,0.,1.));
   gcol=mix(gcol,vec3(1.),arc*.8);
-  float inL=(abs(cc.y)<.5&&inB<.5)?1.:0.;
-  if(inL>.5){
-    vec2 ql=p-cc; float ba=balloonA(ql,cc.x+2.);
-    vec4 T=(abs(ql.x)>.5||abs(ql.y)>.5)?vec4(0.):texture2D(tex,vec2((cc.x+2.+ql.x+.5)/5.,ql.y+.5));
-    gcol=T.rgb/max(T.a,.001); shade=T.a;   // the translucent balloon asset itself, premultiplied
-  }
-  if(inL<.5){
+  {
     vec2 tq=q/(RAD*2.054)+.5;   // the balloon sphere fills the circle
     vec4 T=(tq.x<0.||tq.x>1.||tq.y<0.||tq.y>1.)?vec4(0.):texture2D(sph,tq);
     float ta=T.a*.75*glass;
@@ -888,7 +944,22 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   }
   if(dO<aa*2.) shade*=1.-smoothstep(.1,.9,oinf.z);   // the skin turns clear as the balloon fills
   shade*=1.-.55*big;   // the large bubble is more transparent
-  shade*=mix(1.,inL>.5?.85:.30+.75*smoothstep(.86,1.,dot(gcol,vec3(.333))),night);
+  shade*=mix(1.,.30+.75*smoothstep(.86,1.,dot(gcol,vec3(.333))),night);
+  if(inL>.5&&mL>0.){   // balloon letters: seams from the real foil, a bright window along the tube, a soft light from below
+    vec3 N=vec3(nL,sqrt(max(0.,1.-dot(nL,nL))));
+    vec4 F=(abs(ql.x)>.5||abs(ql.y)>.5)?vec4(0.):texture2D(tex,vec2((cc.x+2.+ql.x+.5)/5.,ql.y+.5));
+    float fl=dot(F.rgb/max(F.a,.001),vec3(.333));
+    float sp=smoothstep(.90,.975,dot(N,normalize(vec3(-.42,.60,.68))))*.80+smoothstep(.93,.99,dot(N,normalize(vec3(.55,-.62,.56))))*.30+smoothstep(.93,1.,fl)*mix(.18,.09,night);
+    float edge=pow(1.-N.z,1.6);
+    float sv=dot(nL,vec2(-.55,.83))+.05*sin(ql.x*17.)*sin(ql.y*13.), hz=smoothstep(-.02,.05,sv-.08);   // a room mirrored in the skin: bright above a crisp horizon, deeper below, light again at the bottom
+    vec3 lgt=mix(mix(vec3(.755,.840,.960),vec3(.93,.965,1.),smoothstep(-.25,-.95,sv)),mix(vec3(.885,.935,.995),vec3(.985,.993,1.),smoothstep(.1,.6,sv)),hz);
+    float lum=smoothstep(.86,.985,dot(gcol,vec3(.333))); lgt=mix(lgt,vec3(1.),lum*.45*hz);
+    gcol=mix(lgt,gcol,night);
+    shade=mix(.94*mL,shade+(.10*hz+.05*smoothstep(-.4,-.95,sv))*mL,night);
+    gcol=mix(gcol,mix(vec3(.50,.63,.86),vec3(.10,.13,.20),night),edge*mix(.22,.55,night)); shade=max(shade,edge*mix(.62,.80,night)*mL);
+    shade=max(shade,mix(.42,.20,night)*mL);
+    gcol=mix(gcol,vec3(1.),clamp(sp,0.,1.)); shade=mix(shade,1.,clamp(sp,0.,1.)*.92*mL);
+  }
   float lw=liquid, ga=shade*(1.-lw);
   vec4 col=vec4(inkc*lw+gcol*ga,lw+ga);
   if(pid>-.5){   // ink on the skin of the balloon: it wraps round the sphere, rolls with it, and takes its light and reflections
@@ -967,6 +1038,12 @@ const barEl=document.querySelector('.topbar'), bar=()=>Math.max(0,barEl.getBound
 let pageLow=-9; const hintEl=document.querySelector('.hint');
 const mouse=on=>{const k=on?'drag':'swipe',t=hintEl.lastElementChild; if(t.dataset.ui!==k){t.dataset.ui=k;t.textContent=UI()[k];}};   // the wording follows whatever is being used
 mouse(matchMedia('(hover:hover) and (pointer:fine)').matches); addEventListener('pointerdown',e=>mouse(e.pointerType==='mouse'),true); addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse(true);},{passive:true});
+let poolTop=-9; const plumes=new Float32Array(24);
+function pourIn(P,Q,dt){   // each stream colours the pool while it falls into it, and its colour slowly dissolves when it stops
+  const h=poolTop*flipGoal, ease=(i,on)=>{const a=plumes[i*4+2]; plumes[i*4+2]=on?Math.min(1,a+dt*.7):Math.max(0,a-dt*.22);};
+  for(let i=0;i<5;i++){ let on=false; for(let k=0;k<4;k++){const o=(i*4+k)*4; if(Q.arr[o]<=h&&Q.arr[o+2]>h)on=true;} plumes[i*4]=i-2; plumes[i*4+1]=i-2; ease(i,on); }
+  let on=false; if(path&&P&&path.vy>0){ const at=P.total-(poolTop-(cam-1)); on=Q.head>at&&Q.back<at; if(on||plumes[22]<.02){plumes[20]=P.end[0];plumes[21]=P.end[1];} } ease(5,on);
+}
 let refW=0, refH=0; const coarse=matchMedia('(pointer:coarse)');
 function fit(){const w=c.clientWidth||1,h=c.clientHeight||1;
   if(w!==refW||!coarse.matches){refW=w;refH=h;}   // on touch screens the browser's own bar comes and goes while scrolling: the size is settled once per width
@@ -974,7 +1051,7 @@ function fit(){const w=c.clientWidth||1,h=c.clientHeight||1;
   const end=-4.9; pageLow=Math.min(Y0,end);
   const tall=Math.round(h+Math.max(0,Y0-end)*PX)+'px', el=document.getElementById('tall');
   if(el.style.height!==tall)el.style.height=tall;
-  cam=Y0-Math.max(0,scrollY)/PX;
+  cam=Y0-Math.max(0,scrollY)/PX; poolTop=Y0+HH-(el.offsetHeight+22)/PX;
   hintEl.style.left=(50+(w<560?.5:2.75)/WW*100)+'%';hintEl.style.transform='translateX(-50%)';hintEl.style.opacity=Math.max(0,1-scrollY/120);}
 function toP(e){const b=c.getBoundingClientRect();return [((e.clientX-b.left)/b.width-.5)*WW,(1-(e.clientY-b.top)/b.height)*HH+cam];}
 const hitB=(px,py)=>{let k=-1,best=1e9;BUB.forEach((b,i)=>{const d=Math.hypot(px-b.x,py-b.y);if(b.r>.2&&d<Math.max(b.r*1.05,24/PX)&&d<best){best=d;k=i;}});return k;};
@@ -1134,7 +1211,7 @@ function arrange(first,tight){
   }
   let over=0; for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){const a=KIN[i],b=KIN[j];over=Math.max(over,a.R+b.R-Math.hypot(b.tx-a.tx,b.ty-a.ty));} return over;
 }
-let most=9;   // how many films may move at once. it goes down by itself where they would make the bubbles stutter
+let most=4;   // how many films may move at once. it goes down by itself where they would make the bubbles stutter
 function govern(){ if(!OPEN)return; const on=KIN[shown], F=KIN.filter(T=>T.V&&T.V.size).sort((a,b)=>(b===on)-(a===on)||(b.V.on-a.V.on)), n=pinned&&on&&on.V&&on.V.size?1:most;
   F.forEach((T,i)=>{ const run=i<n; if(run===T.V.run)return; T.V.run=run; run?T.V.play():T.V.stop(); }); }
 const hush=()=>KIN.forEach(T=>{if(T.V&&T.V.want)T.V.sound(false);});
@@ -1332,7 +1409,7 @@ function exitPath(sgn,vy){
     x=cur.x+dir*(cur.r+.006); y=cur.y;   // it leaves where the surface turns vertical and simply falls: no hook in mid air
   }
   line(x,y,x,vy>0?cam-1:-(Y0+HH)-1);
-  return {seg,len,ring,land,scol,pcol,total:L,used,B};
+  return {seg,len,ring,land,scol,pcol,total:L,used,B,end:[x,ci]};
 }
 // the paint in each column. nothing is ever switched off: a length of paint has a tip (L) that falls and an end (B) that drains after it.
 // heights run against the flow: upstream is positive, whichever way it pours. {s: where that end started, t: when it was let go (null = holds still)}
@@ -1480,6 +1557,7 @@ else{
     gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,inkTex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
     gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,k);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);crisp();gl.activeTexture(gl.TEXTURE0);
   }
+  if(gl.getProgramParameter(prog,gl.LINK_STATUS))document.querySelector('.foot').classList.add('wet');
   gl.uniform1i(gl.getUniformLocation(prog,'printT'),4); printAll();
   window.night=()=>gl.uniform1f(gl.getUniformLocation(prog,'night'),document.documentElement.dataset.theme==='dark'?1:0); window.night();
   window.reprint=()=>{printAll();gl.activeTexture(gl.TEXTURE0);};
@@ -1559,7 +1637,8 @@ else{
     gl.uniform2fv(U('roll'),rollArr); gl.uniform1f(U('oprint'),-1);
     gl.uniform4fv(U('bub'),bubArr); gl.uniform1f(U('camY'),cam); 
     gl.uniform2f(uRes,c.width,c.height); gl.uniform1f(gl.getUniformLocation(prog,'worldW'),WW);
-    { const P=path?exitPath(path.sgn,path.vy):Q.P, u=n=>gl.getUniformLocation(prog,n); gl.uniform4fv(u('pseg'),P.seg); gl.uniform1fv(u('plen'),P.len); gl.uniform4fv(u('pring'),P.ring); gl.uniform2fv(u('pland'),P.land); gl.uniform1fv(u('scol'),P.scol); gl.uniform4fv(u('pcol'),P.pcol); }
+    { const P=path?exitPath(path.sgn,path.vy):Q.P, u=n=>gl.getUniformLocation(prog,n); gl.uniform4fv(u('pseg'),P.seg); gl.uniform1fv(u('plen'),P.len); gl.uniform4fv(u('pring'),P.ring); gl.uniform2fv(u('pland'),P.land); gl.uniform1fv(u('scol'),P.scol); gl.uniform4fv(u('pcol'),P.pcol);
+      pourIn(P,Q,calm?9:Math.min(.05,(gap||16)/1000)); gl.uniform1f(u('poolY'),poolTop); gl.uniform4fv(u('plume'),plumes); }
     gl.uniform4fv(uSeg,seg);gl.uniform1fv(uWid,wid);
     if(!OPEN||(!OPEN.to&&(OPEN.beat=!OPEN.beat)))gl.drawArrays(gl.TRIANGLES,0,3);   // behind an open category there is nothing to see
     requestAnimationFrame(frame);
