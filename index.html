@@ -341,6 +341,7 @@ uniform sampler2D logoT;
 uniform vec4 bub[12]; // every movable balloon: x, y, radius
 uniform vec2 roll[12]; // how far each balloon has rolled, so its print turns with it
 uniform sampler2D printT; // what is printed on the balloons, eight cells
+uniform float poolT;   // how deep the water is
 uniform float poolY;   // surface of the pool of paint at the foot of the page
 uniform vec4 plume[6]; // paint pouring into it: where, colour index, how much has arrived
 uniform float night;    // 1 = black page: dark glass, light prints
@@ -574,17 +575,25 @@ vec3 poolC(vec2 wp,float pool,vec3 magG,vec3 blueG,vec3 yellowG,vec3 orangeG,vec
       float ci=plume[i].y; vec3 pk=ci<-1.5?magG:ci<-.5?blueG:ci<.5?yellowG:ci<1.5?orangeG:purG;
       sum+=pk*pk*k; all+=k;   // mixed as light, so two colours never meet in a muddy line
     }
-    vec3 clear=mix(mix(vec3(.925,.957,.982),vec3(.865,.925,.975),smoothstep(0.,.26,dep)),mix(vec3(.10,.125,.16),vec3(.035,.045,.065),smoothstep(0.,.26,dep)),night);
-    vec3 pc=mix(clear,sqrt(sum/max(all,1e-4)),(1.-exp(-2.1*all))*mix(1.,.88,smoothstep(.02,.14,dep)));
-    // gloss: a slow ripple tilts the surface, a window of light lies along it and thin glints slide over it
-    float rp=sin(wp.x*3.1+time*.50+1.3*sin(wp.x*1.3-time*.27)), rq=sin(wp.x*7.3-time*.72+rp);
-    float g1=exp(-pow((dep-.052-.010*rp)/(.017+.006*rq),2.))*(.55+.45*smoothstep(-.7,.6,rq+.4*rp));
-    float g2=exp(-pow((dep-.150-.014*rq)/.008,2.))*smoothstep(.15,.95,rp*.6+rq*.5);
-    float g3w=.5+.5*sin(wp.x*4.3+dep*7.-time*.6+1.6*sin(wp.x*2.1-dep*11.+time*.38)), g4=g3w*g3w*smoothstep(.06,.16,dep);   // light bent by the ripples, playing in the depth
-    float rim=exp(-pow((dep-.008)/.006,2.));
-    pc*=1.-.13*exp(-pow((dep-.095-.012*rp)/.028,2.))-.03*smoothstep(.12,.30,dep);
-    pc=mix(vec3(dot(pc,vec3(.3,.55,.15))),pc,1.18);
-    return mix(pc,vec3(1.),clamp((.80*g1+.45*g2+.5*rim+.09*g4)*mix(1.,.62,night),0.,1.));
+    vec3 ink=sqrt(sum/max(all,1e-4)); float amt=1.-exp(-2.1*all), up=max(0.,poolT-dep);
+    // the strip is a rounded body of water: its skin curves over at the top and in again at the bottom, and slow ripples tilt it
+    float rp=sin(wp.x*2.6+time*.50+1.2*sin(wp.x*1.1-time*.27)), rq=sin(wp.x*5.7-time*.66+1.4*rp+dep*9.), rs=sin(wp.x*3.9+time*.41-dep*14.);
+    float ny=exp(-dep/.088)-.62*exp(-up/.045)+(.055*rq+.045*rp+.03*rs), nx=.22*cos(wp.x*5.7-time*.66+1.4*rp+dep*9.)+.12*cos(wp.x*2.6+time*.50);
+    float curve=clamp(abs(ny),0.,1.); curve*=curve;
+    // looked through: thin and clear in the middle, the tint gathers where the skin turns away, light comes out again low down
+    vec3 clear=mix(mix(vec3(.955,.978,.996),vec3(.50,.69,.88),curve*.85),mix(vec3(.030,.040,.056),vec3(.15,.20,.27),curve),night);
+    vec3 pc=mix(clear,ink*mix(1.06,.80,curve),amt*mix(mix(.72,.66,night),1.,curve));
+    float glow=exp(-pow((up-.050-.012*rp)/.035,2.)); pc=mix(pc,mix(vec3(1.),min(ink*1.35,vec3(1.)),amt*mix(.55,.9,night)),glow*mix(.38,.30,night));
+    pc*=1.-mix(.20,0.,night)*smoothstep(.10,.38,ny)*(1.-smoothstep(.5,.8,ny));
+    pc+=mix(.05,.05,night)*nx*(1.-curve);
+    // reflections, as crisp as on the balloons: a long window that swells and tapers with the ripples, a thin answer below it
+    float tp=smoothstep(-.95,.35,rp+.35*sin(wp.x*1.7-time*.2)), lo=mix(.68,.43,tp);
+    float w1=smoothstep(lo-.02,lo+.02,ny)*(1.-smoothstep(.70,.74,ny))*smoothstep(.02,.12,tp);
+    float tq=smoothstep(.1,1.,rs*.6-rp*.6);
+    float yy=up-.030-.007*rq, w3=(1.-smoothstep(.0065*tq-.003,.0065*tq+.003,abs(yy)))*smoothstep(.0,.25,tq);
+    float rim=exp(-pow((dep-.005)/.004,2.));
+    float gl0=max(w1*mix(.80,.97,smoothstep(lo,.72,ny)),max(w3*.75,rim*.6));
+    return clamp(mix(pc,vec3(1.),clamp(gl0*mix(1.,.85,night),0.,1.)),0.,1.);
 }
 void main(){
   vec2 uv=gl_FragCoord.xy/res;
@@ -1034,7 +1043,7 @@ const barEl=document.querySelector('.topbar'), bar=()=>Math.max(0,barEl.getBound
 let pageLow=-9; const hintEl=document.querySelector('.hint');
 const mouse=on=>{const k=on?'drag':'swipe',t=hintEl.lastElementChild; if(t.dataset.ui!==k){t.dataset.ui=k;t.textContent=UI()[k];}};   // the wording follows whatever is being used
 mouse(matchMedia('(hover:hover) and (pointer:fine)').matches); addEventListener('pointerdown',e=>mouse(e.pointerType==='mouse'),true); addEventListener('pointermove',e=>{if(e.pointerType==='mouse')mouse(true);},{passive:true});
-let poolTop=-9; const plumes=new Float32Array(24);
+let poolTop=-9, poolDeep=.25; const plumes=new Float32Array(24);
 function pourIn(P,Q,dt){   // each stream colours the pool while it falls into it, and its colour slowly dissolves when it stops
   const h=poolTop*flipGoal, ease=(i,on)=>{const a=plumes[i*4+2]; plumes[i*4+2]=on?Math.min(1,a+dt*.7):Math.max(0,a-dt*.22);};
   for(let i=0;i<5;i++){ let on=false; for(let k=0;k<4;k++){const o=(i*4+k)*4; if(Q.arr[o]<=h&&Q.arr[o+2]>h)on=true;} plumes[i*4]=i-2; plumes[i*4+1]=i-2; ease(i,on); }
@@ -1047,7 +1056,7 @@ function fit(){const w=c.clientWidth||1,h=c.clientHeight||1;
   const end=-4.9; pageLow=Math.min(Y0,end);
   const tall=Math.round(h+Math.max(0,Y0-end)*PX)+'px', el=document.getElementById('tall');
   if(el.style.height!==tall)el.style.height=tall;
-  cam=Y0-Math.max(0,scrollY)/PX; poolTop=Y0+HH-(el.offsetHeight-2)/PX;
+  cam=Y0-Math.max(0,scrollY)/PX; poolTop=Y0+HH-(el.offsetHeight-2)/PX; poolDeep=(document.querySelector('.foot').offsetHeight-2)/PX;
   hintEl.style.left=(50+(w<560?.5:2.75)/WW*100)+'%';hintEl.style.transform='translateX(-50%)';hintEl.style.opacity=Math.max(0,1-scrollY/120);}
 function toP(e){const b=c.getBoundingClientRect();return [((e.clientX-b.left)/b.width-.5)*WW,(1-(e.clientY-b.top)/b.height)*HH+cam];}
 const hitB=(px,py)=>{let k=-1,best=1e9;BUB.forEach((b,i)=>{const d=Math.hypot(px-b.x,py-b.y);if(b.r>.2&&d<Math.max(b.r*1.05,24/PX)&&d<best){best=d;k=i;}});return k;};
@@ -1634,7 +1643,7 @@ else{
     gl.uniform4fv(U('bub'),bubArr); gl.uniform1f(U('camY'),cam); 
     gl.uniform2f(uRes,c.width,c.height); gl.uniform1f(gl.getUniformLocation(prog,'worldW'),WW);
     { const P=path?exitPath(path.sgn,path.vy):Q.P, u=n=>gl.getUniformLocation(prog,n); gl.uniform4fv(u('pseg'),P.seg); gl.uniform1fv(u('plen'),P.len); gl.uniform4fv(u('pring'),P.ring); gl.uniform2fv(u('pland'),P.land); gl.uniform1fv(u('scol'),P.scol); gl.uniform4fv(u('pcol'),P.pcol);
-      pourIn(P,Q,calm?9:Math.min(.05,(gap||16)/1000)); gl.uniform1f(u('poolY'),poolTop); gl.uniform4fv(u('plume'),plumes); }
+      pourIn(P,Q,calm?9:Math.min(.05,(gap||16)/1000)); gl.uniform1f(u('poolY'),poolTop); gl.uniform1f(u('poolT'),poolDeep); gl.uniform4fv(u('plume'),plumes); }
     gl.uniform4fv(uSeg,seg);gl.uniform1fv(uWid,wid);
     if(!OPEN||(!OPEN.to&&(OPEN.beat=!OPEN.beat)))gl.drawArrays(gl.TRIANGLES,0,3);   // behind an open category there is nothing to see
     requestAnimationFrame(frame);
