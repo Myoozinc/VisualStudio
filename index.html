@@ -280,7 +280,6 @@ const c=document.getElementById('c'), gl=c.getContext('webgl');
 const R=0.37, PI=Math.PI;
 
 const fs=`#extension GL_EXT_shader_texture_lod : enable
-#extension GL_OES_standard_derivatives : enable
 precision highp float;
 uniform vec2 res;
 uniform float worldW;
@@ -886,7 +885,6 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
     }
     fallD=d; land=1.-smoothstep(d0-mix(.050,.004,nF),d0+mix(.010,.006,nF),-pool-.27*sqrt(max(0.,mix(.0064,.0009,nF)-nX*nX)));   // the neck has no edge at its foot: it is the water itself
      d=min(d,pool); }   // the streams widen into the pool, no edge between them
-  float dW=pool<8.?fallD:d;   // the paint itself, without the water it lands in
   float liquid=1.-smoothstep(-aa,aa,d+.0025); // a touch thinner everywhere
   // ink: deeper, muted, with uneven density that drifts along with the flow
   vec2 f=mix(p+vec2(0.,time*.25),p-vec2(time*.25*sign(swap),0.),swc);
@@ -921,24 +919,6 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   // side pour keeps its wash. upright: a still, soft watercolour tone that never travels
   float still=.5+.5*sin(p.y*2.9+1.7*sin(p.x*3.1))*sin(p.x*4.3+p.y*1.3);
   inkc=mix(inkc,vec3(1.),.12*mix(.6*still,pulse,sw));   // a light watercolour wash only, so the colours stay the site's own
-  {   // thick wet paint: it is round, so it has a lit side, a shaded side and a window running down it
-#ifdef GL_OES_standard_derivatives
-    vec2 G=vec2(dFdx(dW),dFdy(dW)); G/=max(length(G),1e-5);
-#else
-    vec2 G=vec2(sign(lx),0.);
-#endif
-    float e=max(0.,-dW-.0025), k=1.-clamp(e/.021,0.,1.); k*=k;
-    float hw=abs(lx)+e, tx=clamp(lx/max(hw,.004),-1.,1.);          // across a stream the roundness is known exactly
-    float gapB=9.; for(int i=0;i<12;i++) if(bub[i].z>.03) gapB=min(gapB,length(p-bub[i].xy)-bub[i].z);
-    float str=(1.-smoothstep(.034,.060,hw))*(1.-sw)*smoothstep(.02,.07,gapB)*smoothstep(1.36,1.46,abs(p.y));
-    vec2 n=mix(G*k,vec2(tx*abs(tx)*.55+tx*.45,0.),str); n+=vec2(0.,G.y*k*.8)*str; float nn=min(dot(n,n),.98); vec3 N=vec3(n,sqrt(1.-nn));
-    float lam=dot(N,normalize(vec3(-.50,.52,.69)));
-    inkc*=mix(1.,.66+.50*lam,.92);
-    float fat=smoothstep(.010,.026,hw), win=exp(-pow((tx+.36)/mix(.15,.20,fat),2.))*mix(.26,.80,fat)*str;     // brighter on a full drop than on a thread
-    float gls=smoothstep(.90,.975,dot(N,normalize(vec3(-.42,.50,.76))))*smoothstep(.08,.30,sqrt(nn))*(1.-str)*.62*mix(.22,1.,smoothstep(1.30,1.48,abs(p.y)));
-    float rimL=pow(clamp(dot(n,vec2(.62,-.62)),0.,1.),2.)*.20;                                             // a little light comes back from below
-    inkc=mix(inkc,vec3(1.),clamp(win+gls,0.,.85)); inkc+=inkc*rimL;
-  }
   if(pool<aa*2.){ float st=(1.-smoothstep(-aa,aa,fallD+.0025))*land;   // the stream stands in front of the water
     inkc=mix(poolC(wp,pool,magG,blueG,yellowG,orangeG,purG),inkc,st); }
   // clear glass spheres, barely there
@@ -1405,11 +1385,11 @@ function drip(dt,W,H,t,o){
   if(halfDrip&&o.t>2&&!grab&&KIN.every(T=>Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(T.vr)<14)&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
   g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G;
   const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-POP-.10)/1.3))**1.6:H+40, len=200, run=y=>y/len-t*.5;
-  for(const T of KIN)T.wet=false; const lines=[];
+  for(const T of KIN)T.wet=false;
   LANES.forEach((x,k)=>{
     const S=KIN.filter(T=>T.r>8&&Math.abs(T.x-x)<T.r*.8).map(T=>({T,h:Math.sqrt(T.r*T.r-(T.x-x)**2)})).sort((a,b)=>a.T.y-b.T.y);
     let y=-20, up=null; for(const q of [...S,null]){ const end=q?q.T.y-q.h:H+20, stop=Math.min(end,front);
-      if(stop>y+1){ const n=Math.max(3,Math.ceil((stop-y)/3)), wd=v=>1.5+3.7*bead(run(v)+k*.37); lines.push([x,y,stop,wd]);
+      if(stop>y+1){ const n=Math.max(3,Math.ceil((stop-y)/3)), wd=v=>1.5+3.7*bead(run(v)+k*.37);
         g.beginPath(); for(let i=0;i<=n;i++){const v=y+(stop-y)*i/n;g.lineTo(x-wd(v),v);} for(let i=n;i>=0;i--){const v=y+(stop-y)*i/n;g.lineTo(x+wd(v),v);} g.fill();
         if(!q||front<end){g.beginPath();g.arc(x,stop,Math.max(3.2,wd(stop)),0,7);g.fill();}
         const L=end-y; if(up)foot(g,up.T,x,1,L); if(q&&front>=end)foot(g,q.T,x,-1,L); }
@@ -1418,11 +1398,6 @@ function drip(dt,W,H,t,o){
   for(const T of KIN){ T.film=Math.max(0,Math.min(1,(T.film||0)+(T.wet&&o.to?dt/.5:-dt/.9))); if(T.film<=0||T.r<3)continue;
     const base=Math.min(7,2+T.r*.045), a0=Math.asin(Math.max(-1,Math.min(1,(T.lx0-T.x)/T.r))), y0=T.y-T.r, n=Math.max(36,Math.ceil(T.r*.9));   // it lands at a0 and runs down both sides
     g.beginPath(); for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, d=Math.abs(Math.atan2(Math.sin(a-a0),Math.cos(a-a0))), run2=run(y0+d*T.r*.9)+T.k*.37, reach=Math.max(0,Math.min(1,(T.film*3.9-d)/.7)), th=(base+base*.7*swell(run2))*reach-(1-reach)*2; g.lineTo(T.x+Math.sin(a)*(T.r+th),T.y-Math.cos(a)*(T.r+th)); } g.fill(); }
-  g.globalCompositeOperation='source-atop'; g.lineCap='round';   // light on the wet paint: a shaded side, and a window that swells with every drop
-  const stripe=(x,a,b,wd,at,wide,col)=>{ const n=Math.max(3,Math.ceil((b-a)/3)); g.fillStyle=col; g.beginPath(); for(let i=0;i<=n;i++){const v=a+(b-a)*i/n,q=wd(v);g.lineTo(x+(at-wide)*q,v);} for(let i=n;i>=0;i--){const v=a+(b-a)*i/n,q=wd(v);g.lineTo(x+(at+wide)*q,v);} g.fill(); };
-  for(const [x,a,b,wd] of lines){ const p=a+9,q=b-9; if(q-p<8)continue; const ease=v=>Math.min(1,Math.min(v-p,q-v)/16+.02); stripe(x,p,q,v=>wd(v)*ease(v),.78,.30,'#00000026'); stripe(x,p,q,v=>Math.max(0,wd(v)-1.1)*ease(v),-.42,.20,'#ffffffb0'); }
-  for(const T of KIN)if(T.film>.6&&T.r>12){ const w=Math.min(3,1+T.r*.012), q=T.r+Math.min(7,2+T.r*.045)*.85, f=(T.film-.6)/.4, arc=(a,b,col,al,wide,rad)=>{ const x0=T.x+Math.cos(a)*rad,y0=T.y+Math.sin(a)*rad,x1=T.x+Math.cos(b)*rad,y1=T.y+Math.sin(b)*rad,m=g.createLinearGradient(x0,y0,x1,y1); m.addColorStop(0,col+',0)');m.addColorStop(.5,col+','+al*f+')');m.addColorStop(1,col+',0)'); g.strokeStyle=m;g.lineWidth=wide;g.beginPath();g.arc(T.x,T.y,rad,a,b);g.stroke(); };
-    arc(-.97*Math.PI,-.56*Math.PI,'rgba(255,255,255',.75,w,q); arc(-.02*Math.PI,.60*Math.PI,'rgba(0,0,0',.16,w*2.2,q+w*.6); }
   g.globalCompositeOperation='destination-out'; g.beginPath(); for(const T of KIN)if(T.r>3){g.moveTo(T.x+T.r*.985,T.y);g.arc(T.x,T.y,T.r*.985,0,7);} g.fill(); g.globalCompositeOperation='source-over';   // never inside the glass
 }
 function foot(g,T,x,dir,L){ const r=T.r+Math.min(7,2+T.r*.045)*.8*(T.film||0), on=q=>T.y+dir*Math.sqrt(Math.max(0,r*r-(q-T.x)**2)), h=Math.min(20,L*.45,r*.5), y=on(x)+dir*h, W=Math.min(16,r*.4), l=Math.min(W,(x-T.x+r)*.6), e=Math.min(W,(T.x+r-x)*.6);
@@ -1627,7 +1602,7 @@ addEventListener('keydown',e=>{ if(OPEN||sheet.open||svc.open)return;
   else if(e.key==='ArrowDown'&&scrollY<=1&&(goal!==0||flipGoal<0)){e.preventDefault();goal=0;flipGoal=1;} });
 if(!gl){document.getElementById('msg').textContent='This animation needs WebGL, which this browser has turned off.';}
 else{
-  gl.getExtension('EXT_shader_texture_lod');gl.getExtension('OES_standard_derivatives');
+  gl.getExtension('EXT_shader_texture_lod');
   const prog=gl.createProgram(), locs={}, find=gl.getUniformLocation.bind(gl); gl.getUniformLocation=(p,n)=>n in locs?locs[n]:(locs[n]=find(p,n));   // looked up once, not every frame
   let sharp=0, floor=1, slow=0, prevT=0;
   [[gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'],[gl.FRAGMENT_SHADER,fs]].forEach(([t,src])=>{
