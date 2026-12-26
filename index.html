@@ -107,7 +107,7 @@ html{touch-action:manipulation}.stage{position:fixed;inset:0;overflow:hidden;wil
 .bb.on{z-index:3}.bb.contact{z-index:4}
 .lens{position:absolute;inset:0;z-index:1;border-radius:50%;overflow:hidden}
 .lens.whole{overflow:visible;border-radius:0}
-.book>.lens.whole{overflow:hidden;border-radius:50%;perspective:400cqw}.book .lens>img{backface-visibility:hidden}
+.lens>canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
 .lens>img,.lens>.live{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:block;border:0;pointer-events:none;object-fit:cover}
 .lens>.live{width:182%;height:200%;will-change:transform;opacity:0;transition:opacity .6s}.lens>.live.seen,.lens>.live.ask{opacity:1}
 .lens>video.live{width:102%;height:102%}.lens:has(>.ask)~.gl{display:none}.lens>.ask{pointer-events:auto}
@@ -870,14 +870,13 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
     d=max(d,-(dO+.008));
     if(dO<.06) bubCol=oinf.y;
   }
-  vec2 wp=vec2(p.x,ry); float pool=9., fallD=9., land=0., beads=9.;
+  vec2 wp=vec2(p.x,ry); float pool=9., fallD=9., land=0.;
   if(ry<poolY+.6){ pool=poolD(wp); float d0=landY(), nX=9., nF=1.;
     for(int i=0;i<6;i++){ float am=plume[i].z, X=wp.x-plume[i].x; if(am<.003||abs(X)>.22) continue; float fall=smoothstep(-.6,.6,plume[i].w), up=max(0.,pool+d0); if(abs(X)<abs(nX)){nX=X;nF=fall;}
       d-=am*step(d,.2)*mix(.040*exp(-up/.034)+.016*exp(-up/.13),.011*exp(-up/.012),fall);   // falling: the foot barely spreads. drawn up: the water rises into it as a neck
-      if(fall>.5&&pool>-d0) for(int j=0;j<3;j++){ float fj=float(j), u=fract(time*(.85+.17*fj)+fj*.37+float(i)*.29), sd=fj<.5?-1.:fj<1.5?1.:-.6;   // a few beads jump off
-        vec2 c=vec2(sd*(.030+.085*u),-d0+(.30+.09*fj)*u*(1.-u)); beads=min(beads,length(vec2(X,pool)-c)-.0085*(1.-u*.5)*am*smoothstep(0.,.08,u)*(1.-smoothstep(.9,1.,u))); } }
+    }
     fallD=d; land=1.-smoothstep(d0-mix(.050,.004,nF),d0+mix(.010,.006,nF),-pool-.27*sqrt(max(0.,mix(.0064,.0009,nF)-nX*nX)));   // the neck has no edge at its foot: it is the water itself
-     d=min(d,min(pool,beads)); }   // the streams widen into the pool, no edge between them
+     d=min(d,pool); }   // the streams widen into the pool, no edge between them
   float liquid=1.-smoothstep(-aa,aa,d+.0025); // a touch thinner everywhere
   // ink: deeper, muted, with uneven density that drifts along with the flow
   vec2 f=mix(p+vec2(0.,time*.25),p-vec2(time*.25*sign(swap),0.),swc);
@@ -912,7 +911,7 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   // side pour keeps its wash. upright: a still, soft watercolour tone that never travels
   float still=.5+.5*sin(p.y*2.9+1.7*sin(p.x*3.1))*sin(p.x*4.3+p.y*1.3);
   inkc=mix(inkc,vec3(1.),.12*mix(.6*still,pulse,sw));   // a light watercolour wash only, so the colours stay the site's own
-  if(pool<aa*2.){ float st=max((1.-smoothstep(-aa,aa,fallD+.0025))*land,1.-smoothstep(-aa,aa,beads));   // stream and beads stand in front of the water
+  if(pool<aa*2.){ float st=(1.-smoothstep(-aa,aa,fallD+.0025))*land;   // the stream stands in front of the water
     inkc=mix(poolC(wp,pool,magG,blueG,yellowG,orangeG,purG),inkc,st); }
   // clear glass spheres, barely there
   vec2 q=p-clamp(floor(p+.5),vec2(-2.,-1.),vec2(2.,1.));
@@ -1166,19 +1165,60 @@ function player(T){
   V.ask=()=>{ if(V.heard&&!V.on)f.classList.add('ask'); };   // still not running although it was picked: the player itself takes the next tap
   V.f=f; T.V=V; T.S=0; T.lens.append(f);
 }
-const poster=t=>{const m=t.video&&t.video.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return t.image||(m?'https://i.ytimg.com/vi/'+m[1]+'/maxresdefault.jpg':'');};
+const poster=t=>{const m=!t.pages&&t.video&&t.video.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return t.image||(m?'https://i.ytimg.com/vi/'+m[1]+'/maxresdefault.jpg':'');};
 const list=w=>w.items.length?w.items:[{title:UI().soon,soon:true}], still_=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const warm=[]; setTimeout(async()=>{ for(const u of ['balloon','gloss']){const m=$('img');m.src='./liquid/'+u+'.webp';warm.push(m);if(m.decode)await m.decode().catch(()=>{});}
   for(const w of SETS)for(const t of list(w).flatMap(t=>t.pages||[t])){ if(OPEN)await new Promise(r=>setTimeout(r,1500)); if(t.im)continue; if(t.image){t.im=$('img');t.im.src=t.image;if(t.im.decode)await t.im.decode().catch(()=>{});} else if(t.video){const m=$('img');m.src=poster(t);warm.push(m);} } },900);
-const leaf=(t,p)=>{ const g=t.pages[p]; if(!g.im){g.im=$('img');g.im.src=g.image;} g.im.alt='';g.im.draggable=false; g.im.getAnimations?.().forEach(m=>m.cancel()); t.p=p;t.im=g.im;t.image=g.image;t.a=g.a;t.s=g.s; return g.im; };
-// a book: the balloon turns on itself, its picture goes round the side and the next one comes into view
+const leaf=(t,p)=>{ const g=t.pages[p]; page(g); t.p=p;t.im=g.im;t.image=g.image;t.a=g.a;t.s=g.s; };
+const page=g=>{ if(!g.im){g.im=$('img');g.im.src=g.image;} g.im.alt='';g.im.draggable=false; return g.im; };
+// a book is printed on its balloon. one small renderer wraps the pictures round a real ball and every book copies its own view from it
+let ball=null; function globe(){
+  if(ball!==null)return ball; const k=document.createElement('canvas'), g=k.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false}); if(!g)return ball=false;
+  const pr=g.createProgram(); for(const [t,src] of [[g.VERTEX_SHADER,'attribute vec2 a;varying vec2 n;void main(){n=a;gl_Position=vec4(a,0.,1.);}'],[g.FRAGMENT_SHADER,`precision highp float; varying vec2 n; uniform float px; uniform vec3 A,B; uniform vec2 sA,sB,lean; uniform sampler2D tA,tB;
+  vec3 spin(vec3 v,vec3 k,float a){ float c=cos(a),s=sin(a); return v*c+cross(k,v)*s+k*dot(k,v)*(1.-c); }
+  vec4 print(vec3 N,vec3 P,vec2 h,sampler2D t,float soft){   // where on the picture does this point of the skin lie: distances are kept along the skin, so it bends with the ball
+    vec3 V=spin(spin(N,vec3(1.,0.,0.),-P.y),vec3(lean,0.),-P.x);
+    float a=acos(clamp(V.z,-1.,1.)); vec2 q=V.xy/max(length(V.xy),1e-4)*a, uv=q/h*.5+.5, e=min(uv,1.-uv);
+    vec4 c=texture2D(t,clamp(uv,0.,1.)); if(soft>0.)c=(c+texture2D(t,clamp(uv+vec2(.012,0.),0.,1.))+texture2D(t,clamp(uv-vec2(.012,0.),0.,1.))+texture2D(t,clamp(uv+vec2(0.,.012),0.,1.))+texture2D(t,clamp(uv-vec2(0.,.012),0.,1.)))*.2;
+    return c*smoothstep(0.,.004,min(e.x,e.y))*P.z; }
+  void main(){ float r=length(n); if(r>=1.){gl_FragColor=vec4(0.);return;} float z=sqrt(1.-r*r); vec3 N=vec3(n,z), K=vec3(n,-z);
+    vec4 f=print(N,A,sA,tA,0.), f2=print(N,B,sB,tB,0.); f=f2+f*(1.-f2.a);
+    vec4 b=print(K,A,sA,tA,1.)+print(K,B,sB,tB,1.); b*=.30;                                   // the far side shows faintly through the glass
+    float l=max(0.,dot(N,normalize(vec3(-.45,.60,.66))));
+    f.rgb*=.60+.46*l; f.rgb+=f.a*pow(l,22.)*.16; f.rgb=min(f.rgb,vec3(f.a)); f*=mix(.35,1.,smoothstep(0.,.32,z));   // it takes the light of the ball, and thins towards the rim
+    gl_FragColor=(f+b*(1.-f.a))*smoothstep(1.,1.-px*2.,r); }`]]){ const h=g.createShader(t);g.shaderSource(h,src);g.compileShader(h);g.attachShader(pr,h); }
+  g.linkProgram(pr); if(!g.getProgramParameter(pr,g.LINK_STATUS)){ if(!g.isContextLost())console.warn(g.getProgramInfoLog(pr)); return ball=false; } g.useProgram(pr);
+  g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const at=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(at);g.vertexAttribPointer(at,2,g.FLOAT,false,0,0);
+  const U={}; for(const n of ['px','A','B','sA','sB','lean','tA','tB'])U[n]=g.getUniformLocation(pr,n); g.uniform1i(U.tA,0);g.uniform1i(U.tB,1); k.addEventListener('webglcontextlost',()=>{ball=null;for(const w of SETS)for(const t of w.items)if(t.pages)for(const q of t.pages)q.tex=null;});
+  const tex=q=>{ if(q.tex)return q.tex; const m=q.im, S=1024, c2=document.createElement('canvas');c2.width=c2.height=S;const x=c2.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(m,0,0,S,S);   // a square power of two, so that it stays smooth when it is small
+    q.tex=g.createTexture();g.bindTexture(g.TEXTURE_2D,q.tex);g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL,true);g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,c2);g.generateMipmap(g.TEXTURE_2D);
+    g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,g.CLAMP_TO_EDGE);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,g.CLAMP_TO_EDGE); return q.tex; };
+  const half=q=>{ const d=Math.hypot(1,q.a), H=1.16*q.s; return [H*q.a/d,H/d]; }, ready=q=>q.im&&q.im.complete&&q.im.naturalWidth>0;
+  return ball={tex:q=>{if(ready(q)){g.activeTexture(g.TEXTURE0);tex(q);}}, free:q=>{if(q&&q.tex){g.deleteTexture(q.tex);q.tex=null;}},
+    draw(cv,size,a,pa,b,pb,lean){ if(!ready(a))return false; if(k.width<size||k.height<size)k.width=k.height=size; const c=g; c.viewport(0,k.height-size,size,size);c.enable(c.SCISSOR_TEST);c.scissor(0,k.height-size,size,size);c.clearColor(0,0,0,0);c.clear(c.COLOR_BUFFER_BIT);
+      const B=b&&ready(b)?b:a; c.activeTexture(c.TEXTURE1);const t1=tex(B);c.bindTexture(c.TEXTURE_2D,t1);c.activeTexture(c.TEXTURE0);const t0=tex(a);c.bindTexture(c.TEXTURE_2D,t0);
+      c.uniform1f(U.px,2/size);c.uniform3fv(U.A,pa);c.uniform3fv(U.B,B===b?pb:[0,0,0]);c.uniform2fv(U.sA,half(a));c.uniform2fv(U.sB,half(B));c.uniform2f(U.lean,Math.sin(lean),Math.cos(lean)); c.drawArrays(c.TRIANGLES,0,3);
+      if(cv.width!==size)cv.width=cv.height=size; const x=cv.getContext('2d'); x.globalCompositeOperation='copy'; x.drawImage(k,0,0,size,size,0,0,size,size); return true; }}; }
+const GAP=2.05;   // how far apart two pictures sit on the ball, in radians: the next one comes round the side while the last one leaves
+// the balloon is given a push: it rolls, a little past the picture, and settles
 function turn(T,d,wait=3.2){
-  if(T.busy||!OPEN)return; const t=T.t, me=OPEN, n=t.pages.length, p=(t.p+d+n)%n, g=t.pages[p]; if(!g.im){g.im=$('img');g.im.src=g.image;} T.busy=true;
-  const go=()=>{ if(OPEN!==me){T.busy=false;return;} const old=t.im, im=leaf(t,p); T.a=t.a; T.key=null; T.lens.append(im); T.next=OPEN.t+wait+1; t.pages[(p+d+n)%n].im||(t.pages[(p+d+n)%n].im=Object.assign($('img'),{src:t.pages[(p+d+n)%n].image})); if(KIN[shown]===T)caption();
-    const done=()=>{ if(old!==t.im)old.remove(); T.busy=false; }; if(still_()||!im.animate){done();return;}
-    const r=T.S*.5, at=(q)=>({transform:'translate(-50%,-50%) translateZ('+(-r)+'px) rotateY('+q+'deg) translateZ('+r+'px)',opacity:Math.max(0,Math.min(1,(84-Math.abs(q))/26))}), run=(el,a,b)=>{ const k=[]; for(let i=0;i<=20;i++){const u=i/20,e=u*u*(3-2*u);k.push(at(a+(b-a)*e));} return el.animate(k,{duration:1150,easing:'linear',fill:'both'}); };
-    run(old,0,-84*d); const m=run(im,84*d,0); m.onfinish=()=>{m.oncancel=null;done();m.cancel();}; m.oncancel=()=>{T.busy=false;}; };
+  if(!OPEN)return; if(T.busy){ if(wait>4)T.more=d; return; } const t=T.t, me=OPEN, n=t.pages.length, p=(t.p+d+n)%n, g=t.pages[p]; page(g); T.busy=true;
+  const go=()=>{ if(OPEN!==me){T.busy=false;return;} const old=t.pages[t.p]; leaf(t,p); T.a=t.a; T.next=OPEN.t+wait+1.4; page(t.pages[(p+d+n)%n]); if(KIN[shown]===T)caption();
+    if(!T.cv){ T.key=null; T.lens.replaceChildren(t.im); T.busy=false; return; }
+    if(still_()){ T.busy=false; T.stale=true; return; }
+    if(ball&&ball.tex)ball.tex(g); T.roll={from:old,to:g,d,q:-(T.off||0)*d,v:(T.offV||0)*-d,t:0}; T.off=T.offV=0; };
   if(g.im.decode)g.im.decode().then(go,go); else go();
+}
+function rollBook(T,dt,time,still){   // once per frame
+  const t=T.t, G=T.roll; if(G){ dt=Math.min(dt,.05); for(let i=0;i<4;i++){ const h=dt/4; G.t+=h; const push=Math.min(1,G.t/.45); G.v+=((GAP-G.q)*13*push*push-G.v*4.9)*h; G.q+=G.v*h; }
+    if(Math.abs(GAP-G.q)<.10&&G.t>.6){ T.off=(GAP-G.q)*G.d; T.offV=-G.v*G.d; T.roll=null; T.busy=false; if(G.from!==G.to&&ball)ball.free(G.from); if(T.more){const d=T.more;T.more=0;turn(T,d,7);} } }
+  else if(T.off||T.offV){ T.offV=(T.offV||0)+(-T.off*13-T.offV*4.9)*dt; T.off+=T.offV*dt; if(Math.abs(T.off)+Math.abs(T.offV)<.002)T.off=T.offV=0; }
+  const size=Math.min(1100,Math.round((T.S||2)*Math.min(2,devicePixelRatio||1))), live=!still&&!halfDrip, sx=live?Math.sin(time*.62+T.i*2)*.075:0, sy=live?Math.sin(time*.47+T.i*3+1)*.05:0;   // at rest it is never quite still: it hangs in the air
+  if(!(T.roll||T.off||live||T.stale||T.size!==size||T.seen!==t.p)||size<4)return;
+  const lean=.16*(T.i%2?-1:1), K=T.roll; let ok;
+  if(K){ const w=Math.sin(Math.min(1,Math.max(0,K.q/GAP))*PI)*.07; ok=ball.draw(T.cv,size,K.to,[K.d*(GAP-K.q)+sx,sy+w,Math.max(0,Math.min(1,K.q*6))],K.from,[-K.d*K.q+sx,sy+w,Math.max(0,Math.min(1,(GAP-K.q)*7))],lean); }
+  else ok=ball.draw(T.cv,size,t.pages[t.p],[(T.off||0)+sx,sy,1],null,null,lean);
+  if(ok){T.size=size;T.seen=t.p;T.stale=false;}
 }
 function fill(w){
   bag=[]; KIN=list(w).map((t,i)=>{ if(t.pages)leaf(t,0);
@@ -1187,7 +1227,7 @@ function fill(w){
       const plain=()=>{ if(yt&&/maxres/.test(im.src)){im.src=src.replace('maxresdefault','hqdefault');im.style.transform='translate(-50%,-50%) scale(1.37)';}   // the small cover comes with black bars above and below: they stay outside
          else if(im.isConnected){const n=$('span','ph');n.textContent=t.title;im.replaceWith(n);} };
       im.onerror=plain; im.onload=()=>{if(yt&&im.naturalWidth<=120)plain();}; if(im.getAttribute('src')!==src)im.src=src;
-      lens.append(im); T.cut=w.cut; if(w.cut)el.classList.add('art'); if(t.pages){el.classList.add('book');T.z=1;T.next=2.4+i*1.5;} }
+      lens.append(im); T.cut=w.cut; if(w.cut)el.classList.add('art'); if(t.pages){el.classList.add('book');T.z=1;T.next=2.4+i*1.9; if(globe()){T.cv=$('canvas');im.remove();lens.append(T.cv);}} }
     else { const n=$('span','ph'); n.textContent=t.title; if(t.soon)n.dataset.ui='soon'; el.append(n); }
     if(t.video&&!t.link)el.append($('span','play','<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'));
     return T; });
@@ -1288,6 +1328,7 @@ function stepBurst(dt,still){
   dtA=dtA*.97+dt*.03; if(o.t>2.5&&dtA>.0205&&o.t-(o.cut||0)>1.6){ o.cut=o.t; dtA=.0167; const now=KIN.filter(T=>T.V&&T.V.size&&T.V.run).length;
     if(now>1&&!pinned){most=now-1;govern();} else if(dropD>1.5)dropD=1.5; else halfDrip=true; }
   drip(dt,W,H,tt,o);
+  if(ball)for(const T of KIN)if(T.cv&&T.r>1)rollBook(T,dt,tt,still);
   if(o.to&&!still&&!grab&&!document.hidden)for(const T of KIN)if(T.next&&o.t>T.next&&!T.busy)turn(T,1);
   for(const T of KIN){ const want=Math.ceil(Math.max(T.R,T.r*.8)*2); if(!T.S||want>T.S*1.02||(T.r<T.R*1.08&&want<T.S*.6)){T.S=want;T.el.style.width=T.el.style.height=want+'px';if(T.V&&T.V.size)T.V.f.style.transform='translate(-50%,-50%) scale('+want/T.V.size+')';}
     const z=T.r*2/T.S; T.el.style.transform='translate('+(T.x-T.S/2)+'px,'+(T.y-T.S/2)+'px) scale('+Math.max(z,.001)+')'; const vis=T.r>=1; if(T.vis!==vis){T.vis=vis;T.el.style.visibility=vis?'visible':'hidden';}
