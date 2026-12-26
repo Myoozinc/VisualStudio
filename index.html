@@ -321,7 +321,10 @@ const SETS=[
     {"title": "Los seis hurones mágicos 2", "a": 0.6465, "image": "./liquid/books/37.webp"},
     {"title": "Los seis hurones mágicos 2", "a": 1.3804, "image": "./liquid/books/38.webp"},
     {"title": "Los seis hurones mágicos 2", "a": 1.5552, "image": "./liquid/books/39.webp"}]},
-  {color:'pink', name:'Web design',         print:['Web','design'],          shape:16/10, items:[]},
+  {color:'pink', name:'Web design',         print:['Web','design'],          shape:1, items:[
+    {title:'MYOOZ InC',image:'./liquid/web/inc.webp',link:'https://www.myoozinc.com/'},
+    {title:'MYOOZ Labs',image:'./liquid/web/labs.webp',link:'https://www.myoozinc.com/labs/'},
+    {title:'MYOOZ Record Label',image:'./liquid/web/label.webp',link:'https://www.myoozinc.com/label/'}]},
   {color:'blue', name:'Cover art',          print:['Cover art'],             shape:1,     items:[]}
 ];   // green is kept for the educational work: nothing hangs there yet
 /* ============================================================ */
@@ -1130,7 +1133,7 @@ function fill(w){
     if(t.video)el.append($('span','play','<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>'));
     return T; });
   const k={t:{title:''},contact:true,el:$('div','bb word contact','<span class="ph"><svg viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500"/><path d="M4 7.500l8 6 8-6"/></svg><b data-ui="contact">'+UI().contact+'</b></span>'),a:1,i:KIN.length,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:1}; k.el.tabIndex=0;k.el.setAttribute('role','button'); KIN.push(k);
-  KIN.forEach(T=>{ T.el.append($('i','gl')); T.el.onkeydown=e=>{ if(e.target===T.el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();poke(T);} }; });
+  KIN.forEach(T=>{ T.el.append($('i','gl')); T.el.onkeydown=e=>{ if(e.target===T.el&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();poke(T);tell();} }; });
   pool.replaceChildren(...KIN.map(T=>T.el));
 }
 // where everyone goes: sizes first, so that they fill the window comfortably, then they push each other apart until nobody overlaps
@@ -1175,11 +1178,11 @@ function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3)return; cl
   if(T.t.video&&!T.V){player(T);govern();} wander(T.t.video?(most<3?10000:7000):3000); },wait); }
 function pin(i){ pinned=true; clearTimeout(clock); show(i); if(KIN[i].t.video&&!KIN[i].V)player(KIN[i]); const V=KIN[i].V; if(V){V.want=true;loud=V;setTimeout(tell,60);setTimeout(()=>{if(pinned&&shown===i)V.ask();},6000);} }
 // sound, and films on a device that is saving power, only start inside a real tap
-let loud=null; function tell(){ if(!OPEN)return; KIN.forEach(T=>{if(T.V&&T.V.run&&!T.V.on)T.V.play();}); if(loud){const V=loud;loud=null;V.sound(true);V.play();} }
+let loud=null, visit=null; function tell(){ if(!OPEN)return; if(visit){const u=visit;visit=null;window.open(u,'_blank','noopener');return;} KIN.forEach(T=>{if(T.V&&T.V.run&&!T.V.on)T.V.play();}); if(loud){const V=loud;loud=null;V.sound(true);V.play();} }
 function release(){ pinned=false; show(-1); wander(2200); }
 let pokeT=0, pokeK=null;
 function poke(T){ const n=performance.now(); if(pokeK===T&&n-pokeT<600)return; pokeK=T;pokeT=n;   // two quick taps are one
-  if(T.contact){openServices(OPEN&&OPEN.b.w.name);return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ release(); return; } pin(T.i); }
+  if(T.contact){openServices(OPEN&&OPEN.b.w.name);return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ if(T.t.link)visit=T.t.link; else release(); return; } pin(T.i); }
 function caption(){ if(!OPEN)return; const T=KIN[shown]; capT.textContent=T?T.t.title:OPEN.b.w.name; const u=T&&(T.t.link||T.t.video); outEl.hidden=!u; if(u)outEl.href=u; prev.hidden=next_.hidden=KIN.length<3; }
 function slide(d){ const n=KIN.length-1; if(OPEN&&OPEN.to&&n>1)pin(((shown<0?(d>0?-1:0):shown)+d+n)%n); }
 prev.onclick=()=>slide(-1); next_.onclick=()=>slide(1);
@@ -1228,7 +1231,7 @@ function stepBurst(dt,still){
   drip(dt,W,H,tt,o);
   for(const T of KIN){ const want=Math.ceil(Math.max(T.R,T.r*.8)*2); if(!T.S||want>T.S*1.02||(T.r<T.R*1.08&&want<T.S*.6)){T.S=want;T.el.style.width=T.el.style.height=want+'px';if(T.V&&T.V.size)T.V.f.style.transform='translate(-50%,-50%) scale('+want/T.V.size+')';}
     const z=T.r*2/T.S; T.el.style.transform='translate('+(T.x-T.S/2)+'px,'+(T.y-T.S/2)+'px) scale('+Math.max(z,.001)+')'; const vis=T.r>=1; if(T.vis!==vis){T.vis=vis;T.el.style.visibility=vis?'visible':'hidden';}
-    const im=T.t.im; if(im&&im.parentNode===T.lens){ const inside=T.cut||(!T.t.video&&T.el.classList.contains('full')), q=Math.sqrt(1+T.a*T.a), iw=inside?.8*T.a/q:1, ih=inside?.8/q:1, key=iw+','+ih; if(T.key!==key){T.key=key;T.lens.classList.toggle('whole',inside);im.style.width=iw*100+'%';im.style.height=ih*100+'%';} } }
+    const im=T.t.im; if(im&&im.parentNode===T.lens){ const inside=T.cut||(!T.t.video&&!T.t.link&&T.el.classList.contains('full')), q=Math.sqrt(1+T.a*T.a), iw=inside?.8*T.a/q:1, ih=inside?.8/q:1, key=iw+','+ih; if(T.key!==key){T.key=key;T.lens.classList.toggle('whole',inside);im.style.width=iw*100+'%';im.style.height=ih*100+'%';} } }
 }
 // the paint: one stream per column, straight down. what it touches gets a film that runs round it and drips on; the rest stays clean glass
 const HUE={orange:['#d9531c','#ff7f35'],pink:['#cf5c94','#f78cc4'],brown:['#94604d','#cb9580'],green:['#5f9440','#a0d070'],blue:['#123096','#3a66ea']};
