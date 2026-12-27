@@ -90,7 +90,7 @@ html{touch-action:manipulation}.stage{position:fixed;inset:0;overflow:hidden;wil
 .icon.say b{opacity:1}
 #cap{position:absolute;z-index:5;left:0;top:0;transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--panel);color:var(--ink);border-radius:99px;padding:5px;font:600 14px system-ui,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap;box-shadow:0 1px 8px #0002;box-sizing:border-box;max-width:calc(100% - 16px);width:max-content}
 #burst #cap{left:50%;top:auto;bottom:calc(env(safe-area-inset-bottom,0px) + 12px)}
-#cap button,#out{flex:none}#out{width:44px;height:44px;display:grid;place-items:center;color:#161616;border-radius:50%}#out[hidden]{display:none}
+#cap button,#out{flex:none}#out{width:44px;height:44px;display:grid;place-items:center;color:var(--ink);border-radius:50%}#out[hidden]{display:none}
 #cap.on{opacity:1;pointer-events:auto}
 #cap button{width:44px;height:44px;border:0;border-radius:50%;background:var(--ink);color:var(--bg);cursor:pointer;display:grid;place-items:center}
 #cap .arr{background:none;color:var(--ink)}#cap .arr:disabled{opacity:.25;cursor:default}#capT{padding:0 6px;min-width:0;overflow:hidden;text-overflow:ellipsis;text-align:center;line-height:1.15;font-variant-numeric:tabular-nums}
@@ -265,7 +265,81 @@ const SETS=[
     {title:'MYOOZ InC',image:'./liquid/web/inc.webp',video:'./liquid/web/inc.mp4',from:0,link:'https://www.myoozinc.com/'},
     {title:'MYOOZ Labs',image:'./liquid/web/labs.webp',video:'./liquid/web/labs.mp4',from:0,link:'https://www.myoozinc.com/labs/'},
     {title:'MYOOZ Record Label',image:'./liquid/web/label.webp',video:'./liquid/web/label.mp4',from:0,link:'https://www.myoozinc.com/label/'}]},
-  {color:'blue', name:'Cover art',          shape:1,     items:[]}
+  {color:'blue', name:'Cover art',          shape:1,     items:[
+    {title:'Rasta Mia, Mnimal Beats — Elle Pleure',image:'./liquid/covers/elle-pleure.webp',link:'https://open.spotify.com/track/04LVBBv4yTQiHyE9aAHVME'},
+    {title:'Barbara G, Mnimal Beats — Eu sou',image:'./liquid/covers/eu-sou.webp',link:'https://www.deezer.com/album/973511781'},
+    {title:'GGB Beats — Potions II',image:'./liquid/covers/potions-ii.webp',link:'https://www.deezer.com/album/965385011'},
+    {title:'prodbycarrot — Rebellion',image:'./liquid/covers/rebellion.webp',link:'https://music.apple.com/us/album/rebellion/1855468836?uo=4'},
+    {title:'GGB Beats — Potions',image:'./liquid/covers/potions.webp',link:'https://music.apple.com/us/album/potions/1848135423?uo=4'},
+    {title:'Rasta Mia — Tanaland',image:'./liquid/covers/tanaland.webp',link:'https://music.apple.com/us/album/tanaland-single/1825023103?uo=4'},
+    {title:'Un Antysysteme, Cedeñø & GGB Beats — Amor de escuela',image:'./liquid/covers/amor-de-escuela.webp',link:'https://music.apple.com/us/album/amor-de-escuela-single/1823989758'},
+    {title:'Pata Negra — Garra',image:'./liquid/covers/garra.webp',link:'https://www.deezer.com/album/760039551'},
+    {title:'Rasta Mia, Mnimal Beats — Mon mec',image:'./liquid/covers/mon-mec.webp',link:'https://open.spotify.com/track/5mRar26t5dOvupxXJefZEt'},
+    {title:'Joss, prodbycarrot — Hamaca',image:'./liquid/covers/hamaca.webp',link:'https://open.spotify.com/track/395o28zuh5F2QV8oq4yh28'},
+    {title:'Joss, prodbycarrot — Sin ti',image:'./liquid/covers/sin-ti.webp',link:'https://open.spotify.com/track/2OD9Ge1VsleeVPi3MqITee'},
+    {title:'Rasta Mia — Terre animale',image:'./liquid/covers/terre-animale.webp',link:'https://www.deezer.com/album/729164391'},
+    {title:'Cedeñø, GGB Beats & HeChoo — Chama',image:'./liquid/covers/chama.webp',link:'https://music.apple.com/us/album/chama-single/1784733497'},
+    {title:'Mnimal Beats — Vermelho',image:'./liquid/covers/vermelho.webp',link:'https://www.deezer.com/album/669198571'},
+    {title:'GGB Beats — Suda 2',image:'./liquid/covers/suda-2.webp',link:'https://music.apple.com/us/album/suda-2/1789203447?uo=4'},
+    {title:'Rasta Mia, GGB Beats — Dancing in the Shadows',image:'./liquid/covers/dancing-in-the-shadows.webp',link:'https://music.apple.com/us/album/dancing-in-the-shadows/1789239183?uo=4'},
+    {title:'prodbycarrot — Semillas del Cosmos',image:'./liquid/covers/semillas-del-cosmos.webp',link:'https://music.apple.com/us/album/semillas-del-cosmos/1801259074?uo=4'},
+    {title:'Joss, Rasta Mia — Volveré',image:'./liquid/covers/volvere.webp',link:'https://music.apple.com/us/album/volver%C3%A9/1789239150?uo=4'},
+    {title:'prodbycarrot — Summer nights',image:'./liquid/covers/summer-nights.webp',link:'https://music.apple.com/us/album/summer-nights/1801258392?uo=4'},
+    {title:'prodbycarrot — Cintoteca',image:'./liquid/covers/cintoteca.webp',link:'https://music.apple.com/us/album/cintoteca/1801258457?uo=4'},
+    {title:'Mnimal Beats — Fresco',image:'./liquid/covers/fresco.webp',link:'https://www.deezer.com/album/613877532'},
+    {title:'prodbycarrot — Carrot Boy',image:'./liquid/covers/carrot-boy.webp',link:'https://music.apple.com/us/album/carrot-boy/1801258998?uo=4'},
+    {title:'prodbycarrot — Boceto',image:'./liquid/covers/boceto.webp',link:'https://music.apple.com/us/album/boceto/1801259199?uo=4'},
+    {title:'prodbycarrot — Estamina',image:'./liquid/covers/estamina.webp',link:'https://music.apple.com/us/album/estamina/1801258062?uo=4'},
+    {title:'prodbycarrot — Caviar de Conejo',image:'./liquid/covers/caviar-de-conejo.webp',link:'https://music.apple.com/us/album/caviar-de-conejo/1801258230?uo=4'},
+    {title:'prodbycarrot — Buscando al autor de la Ensalada',image:'./liquid/covers/buscando-al-autor-de-la-ensalada.webp',link:'https://music.apple.com/us/album/buscando-al-autor-de-la-ensalada/1789236963?uo=4'},
+    {title:'prodbycarrot — Marchito',image:'./liquid/covers/marchito.webp',link:'https://www.deezer.com/album/597890832'},
+    {title:'Mnimal Beats — Bellakeo',image:'./liquid/covers/bellakeo.webp',link:'https://www.deezer.com/album/595259272'},
+    {title:'prodbycarrot — Raiz',image:'./liquid/covers/raiz.webp',link:'https://music.apple.com/us/album/raiz/1789236484?uo=4'},
+    {title:'Mnimal Beats — Funk Nation',image:'./liquid/covers/funk-nation.webp',link:'https://www.deezer.com/album/595108622'},
+    {title:'GGB Beats — Suda',image:'./liquid/covers/suda.webp',link:'https://music.apple.com/us/album/suda/1789236071?uo=4'},
+    {title:'Mnimal Beats ft. Pata Negra — Bahía',image:'./liquid/covers/bahia.webp',a:0.6422,link:'https://www.youtube.com/watch?v=6ePrMwLN6T4'},
+    {title:'Rasta Mia feat. GGB Beats — Maman',image:'./liquid/covers/maman.webp',link:'https://music.apple.com/us/album/maman-feat-ggb-beats-single/1748284371?uo=4'},
+    {title:'prodbycarrot — Mashed Steinway',image:'./liquid/covers/mashed-steinway.webp',link:'https://music.apple.com/us/album/mashed-steinway/1747404110?uo=4'},
+    {title:'Pata Negra — Sangre',image:'./liquid/covers/sangre.webp',link:'https://music.apple.com/us/album/sangre/1744719029'},
+    {title:'P.O.N.C — F*ck Yeah!',image:'./liquid/covers/fuck-yeah.webp',link:'https://music.apple.com/us/album/f-ck-yeah-single/1740854454?uo=4'},
+    {title:'Rasta Mia feat. GGB Beats — Bye Bye',image:'./liquid/covers/bye-bye.webp',link:'https://music.apple.com/us/album/bye-bye-feat-ggb-beats-single/1738926196?uo=4'},
+    {title:'Mnimal Beats — Cachorreio',image:'./liquid/covers/cachorreio.webp',link:'https://www.jiosaavn.com/album/cachorreio/LGlHx2p7Qw8_'},
+    {title:'JOSS ft. GGB Beats — Tu Ausencia',image:'./liquid/covers/tu-ausencia.webp',link:'https://open.spotify.com/track/5CRHHhsNjaA29v1pbSC2WM'},
+    {title:'GGB Beats — Lunar Week',image:'./liquid/covers/lunar-week.webp',link:'https://www.deezer.com/album/539592222'},
+    {title:'GGB Beats — The Golden Times',image:'./liquid/covers/the-golden-times.webp',link:'https://www.emusic.com/album/245170566/GGB-Beats/The-Golden-Times'},
+    {title:'GGB Beats — The Last Urban X',image:'./liquid/covers/the-last-urban-x.webp',link:'https://music.apple.com/us/album/the-last-urban-x/1714336123?uo=4'},
+    {title:'GGB Beats — Urban X III',image:'./liquid/covers/urban-x-iii.webp',link:'https://music.apple.com/us/album/urban-x-iii-ep/1802585952?uo=4'},
+    {title:'GGB Beats — Urban X II',image:'./liquid/covers/urban-x-ii.webp',link:'https://music.apple.com/us/album/urban-x-ii-ep/1698968348?uo=4'},
+    {title:'Rasta Mia feat. GGB Beats — Sous emprise',image:'./liquid/covers/sous-emprise.webp',link:'https://music.apple.com/us/album/sous-emprise-feat-ggb-beats/1698153444'},
+    {title:'GGB Beats — 赤毛の罠',image:'./liquid/covers/akage-no-wana.webp',link:'https://music.apple.com/us/album/%E8%B5%A4%E6%AF%9B%E3%81%AE%E7%BD%A0-ep/1802586201?uo=4'},
+    {title:'GGB Beats — Urban X',image:'./liquid/covers/urban-x.webp',link:'https://music.apple.com/us/album/urban-x/1697384057?uo=4'},
+    {title:'Rasta Mia feat. GGB Beats — DJ Barbie',image:'./liquid/covers/dj-barbie.webp',link:'https://music.apple.com/us/album/dj-barbie-feat-ggb-beats-single/1695667025?uo=4'},
+    {title:'GGB Beats — G.G. Pad',image:'./liquid/covers/gg-pad.webp',link:'https://music.apple.com/us/album/g-g-pad/1692795183?uo=4'},
+    {title:'GGB Beats — Kitty Coffee II',image:'./liquid/covers/kitty-coffee-ii.webp',link:'https://music.apple.com/us/album/kitty-coffee-ii/1684935600?uo=4'},
+    {title:'GGB Beats — Barbie Dembow',image:'./liquid/covers/barbie-dembow.webp',link:'https://music.apple.com/us/album/barbie-dembow-ep/1683806358?uo=4'},
+    {title:'GGB Beats — Nineties',image:'./liquid/covers/nineties.webp',link:'https://music.apple.com/us/album/nineties/1680839963?uo=4'},
+    {title:'GGB Beats — Hot Tape',image:'./liquid/covers/hot-tape.webp',link:'https://music.apple.com/us/album/hot-tape/1678270766?uo=4'},
+    {title:'GGB Beats — Anubis\' list',image:'./liquid/covers/anubis-list.webp',link:'https://music.apple.com/us/album/anubis-list/1677846525?uo=4'},
+    {title:'GGB Beats — Rusty Tape',image:'./liquid/covers/rusty-tape.webp',link:'https://music.apple.com/us/album/rusty-tape/1802585118?uo=4'},
+    {title:'GGB Beats — Gameplay M',image:'./liquid/covers/gameplay-m.webp',link:'https://music.apple.com/us/album/gameplay-m/1677258489?uo=4'},
+    {title:'GGB Beats — Oldies Summer.',image:'./liquid/covers/oldies-summer.webp',link:'https://music.apple.com/us/album/oldies-summer/1677002935?uo=4'},
+    {title:'GGB Beats — Bonito',image:'./liquid/covers/bonito.webp',link:'https://music.apple.com/us/album/bonito/1676381782?uo=4'},
+    {title:'GGB Beats, Tinah MB — L\'or à l\'heure',image:'./liquid/covers/lor-a-lheure.webp',link:'https://music.apple.com/us/album/lor-%C3%A0-lheure/1657395430?uo=4'},
+    {title:'GGB Beats — Harmonie',image:'./liquid/covers/harmonie.webp',link:'https://music.apple.com/us/album/harmonie-ep/1657177675?uo=4'},
+    {title:'GGB Beats — Pegajoso',image:'./liquid/covers/pegajoso.webp',link:'https://music.apple.com/us/album/pegajoso/1657206615?uo=4'},
+    {title:'GGB Beats — Caluroso',image:'./liquid/covers/caluroso.webp',link:'https://music.apple.com/us/album/caluroso/1657210639?uo=4'},
+    {title:'GGB Beats — Chicloso',image:'./liquid/covers/chicloso.webp',link:'https://music.apple.com/us/album/chicloso/1657162590?uo=4'},
+    {title:'GGB Beats — Kitty coffee',image:'./liquid/covers/kitty-coffee.webp',link:'https://music.apple.com/us/album/kitty-coffee/1657128088?uo=4'},
+    {title:'GGB Beats — Dexter\'s lab',image:'./liquid/covers/dexters-lab.webp',link:'https://music.apple.com/us/album/dexters-lab/1656759591?uo=4'},
+    {title:'GGB Beats — Rap Begins',image:'./liquid/covers/rap-begins.webp',link:'https://music.apple.com/us/album/rap-begins/1656747651?uo=4'},
+    {title:'Joss — Fantasma (Remix)',image:'./liquid/covers/fantasma-remix.webp',link:'https://music.apple.com/us/album/fantasma-remix-single/1650843671?uo=4'},
+    {title:'JOSS ft. GGB Beats — Fantasma',image:'./liquid/covers/fantasma.webp',link:'https://open.spotify.com/track/5wOlRGZeW3MGrZKRWNsLpz'},
+    {title:'JOSS ft. GGB Beats — Mi locura',image:'./liquid/covers/mi-locura.webp',link:'https://music.apple.com/us/album/mi-locura-single/1633614114?uo=4'},
+    {title:'Rasta Mia — Harley Quinn',image:'./liquid/covers/harley-quinn.webp',link:'https://music.apple.com/us/album/harley-quinn-single/1633202839?uo=4'},
+    {title:'JoseLights — Venezolana',image:'./liquid/covers/venezolana.webp',link:'https://music.apple.com/us/album/venezolana-single/1710775933?uo=4'},
+    {title:'JOSS ft. GGB Beats — Espérame',image:'./liquid/covers/esperame.webp',link:'https://music.apple.com/us/album/esp%C3%A9rame-single/1597798112?uo=4'},
+    {title:'JoseLights — Modo Perfecto',image:'./liquid/covers/modo-perfecto.webp',link:'https://music.apple.com/us/album/modo-perfecto-single/1710807378?uo=4'},
+    {title:'P.O.N.C — En Órbita',image:'./liquid/covers/en-orbita.webp',link:'https://music.apple.com/us/album/en-%C3%B3rbita-single/1740852905?uo=4'}]}
 ];   // green is kept for the educational work: nothing hangs there yet
 /* ============================================================ */
 for(const w of SETS)for(const t of w.items)if(t.pages)t.pages=t.pages.map(([n,a,s=1])=>({image:'./liquid/books/'+n+'.webp',a,s}));
@@ -1371,7 +1445,7 @@ function stepBurst(dt,still){
   if(o.to&&!still&&!grab&&!document.hidden)for(const T of KIN)if(T.next&&o.t>T.next&&!T.busy)turn(T,1);
   for(const T of KIN){ const want=Math.ceil(Math.max(T.R,T.r*.8)*2); if(!T.S||want>T.S*1.02||(T.r<T.R*1.08&&want<T.S*.6)){T.S=want;T.el.style.width=T.el.style.height=want+'px';if(T.V&&T.V.size)T.V.f.style.transform='translate(-50%,-50%) scale('+want/T.V.size+')';}
     const z=T.r*2/T.S; T.el.style.transform='translate('+(T.x-T.S/2)+'px,'+(T.y-T.S/2)+'px) scale('+Math.max(z,.001)+')'; const vis=T.r>=1; if(T.vis!==vis){T.vis=vis;T.el.style.visibility=vis?'visible':'hidden';}
-    const im=T.t.im; if(im&&im.parentNode===T.lens){ const inside=T.cut||(!T.t.video&&!T.t.link&&T.el.classList.contains('full')), q=Math.sqrt(1+T.a*T.a), fs=(T.t.pages?.93:.8)*(T.t.s||1), iw=inside?fs*T.a/q:1, ih=inside?fs/q:1, key=iw+','+ih; if(T.key!==key){T.key=key;T.lens.classList.toggle('whole',inside);im.style.width=iw*100+'%';im.style.height=ih*100+'%';} } }
+    const im=T.t.im; if(im&&im.parentNode===T.lens){ const inside=T.cut||(!T.t.video&&T.el.classList.contains('full')), q=Math.sqrt(1+T.a*T.a), fs=(T.t.pages?.93:.9)*(T.t.s||1), iw=inside?fs*T.a/q:1, ih=inside?fs/q:1, key=iw+','+ih; if(T.key!==key){T.key=key;T.lens.classList.toggle('whole',inside);im.style.width=iw*100+'%';im.style.height=ih*100+'%';} } }
 }
 // the paint: one stream per column, straight down. what it touches gets a film that runs round it and drips on; the rest stays clean glass
 const HUE={orange:['#d9531c','#ff7f35'],pink:['#cf5c94','#f78cc4'],brown:['#94604d','#cb9580'],green:['#5f9440','#a0d070'],blue:['#123096','#3a66ea']};
