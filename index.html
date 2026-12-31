@@ -663,7 +663,7 @@ void main(){
   vec2 p=vec2((uv.x-.5)*worldW,uv.y*worldH+camY);   // the picture now runs 2.6 further down, so the stream is longer
   float aa=worldW/res.x;
   {   // most of the picture is white: leave at once where no paint, balloon or stream can be
-    float cx=clamp(floor(p.x+.5),-2.,2.); bool near=p.y<poolY+.22||abs(p.x-cx)<.2||(abs(p.y)<1.85&&abs(p.x)<2.75)||(pathS.x>0.&&p.y*pathS.z<-1.);
+    float cx=clamp(floor(p.x+.5),-2.,2.); bool near=p.y<poolY+.22||abs(p.x-cx)<.2||(abs(p.y)<1.85&&abs(p.x)<2.75)||(pathS.x>0.&&(p.y*pathS.z<-1.||abs(p.x)>2.3));
     if(!near) for(int i=0;i<12;i++) if(length(p-bub[i].xy)<bub[i].z+.2&&bub[i].z>.03) near=true;
     if(obox.z>0.&&abs(p.x-obox.x)<obox.z+.2&&abs(p.y-obox.y)<obox.w+.2) near=true;
     if(!near){ gl_FragColor=vec4(0.); return; }
@@ -867,7 +867,8 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   // wraps it in a thin film that both streams of paint run down (beads travel with the flow), and leaves from its lowest point
   float pathCol=-9.;
   float xEx=-2.*pathS.y, divW=pathS.x;
-  if(pf.y<-1.2&&divW>0.){
+  float away=length(max(abs(pf)-vec2(2.,1.),0.))-.376;   // distance to the block of letters: the diverted stream may climb anywhere outside it
+  if((pf.y<-1.2||away>-.05)&&divW>0.){
     float sEx; snake(vec2(xEx*pathS.y,-1.45),sEx);
     float dv=9., bestD=9.;
     for(int i=0;i<20;i++){
@@ -894,7 +895,7 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
     }
     // keep the bottom spheres whole: only paint outside their circle is replaced by the diverted stream
     float keep=max(d,length(pf-vec2(clamp(floor(pf.x+.5),-2.,2.),-1.))-.376);
-    if(pf.y<-1.25) d=min(d,smin(keep,dv,.05));
+    if(pf.y<-1.25) d=min(d,smin(keep,dv,.05)); else d=min(d,smin(keep,max(dv,-away),.05));
     if(bestD>min(th,.12)) pathCol=-9.;   // paint still falling in its own column keeps its own colour
   }
   float bubCol=-9., d0=d, fd=9., bestR=9.;   // each film melts into its own streams only, never into the balloon beside it
@@ -967,7 +968,7 @@ float legsN=9., legsB=9.; legR=retr; bool hasLegs=abs(cxn)>1.5&&abs(p.y)<.85;   
   float shf=.25*clamp(swap,-1.,1.)*rowDir;
   float px=p.x; if(bubCol>-8.) px=bubCol;   // sideways the colours push into their neighbours along the flow
   float colU=bubCol>-8.?bubCol:clamp(floor(p.x+.5),-2.,2.);   // normal pour: every column keeps its own colour, no mixing
-  float pathM=pathCol>-8.?divW*(1.-smoothstep(-1.5,-1.36,pf.y)):0.;
+  float pathM=pathCol>-8.?divW*max(1.-smoothstep(-1.5,-1.36,pf.y),smoothstep(0.,.12,away)):0.;
   colU=mix(colU,pathCol,pathM); float swp=sw*(1.-pathM)*(1.-smoothstep(1.3,1.5,abs(p.y)));   // the diverted stream steps along the palette, one colour per bubble
   float s1=mix(clamp(colU+2.,0.,1.),smoothstep(-1.95+shf,-1.05+shf,px),swp);
   float s2=mix(clamp(colU+1.,0.,1.),smoothstep(-.95+shf,-.05+shf,px),swp);
@@ -1609,17 +1610,24 @@ function exitPath(sgn,vy){
   const wrap=(b,lx,ly,dout)=>{used.add(b);ring.set([b.x,b.y,b.r,L],n*4);const m=Math.hypot(lx-b.x,ly-b.y)||1;const ux=(lx-b.x)/m,uy=(ly-b.y)/m;land.set([ux,uy],n*2);
     const th=Math.acos(Math.max(-1,Math.min(1,ux*dout)));   // angle from where it lands to where it leaves (the side facing the flow)
     const c0=ci; if(Math.abs(ci+cs)>2)cs=-cs; ci+=cs; pcol.set([c0,ci,th,0],n*4); n++;};
+  // a row ends on the last bubble it can fall freely from: never across the letters or through a bubble it already ran round
+  const clear=(b,dir,row)=>{const e=b.x+dir*(b.r+.006); if(b.y>0&&Math.abs(e)<2.38)return false; for(const u of [...used,...row])if(u!==b&&u.y<b.y&&Math.abs(e-u.x)<u.r+.03)return false; return true;};
   while(n<12){
     let hit=null, top=-1e9;
     for(const b of B){const dx=x-b.x; if(used.has(b)||b.y>=y||Math.abs(dx)>=b.r+.05)continue; const t=b.y+Math.sqrt(Math.max(0,b.r*b.r-dx*dx)); if(t<y+.3&&t>top){top=t;hit=b;}}
     if(!hit)break;
     const dir=lvl; lvl=-lvl;
     line(x,y,x,top); wrap(hit,x,top,dir); L+=hit.r*Math.PI/2;
-    let cur=hit;
+    let cur=hit; const row=[];
     for(;;){   // along the row: any bubble level with this one, close by on the outgoing side
       let nx=null;
-      for(const b of B){const g=(b.x-cur.x)*dir, h=Math.abs(b.y-cur.y), near=Math.hypot(g,h)-b.r-cur.r<.3&&g>h*.6; if(used.has(b)||g<=0||g>cur.r+b.r+.9||(h>Math.max(b.r,cur.r)*.8&&!near))continue; if(!nx||g<(nx.x-cur.x)*dir)nx=b;}
-      if(!nx||n>=12)break;
+      for(const b of B){const g=(b.x-cur.x)*dir, h=Math.abs(b.y-cur.y), near=Math.hypot(g,h)-b.r-cur.r<.3&&g>h*.6; if(used.has(b)||g<=0||g>cur.r+b.r+.9||row.includes(b)||(h>Math.max(b.r,cur.r)*.8&&!near))continue; if(!nx||g<(nx.x-cur.x)*dir)nx=b;}
+      if(!nx||n+row.length>=12)break;
+      row.push(nx); cur=nx;
+    }
+    while(row.length&&!clear(row[row.length-1],dir,row))row.pop();
+    cur=hit;
+    for(const nx of row){
       const D=Math.hypot(nx.x-cur.x,nx.y-cur.y)||1, q=D-nx.r-cur.r<.3, ux=q?(nx.x-cur.x)/D:dir, uy=q?(nx.y-cur.y)/D:0;   // neighbours that nearly touch join where they are closest
       line(cur.x+ux*cur.r,cur.y+uy*cur.r,nx.x-ux*nx.r,nx.y-uy*nx.r); wrap(nx,nx.x-ux*nx.r,nx.y-uy*nx.r,dir); L+=nx.r*Math.PI; cur=nx;
     }
