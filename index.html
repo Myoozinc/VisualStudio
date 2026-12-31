@@ -159,22 +159,20 @@ html{scroll-behavior:auto}
 .mail{align-self:end;margin-bottom:26px;justify-self:start;padding:.8rem 0;color:var(--ink);font-weight:600;font-size:.95rem;text-underline-offset:4px;text-decoration-thickness:1px}
 .send{position:relative;overflow:hidden;width:112px;height:112px;margin:2.7rem 5px 0 0;padding:0;border:0;border-radius:50%;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:5px;color:var(--ink);background:linear-gradient(var(--glass),var(--glass)),url(./liquid/balloon.webp) center/108% 108%,var(--bg);font:800 14px/1.05 "Avenir Next","Futura","Montserrat",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .send svg{width:30px;height:30px}.send span{max-width:84px}
-/* a chosen bubble fills up with its paint */
+/* a chosen bubble is overtaken by the paint that comes down on it: soak() draws it */
 .tide{position:absolute;inset:0;z-index:1;border-radius:50%;overflow:hidden;pointer-events:none}.send .tide{z-index:-1}
-.tide::before{content:"";position:absolute;left:-70%;top:-14%;width:240%;aspect-ratio:1;border-radius:44%;background:#ff7f35;transform:translateY(60%) rotate(0);transition:transform 1s cubic-bezier(.3,.75,.25,1)}
+.tide svg{position:absolute;inset:0;width:100%!important;height:100%!important;display:block;fill:#ff7f35}
 .pick .ph{z-index:3;gap:4cqw;font-size:12.5cqw;transition:color .3s .15s;text-wrap:balance}.pick .ph svg{width:25cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pick .ph .h{stroke:#ff7f35;transition:stroke .3s .15s}.pick .ph .f{fill:#ff7f35;stroke:none;transition:fill .3s .15s}
-.pick>.gl{display:block!important;opacity:0;transition:opacity .4s}.pick[aria-pressed=true]>.gl{opacity:.75}
-.pick[aria-pressed=true] .tide::before{transform:translateY(-6%) rotate(150deg)}
-.pick[aria-pressed=true] .ph{color:#0a0a0c}.pick[aria-pressed=true] .ph .h{stroke:currentColor}.pick[aria-pressed=true] .ph .f{fill:currentColor}
-.send:active .tide::before{transform:translateY(-6%) rotate(150deg)}.send:active{color:#0a0a0c}
-@media (hover:hover){.send:hover .tide::before{transform:translateY(-6%) rotate(150deg)}.send:hover{color:#0a0a0c}}
+.pick>.gl{display:block!important;opacity:0;transition:opacity .4s}.wet>.gl{opacity:.75}
+.wet .ph{color:#0a0a0c}.wet .ph .h{stroke:currentColor}.wet .ph .f{fill:currentColor}
+.pick .ph,.pick .ph .f,.pick .ph .h{transition-duration:.15s;transition-delay:0s}.send{transition:color .3s}.send.wet{color:#0a0a0c}
 #sent{grid-column:1/-1;margin-top:1.9rem;font-size:.92rem;color:var(--soft)}#sent[hidden]{display:none}#sent a{color:inherit;font-weight:700}#copyMsg{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 .95rem 'Space Grotesk',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #talk button:focus-visible,#talk a:focus-visible,.foot a:focus-visible{outline:2px solid var(--ink);outline-offset:8px}#talk #copyMsg:focus-visible,#talk a:focus-visible,.foot a:focus-visible{outline-offset:3px}
 #ghost{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none}#ghost canvas.g{position:absolute;inset:0;width:100%;height:100%}
 #talk:not(.side) .send{width:88px;height:88px;margin-top:2rem;font-size:12px;gap:3px;margin-right:5px}#talk:not(.side) .send svg{width:24px;height:24px}#talk:not(.side) .line{margin-top:.6rem}
 @media (max-height:700px){#talk:not(.side)>p{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}}
 @media (max-height:480px){#talk .send{width:84px;height:84px;margin-top:1.8rem;font-size:12px}#talk>p{min-height:0}.line{margin-top:.4rem}}
-@media (prefers-reduced-motion:reduce){#talk,.tide::before,.line::after{transition:none}}
+@media (prefers-reduced-motion:reduce){#talk,.line::after{transition:none}}
 </style>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
 </head>
@@ -210,7 +208,7 @@ html{scroll-behavior:auto}
     <label class="line"><span data-ui="f_name">Tu nombre</span><input name="name" autocomplete="name" required></label>
     <label class="line"><span data-ui="f_text">Tu proyecto</span><textarea name="text" rows="2" required></textarea></label>
     <a class="mail" href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a>
-    <button class="send" type="submit"><i class="tide"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span data-ui="f_send">Enviar</span></button>
+    <button class="send" type="submit"><i class="tide"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span data-ui="f_send">Enviar</span></button>
     <div id="sent" role="status" hidden><p><span data-ui="sent"></span><a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a></p><button type="button" id="copyMsg" data-ui="copymsg">Copiar mensaje</button></div>
   </form>
 </section>
@@ -1249,9 +1247,18 @@ const CONTACT={name:'Contact',page:true,color:'orange',items:[
   {key:'web',icon:'<path class="f" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.500H3z"/><rect x="3" y="5" width="18" height="14" rx="2"/>'},
   {key:'ill',icon:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path class="h" d="M13 20h7"/>'}]};
 const talk=document.getElementById('talk'), sendEl=talk.querySelector('.send'), sentEl=document.getElementById('sent'), RELATED={'Videoclips':'clip','Book illustrations':'ill','Web design':'web','Cover art':'gra'};
+// the paint comes in where the stream touches the glass and runs down over it in uneven tongues. let go, it runs off below in the same way
+function soak(T,el,dt,still,wait){
+  const a0=T.sa||0, b0=T.sb||0; if(T.want){ if(!wait)T.sa=still?1:Math.min(1,a0+dt/1.15); T.sb=still?0:Math.max(0,b0-dt/.35); } else if(a0>0){ T.sa=Math.min(1,a0+dt/1.15); T.sb=still?1:Math.min(1,b0+dt/1.05); if(T.sb>=1)T.sa=T.sb=0; }
+  const a=T.sa||0, b=T.sb||0; if(a===a0&&b===b0&&T.path)return; if(!T.path){T.path=el.querySelector('.tide path');T.seed=Math.random()*6;}
+  const wet=T.want?a>.57:a>0&&b<.47; if(T.wetOn!==wet){T.wetOn=wet;el.classList.toggle('wet',wet);}
+  if(a<=0){T.path.setAttribute('d','');return;}
+  const e=50+50*Math.max(-.8,Math.min(.8,((T.lx0??T.x)-T.x)/(T.r||1)))*.98, edge=(p,x,s)=>{ const d=(x-e)/50, tongue=(1-(1-(.5+.5*Math.cos((x-e)*.21+.7*Math.sin(x*.05+s)))**3.2)**2.4)*(.62+.38*Math.sin(x*.11+s*2)), q=p*1.62-.30*d*d-.30*(1-tongue); return -4+118*Math.max(0,q)*(.55+.45*Math.min(1,Math.max(0,q))); };
+  let up='', low=''; for(let x=0;x<=100;x+=2){ low+=(x?'L':'M')+x+' '+(a>=1?104:Math.min(104,edge(a,x,T.seed))).toFixed(1); up='L'+x+' '+(b<=0?-4:Math.min(104,edge(b,x,T.seed+2))).toFixed(1)+up; }
+  T.path.setAttribute('d',low+up+'Z'); }
 const chosen=()=>CONTACT.items.filter(t=>PICK.has(t.key)).map(t=>UI()['s_'+t.key]);
 function picks(){ document.getElementById('picked').textContent=chosen().join(' · ')||UI().t_p; }
-function choose(T){ const k=T.t.key, on=!PICK.has(k); on?PICK.add(k):PICK.delete(k); T.el.setAttribute('aria-pressed',String(on)); T.vr+=on?170:-110; picks(); }
+function choose(T){ const k=T.t.key, on=!PICK.has(k); on?PICK.add(k):PICK.delete(k); T.el.setAttribute('aria-pressed',String(on)); T.want=on; T.vr+=on?-70:60; picks(); }
 function logoInk(dark){ const k=document.createElement('canvas'), m=dark?LOGOD:LOGOL; k.width=k.height=512; if(m.complete&&m.naturalWidth)k.getContext('2d').drawImage(m,72,72,368,368); return k; }
 const LOGOL=new Image(), LOGOD=new Image(); LOGOL.src='./logo-visual-on-light.png'; LOGOD.src='./logo-visual-on-dark.png';
 function openContact({from,about,link}={}){
@@ -1320,7 +1327,7 @@ function rollBook(T,dt,time,still){   // once per frame
   if(ok){T.size=size;T.seen=t.p;T.stale=false;}
 }
 function fill(w){
-  if(w.page){ KIN=w.items.map((t,i)=>{ const el=$('div','bb word pick','<i class="tide"></i><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">'+t.icon+'</svg><span data-ui="s_'+t.key+'">'+UI()['s_'+t.key]+'</span></span><i class="gl"></i>'), T={t,el,a:1,i,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:.94+.12*((i*7+3)%11)/10};
+  if(w.page){ sendEl.classList.remove('wet'); sendEl.querySelector('path').setAttribute('d',''); KIN=w.items.map((t,i)=>{ const el=$('div','bb word pick','<i class="tide"><svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path/></svg></i><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">'+t.icon+'</svg><span data-ui="s_'+t.key+'">'+UI()['s_'+t.key]+'</span></span><i class="gl"></i>'), T={t,el,a:1,i,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:.94+.12*((i*7+3)%11)/10,want:PICK.has(t.key)};
       el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-pressed',String(PICK.has(t.key))); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();choose(T);} }; return T; });
     pool.replaceChildren(...KIN.map(T=>T.el)); return; }
   bag=[]; KIN=list(w).map((t,i)=>{ if(t.pages)leaf(t,0);
@@ -1464,6 +1471,7 @@ function stepBurst(dt,still){
   dtA=dtA*.97+dt*.03; if(o.t>2.5&&dtA>.0205&&o.t-(o.cut||0)>1.6){ o.cut=o.t; dtA=.0167; const now=KIN.filter(T=>T.V&&T.V.size&&T.V.run).length;
     if(now>1&&!pinned){most=now-1;govern();} else if(dropD>1.5)dropD=1.5; else halfDrip=true; }
   drip(dt,W,H,tt,o);
+  if(o.b.w.page){ for(const T of KIN)soak(T,T.el,dt,still,(T.film||0)<.45); if(o.send){o.send.want=o.press||!sentEl.hidden;soak(o.send,sendEl,dt,still,o.send.film<.45);} }
   if(ball)for(const T of KIN)if(T.cv&&T.r>1)rollBook(T,dt,tt,still);
   if(o.to&&!still&&!grab&&!document.hidden)for(const T of KIN)if(T.next&&o.t>T.next&&!T.busy)turn(T,1);
   for(const T of KIN){ const want=Math.ceil(Math.max(T.R,T.r*.8)*2); if(!T.S||want>T.S*1.02||(T.r<T.R*1.08&&want<T.S*.6)){T.S=want;T.el.style.width=T.el.style.height=want+'px';if(T.V&&T.V.size)T.V.f.style.transform='translate(-50%,-50%) scale('+want/T.V.size+')';}
@@ -1513,6 +1521,7 @@ document.querySelectorAll('[data-contact]').forEach(a=>a.addEventListener('click
 if(/^#(services|contact)$/.test(location.hash))setTimeout(()=>openContact(),400);
 const letter=()=>{ const what=chosen(), who=form.elements.name.value.trim();
   return {subject:'MYOOZ Visual Studio — '+(what.join(', ')||who),body:(what.length?UI().f_service+': '+what.join(', ')+'\n':'')+UI().f_name+': '+who+'\n\n'+form.elements.text.value.trim()}; };
+sendEl.addEventListener('pointerenter',e=>{if(OPEN&&e.pointerType==='mouse')OPEN.press=true;}); sendEl.addEventListener('pointerdown',()=>{if(OPEN)OPEN.press=true;}); for(const n of ['pointerleave','pointercancel'])sendEl.addEventListener(n,()=>{if(OPEN)OPEN.press=false;});
 form.elements.text.addEventListener('input',()=>{ if(OPEN&&OPEN.b.w.page)pack(true); });
 form.addEventListener('submit',e=>{ e.preventDefault(); const m=letter(); document.getElementById('sent').hidden=false; if(OPEN)pack(true); location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body); });
 document.getElementById('copyMsg').onclick=async e=>{ const m=letter(), b=e.currentTarget; let ok=true; try{await navigator.clipboard.writeText(MAIL+'\n'+m.subject+'\n\n'+m.body);}catch(_){ok=false;} b.textContent=ok?UI().copied:UI().denied; setTimeout(()=>{b.textContent=UI().copymsg;},1600); };
