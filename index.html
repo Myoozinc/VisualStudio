@@ -6,13 +6,13 @@
   <meta name="color-scheme" content="light dark">
   <script>try{if(localStorage.getItem("myooz_theme")==="dark")document.documentElement.dataset.theme="dark"}catch(_){}</script>
   <title>Visual Studio — MYOOZ InC</title>
-  <meta name="description" content="MYOOZ Visual Studio — Edición de videoclips, producción visual con IA y campañas de difusión vertical.">
+  <meta name="description" content="MYOOZ Visual Studio — Dirección creativa, narrativa visual, video, motion graphics, diseño gráfico, diseño web e ilustración.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://www.myoozinc.com/visualstudio/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="MYOOZ InC">
   <meta property="og:title" content="Visual Studio — MYOOZ InC">
-  <meta property="og:description" content="Edición de videoclips ($200), Campaña 50 Reels ($250) y Videoclip IA ($400).">
+  <meta property="og:description" content="Dirección creativa, narrativa visual, video, motion graphics, diseño gráfico, diseño web e ilustración.">
   <meta property="og:url" content="https://www.myoozinc.com/visualstudio/">
   <meta property="og:image" content="https://www.myoozinc.com/images/logo-myoozinc-white.png">
   <meta name="twitter:card" content="summary_large_image">
@@ -22,7 +22,7 @@
     "@type": "WebPage",
     "name": "MYOOZ Visual Studio",
     "url": "https://www.myoozinc.com/visualstudio/",
-    "description": "Estudio creativo audiovisual de MYOOZ InC: videoclips, edición visual, narrativa visual y producción con IA.",
+    "description": "Estudio creativo audiovisual de MYOOZ InC: dirección creativa, narrativa visual, video, motion graphics, diseño gráfico, diseño web e ilustración.",
     "isPartOf": { "@id": "https://www.myoozinc.com/#website" }
   }
   </script>
@@ -122,8 +122,8 @@ html{touch-action:manipulation}.stage{position:fixed;inset:0;overflow:hidden;wil
 
 /* ---- the page round the scene ---- */
 html{scroll-behavior:auto}
-.topbar,.topbar *,.info,.info *,.info *::before{box-sizing:border-box}
-:where(.info *,.topbar *){margin:0;padding:0}
+.topbar,.topbar *{box-sizing:border-box}
+:where(.topbar *){margin:0;padding:0}
 #cap [hidden]{display:none}#cap:has(#prev[hidden]) #capT{padding-inline:14px 8px}
 .bar{position:fixed;inset:0 0 auto;z-index:20;pointer-events:none;padding-top:env(safe-area-inset-top,0px);font-family:'Space Grotesk',system-ui,sans-serif;color:var(--ink)}
 .bar .topbar{padding-block:10px;max-inline-size:none;padding-inline:clamp(.6rem,2.2vw,1.6rem);gap:.4rem;justify-content:flex-start}
@@ -141,34 +141,39 @@ html{scroll-behavior:auto}
 .foot{--ink:#0a0a0c;position:relative;opacity:.999;z-index:10;will-change:transform;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 1.5rem;padding:1.1rem clamp(1rem,2.2vw,1.6rem) calc(1.1rem + env(safe-area-inset-bottom,0px));background:#e4eef6;color:var(--ink);font:500 .82rem/1.4 'Space Grotesk',system-ui,sans-serif}
 [data-theme=dark] .foot{--ink:#f4f5f7;background:#10151c;text-shadow:0 0 5px #000a}
 .foot.wet{background:none}
-.foot a,.pay a,#sent a{color:inherit;font-weight:700}
-.info{border:0;padding:0;width:min(62rem,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:hidden;border-radius:28px;color:var(--ink);background:var(--panel);font:400 16px/1.5 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation;box-shadow:0 30px 90px #1a24402e}
-.info[open]{display:flex;animation:rise .45s cubic-bezier(.2,.8,.2,1)}@keyframes rise{from{transform:translateY(18px);opacity:0}}
-.info::backdrop{background:var(--veil)}
-@media (prefers-reduced-motion:reduce){.info[open]{animation:none}}
-.page{flex:1;min-width:0;overflow:auto;overscroll-behavior:contain;display:grid;grid-template-columns:minmax(0,17rem) minmax(0,1fr);gap:clamp(2rem,6vw,5rem);padding:clamp(1.5rem,3.4vw,2.4rem) clamp(1.5rem,4.5vw,3.25rem)}
-.x{position:absolute;right:10px;top:10px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:var(--panel);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.intro{display:flex;flex-direction:column;align-items:flex-start}
-.intro img{width:52px;height:auto;margin-bottom:1.4rem}
-.info h1{font:500 2.1rem/1.05 'Space Grotesk',sans-serif;letter-spacing:-.03em;outline:0;margin-bottom:.9rem}
-.lead{color:var(--soft);font-size:.98rem;text-wrap:pretty}
-.pay{margin-top:auto;padding-top:2rem;font-size:.84rem;color:var(--soft)}.pay a{color:var(--ink);font-weight:500}
-#order{padding-top:.6rem}
-.row{position:relative;display:grid;grid-template-columns:1fr auto;gap:.15rem 1.5rem;padding:.55rem 0;border-bottom:1px solid var(--line);cursor:pointer}
-.row input{position:absolute;opacity:0;pointer-events:none}
-.row h2{font:500 1.08rem/1.35 'Space Grotesk',sans-serif;transition:color .2s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.row h2::before{content:"";position:absolute;left:-1rem;top:.5em;width:.45rem;height:.45rem;border-radius:50%;background:var(--orange);transform:scale(0);transition:transform .3s}
-.row:has(:checked) h2{color:var(--pick);transform:translateX(1rem)}.row:has(:checked) h2::before{transform:none}
-.cost{font-size:1.08rem;line-height:1.35;font-variant-numeric:tabular-nums}.cost.ask{font-size:.9rem;line-height:1.6;color:var(--soft)}
-.row p{grid-column:1;font-size:.88rem;line-height:1.45;color:var(--soft);max-width:46ch}
-.row:has(:focus-visible){outline:2px solid var(--ink);outline-offset:4px;border-radius:4px}
-.line{display:grid;margin-top:.95rem;font-size:.84rem;color:var(--soft)}
-.line input,.line textarea{width:100%;font:400 1.05rem/1.4 'Space Grotesk',system-ui,sans-serif;color:var(--ink);padding:.3rem 0 .5rem;border:0;border-bottom:1px solid var(--soft);border-radius:0;background:none;resize:none;outline:0;transition:border-color .2s,box-shadow .2s;field-sizing:content}
-.line input:focus,.line textarea:focus{border-color:var(--orange);box-shadow:0 1px 0 var(--orange)}
-.send{margin-top:1.15rem;min-height:46px;padding:0 1.6rem;border:0;border-radius:99px;background:var(--ink);color:var(--bg);font:500 .98rem 'Space Grotesk',system-ui,sans-serif;cursor:pointer}
-#sent{margin-top:1.1rem;font-size:.9rem;color:var(--soft)}#sent[hidden]{display:none}#copyMsg{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:500 .9rem 'Space Grotesk',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.info button:focus-visible,.info a:focus-visible,.foot a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (max-width:720px){.info{padding-top:50px}.x{top:4px;right:8px}.page{grid-template-columns:minmax(0,1fr);gap:1.2rem;padding-top:0}.intro img{width:42px;margin-bottom:.9rem}.info h1{font-size:1.8rem}.pay{display:none}}
+.foot a{color:inherit;font-weight:700}
+/* ---- contact: the services hang in the paint, the letter is written straight on the page ---- */
+#skin{z-index:0}
+#talk{position:absolute;z-index:4;box-sizing:border-box;left:0;right:0;bottom:0;padding:.4rem clamp(1.25rem,5vw,3rem) calc(1.1rem + env(safe-area-inset-bottom,0px));color:var(--ink);font:400 1rem/1.4 'Space Grotesk',system-ui,sans-serif;touch-action:pan-y;-webkit-user-select:text;user-select:text;opacity:0;transform:translateY(16px);transition:opacity .22s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#talk[hidden]{display:none}#talk.on{opacity:1;transform:none;pointer-events:auto}:where(#talk *){box-sizing:border-box;margin:0}
+#talk.side{left:60%;top:calc(env(safe-area-inset-top,0px) + 64px);bottom:0;padding-left:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}#talk.side>*{flex:none}#talk.side>h1{margin-top:auto}#talk.side>form{margin-bottom:auto}
+#talk h1{font:800 clamp(1.65rem,2.6vw + .8rem,2.7rem)/1.02 "Avenir Next","Futura","Montserrat",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;outline:0}
+#talk>p{margin-top:.6rem;min-height:2.8em;color:var(--soft);font-size:.98rem;max-width:34ch;text-wrap:pretty}
+#order{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1.4rem;align-items:end}
+.line{grid-column:1/-1;position:relative;display:grid;margin-top:.9rem;font-size:.86rem;color:var(--soft)}
+.line input,.line textarea{display:block;width:100%;font:500 1.1rem/1.4 'Space Grotesk',system-ui,sans-serif;color:var(--ink);padding:.25rem 0 .5rem;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;resize:none;outline:0;-webkit-appearance:none;appearance:none}
+.line textarea{field-sizing:content;max-height:9.5rem}
+.line::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;border-radius:4px;background:#ff7f35;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}.line:last-of-type::after{background:#f78cc4}
+.line:focus-within::after{transform:none}
+.mail{align-self:center;justify-self:start;padding:.8rem 0;color:var(--ink);font-weight:600;font-size:.95rem;text-underline-offset:4px;text-decoration-thickness:1px}
+.send{position:relative;overflow:hidden;width:112px;height:112px;margin-top:1.1rem;padding:0;border:0;border-radius:50%;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:5px;color:var(--ink);background:linear-gradient(var(--glass),var(--glass)),url(./liquid/balloon.webp) center/108% 108%,var(--bg);box-shadow:0 0 0 5px #ff7f35;font:800 14px/1.05 "Avenir Next","Futura","Montserrat",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.send svg{width:30px;height:30px}.send span{max-width:84px}
+/* a chosen bubble fills up with its paint */
+.tide{position:absolute;inset:0;z-index:1;border-radius:50%;overflow:hidden;pointer-events:none}.send .tide{z-index:-1}
+.tide::before{content:"";position:absolute;left:-70%;top:-14%;width:240%;aspect-ratio:1;border-radius:44%;background:var(--hue,#ff7f35);transform:translateY(60%) rotate(0);transition:transform 1s cubic-bezier(.3,.75,.25,1)}
+.pick .ph{z-index:3;gap:4cqw;font-size:12.5cqw;transition:color .3s .15s;text-wrap:balance}.pick .ph svg{width:25cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pick .ph .h{stroke:var(--hue);transition:stroke .3s .15s}.pick .ph .f{fill:var(--hue);stroke:none;transition:fill .3s .15s}
+.pick>.gl{display:block!important;opacity:0;transition:opacity .4s}.pick[aria-pressed=true]>.gl{opacity:.75}
+.pick[aria-pressed=true] .tide::before{transform:translateY(-6%) rotate(150deg)}
+.pick[aria-pressed=true] .ph{color:var(--on)}.pick[aria-pressed=true] .ph .h{stroke:currentColor}.pick[aria-pressed=true] .ph .f{fill:currentColor}
+.send:active .tide::before{transform:translateY(-6%) rotate(150deg)}.send:active{color:#0a0a0c}
+@media (hover:hover){.send:hover .tide::before{transform:translateY(-6%) rotate(150deg)}.send:hover{color:#0a0a0c}}
+#sent{grid-column:1/-1;margin-top:.9rem;font-size:.92rem;color:var(--soft)}#sent[hidden]{display:none}#sent a{color:inherit;font-weight:700}#copyMsg{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 .95rem 'Space Grotesk',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#talk button:focus-visible,#talk a:focus-visible,.foot a:focus-visible{outline:2px solid var(--ink);outline-offset:8px}#talk #copyMsg:focus-visible,#talk a:focus-visible,.foot a:focus-visible{outline-offset:3px}
+#ghost{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none}#ghost canvas.g{position:absolute;inset:0;width:100%;height:100%}
+#talk:not(.side) .send{width:88px;height:88px;margin-top:.8rem;font-size:12px;gap:3px;margin-right:5px}#talk:not(.side) .send svg{width:24px;height:24px}#talk:not(.side) .line{margin-top:.6rem}
+@media (max-height:700px){#talk:not(.side)>p{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}}
+@media (max-height:480px){#talk .send{width:84px;height:84px;margin-top:.6rem;font-size:12px}#talk>p{min-height:0}.line{margin-top:.4rem}}
+@media (prefers-reduced-motion:reduce){#talk,.tide::before,.line::after{transition:none}}
 </style>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
 </head>
@@ -197,6 +202,17 @@ html{scroll-behavior:auto}
 <div class="focus" id="focus"></div>
 </div>
 <div id="burst" hidden><i id="skin"></i><canvas id="drops"></canvas><div id="pool"></div><canvas id="film"></canvas>
+<section id="talk" aria-labelledby="talkT" hidden>
+  <h1 id="talkT" tabindex="-1" data-ui="t_h">Cuéntanos tu idea</h1>
+  <p id="picked" role="status"></p>
+  <form id="order">
+    <label class="line"><span data-ui="f_name">Tu nombre</span><input name="name" autocomplete="name" required></label>
+    <label class="line"><span data-ui="f_text">Tu proyecto</span><textarea name="text" rows="2" required></textarea></label>
+    <a class="mail" href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a>
+    <button class="send" type="submit"><i class="tide"></i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><span data-ui="f_send">Enviar</span></button>
+    <div id="sent" role="status" hidden><p><span data-ui="sent"></span><a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a></p><button type="button" id="copyMsg" data-ui="copymsg">Copiar mensaje</button></div>
+  </form>
+</section>
 <div id="cap" role="status"><button class="arr" id="prev" aria-label="Previous"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><span id="capT"></span><button class="arr" id="next" aria-label="Next"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><a id="out" target="_blank" rel="noopener" hidden aria-label="Open in a new tab"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M9 6h9v9M18 6L6.500 17.500" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a><button id="shut" aria-label="Close"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div></div>
 <dialog id="sheet" aria-label="Share"><header tabindex="-1" autofocus style="outline:0"><b>MYOOZ Visual Studio</b><small></small></header><div>
 <a data-k="sms"><i style="background:#34c759"><svg viewBox="0 0 24 24"><path d="M12 4c5 0 9 3.200 9 7.300s-4 7.300-9 7.300c-.9 0-1.800-.1-2.600-.3L5 20.500l.9-3.700C4.100 15.500 3 13.500 3 11.300 3 7.200 7 4 12 4z" fill="#fff"/></svg></i><span data-ui="sms">Messages</span></a>
@@ -204,34 +220,9 @@ html{scroll-behavior:auto}
 <a data-k="mail"><i style="background:#1d7bf2"><svg viewBox="0 0 24 24"><rect x="3" y="5.500" width="18" height="13" rx="2.500" fill="#fff"/><path d="M4 7.500l8 6 8-6" fill="none" stroke="#1d7bf2" stroke-width="1.800"/></svg></i><span>Mail</span></a>
 <button data-k="copy"><i style="background:#d9dce1"><svg viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linejoin="round"><rect x="8.500" y="8.500" width="11" height="12" rx="2.500"/><path d="M15.500 5.500a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2"/></svg></i><span>Copy link</span></button>
 </div></dialog><div id="tall"></div>
-<dialog class="info" id="services" aria-labelledby="svcT">
-  <button class="x" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-  <div class="page" id="svcPage">
-    <section class="intro">
-      <img src="./logo-visual-on-light.png" alt="Logo Visual Studio MYOOZ InC">
-      <h1 id="svcT" tabindex="-1" autofocus>Visual Studio</h1>
-      <p class="lead" data-i18n="lead">Estudio creativo donde hacemos que tu música y tus ideas se vean tan bien como suenan. Construimos universos visuales para llevar tu visión artística del concepto a la realidad.</p>
-      <p class="pay"><a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a><br><span data-i18n="pay">Facturación internacional vía PayPal Invoice</span></p>
-    </section>
-    <form id="order">
-      <div class="rows" role="radiogroup" aria-label="Services">
-        <label class="row"><input type="radio" name="service" value="0" data-price="$200" checked><h2 data-name data-i18n="c1_t">Edición de Videoclip</h2><span class="cost">$200</span><p data-i18n="c1_d">Cortes dinámicos, corrección de color profesional y efectos visuales diseñados para retener a la audiencia.</p></label>
-        <label class="row"><input type="radio" name="service" value="1" data-price="$400"><h2 data-name data-i18n="c3_t">Producción de Videoclip IA</h2><span class="cost">$400</span><p data-i18n="c3_d">Creación de un universo visual hiperrealista o animado desde cero usando Inteligencia Artificial de vanguardia.</p></label>
-        <label class="row"><input type="radio" name="service" value="2" data-price="$250"><h2 data-name data-i18n="c2_t">Campaña Viral 50 Reels</h2><span class="cost">$250</span><p data-i18n="c2_d">Despliegue estratégico de tu canción en nuestra red privada con 50 videos garantizados empujando tu música este mes.</p></label>
-        <label class="row"><input type="radio" name="service" value="Web design" data-set="Web design"><h2 data-name>Web design</h2><span class="cost ask" data-ui="f_other">A cotizar</span></label>
-        <label class="row"><input type="radio" name="service" value="Cover art" data-set="Cover art"><h2 data-name>Cover art</h2><span class="cost ask" data-ui="f_other">A cotizar</span></label>
-        <label class="row"><input type="radio" name="service" value="Book illustrations" data-set="Book illustrations"><h2 data-name>Book illustrations</h2><span class="cost ask" data-ui="f_other">A cotizar</span></label>
-      </div>
-      <label class="line"><span data-ui="f_name">Tu nombre</span><input name="name" autocomplete="name" required></label>
-      <label class="line"><span data-ui="f_text">Cuéntanos tu proyecto</span><textarea name="text" rows="2" required></textarea></label>
-      <button class="send" type="submit" data-ui="f_send">Enviar por correo</button>
-      <div id="sent" role="status" hidden><p><span data-ui="sent"></span><a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a></p><button type="button" id="copyMsg" data-ui="copymsg">Copiar mensaje</button></div>
-    </form>
-  </div>
-</dialog>
 <footer class="foot">
   <span>© 2026 MYOOZ Visual Studio · <span data-i18n="pay">Facturación internacional vía PayPal Invoice</span></span>
-  <a href="#services" data-services data-i18n="serv">Servicios</a>
+  <a href="#contact" data-contact data-ui="contact">Contacto</a>
   <a href="mailto:myooz.inc@gmail.com">myooz.inc@gmail.com</a>
 </footer><p id="msg"></p>
 <script>
@@ -344,10 +335,10 @@ const SETS=[
 /* ============================================================ */
 for(const w of SETS)for(const t of w.items)if(t.pages)t.pages=t.pages.map(([n,a,s=1])=>({image:'./liquid/books/'+n+'.webp',a,s}));
 const WORDS={
-  es:{dark:"Versión oscura",light:"Versión clara",lang:"Idioma",sets:[["Videoclips"], ["Ilustraciones", "de libros"], ["Diseño", "web"], ["Portadas"]],drag:"clic y arrastra",contact:"Contacto",close:"Cerrar",f_h:"Contrata un servicio",f_service:"Servicio",f_other:"A cotizar",f_name:"Tu nombre",f_text:"Cuéntanos tu proyecto",f_send:"Enviar por correo",copymsg:"Copiar mensaje",sent:"Tu correo se abre con el mensaje listo: solo tienes que enviarlo. Si no se abrió, copia el mensaje y escríbenos a ",swipe:'desliza',tap:'Doble toque para abrir',soon:'Muy pronto',visit:'Visitar web',copy:'Copiar enlace',copied:'Copiado',denied:'No permitido',sms:'Mensajes'},
-  en:{dark:"Dark version",light:"Light version",lang:"Language",sets:[["Videoclips"], ["Book", "illustrations"], ["Web", "design"], ["Cover art"]],drag:"click and drag",contact:"Contact",close:"Close",f_h:"Order a service",f_service:"Service",f_other:"Ask for a quote",f_name:"Your name",f_text:"Tell us about your project",f_send:"Send by email",copymsg:"Copy message",sent:"Your email app opens with the message ready: you only have to send it. If it did not open, copy the message and write to ",swipe:'swipe',tap:'Double tap to open',soon:'Coming soon',visit:'Visit website',copy:'Copy link',copied:'Copied',denied:'Not allowed',sms:'Messages'},
-  fr:{dark:"Version sombre",light:"Version claire",lang:"Langue",sets:[["Clips"], ["Illustrations", "de livres"], ["Création", "web"], ["Pochettes"]],drag:"cliquer-glisser",contact:"Contact",close:"Fermer",f_h:"Commander un service",f_service:"Service",f_other:"Sur devis",f_name:"Votre nom",f_text:"Parlez-nous de votre projet",f_send:"Envoyer par e-mail",copymsg:"Copier le message",sent:"Votre messagerie s'ouvre avec le message prêt : il ne reste qu'à l'envoyer. Sinon, copiez le message et écrivez à ",swipe:'glisser',tap:'Double appui pour ouvrir',soon:'Bientôt',visit:'Voir le site',copy:'Copier le lien',copied:'Copié',denied:'Non autorisé',sms:'Messages'},
-  pt:{dark:"Versão escura",light:"Versão clara",lang:"Idioma",sets:[["Videoclipes"], ["Ilustrações", "de livros"], ["Criação", "de sites"], ["Capas"]],drag:"clique e arraste",contact:"Contato",close:"Fechar",f_h:"Contrate um serviço",f_service:"Serviço",f_other:"Sob orçamento",f_name:"Seu nome",f_text:"Conte sobre o seu projeto",f_send:"Enviar por e-mail",copymsg:"Copiar mensagem",sent:"Seu e-mail abre com a mensagem pronta: é só enviar. Se não abriu, copie a mensagem e escreva para ",swipe:'deslize',tap:'Toque duplo para abrir',soon:'Em breve',visit:'Visitar site',copy:'Copiar link',copied:'Copiado',denied:'Não permitido',sms:'Mensagens'}};
+  es:{t_h:"Cuéntanos tu idea",t_p:"Toca lo que necesitas. Si no lo ves, escríbelo.",s_dir:"Dirección creativa",s_sto:"Narrativa visual",s_edi:"Edición de video",s_clip:"Videoclips",s_mot:"Motion graphics",s_gra:"Diseño gráfico",s_web:"Diseño web",s_ill:"Ilustración",dark:"Versión oscura",light:"Versión clara",lang:"Idioma",sets:[["Videoclips"], ["Ilustraciones", "de libros"], ["Diseño", "web"], ["Portadas"]],drag:"clic y arrastra",contact:"Contacto",close:"Cerrar",f_service:"Servicio",f_name:"Tu nombre",f_text:"Tu proyecto",f_send:"Enviar",copymsg:"Copiar mensaje",sent:"Tu correo se abre con el mensaje listo: solo tienes que enviarlo. Si no se abrió, copia el mensaje y escríbenos a ",swipe:'desliza',tap:'Doble toque para abrir',soon:'Muy pronto',visit:'Visitar web',copy:'Copiar enlace',copied:'Copiado',denied:'No permitido',sms:'Mensajes'},
+  en:{t_h:"Tell us your idea",t_p:"Tap what you need. If you don't see it, write it down.",s_dir:"Creative direction",s_sto:"Visual storytelling",s_edi:"Video editing",s_clip:"Music videos",s_mot:"Motion graphics",s_gra:"Graphic design",s_web:"Web design",s_ill:"Illustration",dark:"Dark version",light:"Light version",lang:"Language",sets:[["Videoclips"], ["Book", "illustrations"], ["Web", "design"], ["Cover art"]],drag:"click and drag",contact:"Contact",close:"Close",f_service:"Service",f_name:"Your name",f_text:"Your project",f_send:"Send",copymsg:"Copy message",sent:"Your email app opens with the message ready: you only have to send it. If it did not open, copy the message and write to ",swipe:'swipe',tap:'Double tap to open',soon:'Coming soon',visit:'Visit website',copy:'Copy link',copied:'Copied',denied:'Not allowed',sms:'Messages'},
+  fr:{t_h:"Parlez-nous de votre idée",t_p:"Touchez ce qu'il vous faut. Si vous ne le voyez pas, écrivez-le.",s_dir:"Direction créative",s_sto:"Narration visuelle",s_edi:"Montage vidéo",s_clip:"Clips",s_mot:"Motion design",s_gra:"Design graphique",s_web:"Création web",s_ill:"Illustration",dark:"Version sombre",light:"Version claire",lang:"Langue",sets:[["Clips"], ["Illustrations", "de livres"], ["Création", "web"], ["Pochettes"]],drag:"cliquer-glisser",contact:"Contact",close:"Fermer",f_service:"Service",f_name:"Votre nom",f_text:"Votre projet",f_send:"Envoyer",copymsg:"Copier le message",sent:"Votre messagerie s'ouvre avec le message prêt : il ne reste qu'à l'envoyer. Sinon, copiez le message et écrivez à ",swipe:'glisser',tap:'Double appui pour ouvrir',soon:'Bientôt',visit:'Voir le site',copy:'Copier le lien',copied:'Copié',denied:'Non autorisé',sms:'Messages'},
+  pt:{t_h:"Conte a sua ideia",t_p:"Toque no que você precisa. Se não estiver aqui, escreva.",s_dir:"Direção criativa",s_sto:"Narrativa visual",s_edi:"Edição de vídeo",s_clip:"Videoclipes",s_mot:"Motion graphics",s_gra:"Design gráfico",s_web:"Criação de sites",s_ill:"Ilustração",dark:"Versão escura",light:"Versão clara",lang:"Idioma",sets:[["Videoclipes"], ["Ilustrações", "de livros"], ["Criação", "de sites"], ["Capas"]],drag:"clique e arraste",contact:"Contato",close:"Fechar",f_service:"Serviço",f_name:"Seu nome",f_text:"Seu projeto",f_send:"Enviar",copymsg:"Copiar mensagem",sent:"Seu e-mail abre com a mensagem pronta: é só enviar. Se não abriu, copie a mensagem e escreva para ",swipe:'deslize',tap:'Toque duplo para abrir',soon:'Em breve',visit:'Visitar site',copy:'Copiar link',copied:'Copiado',denied:'Não permitido',sms:'Mensagens'}};
 const UI=()=>WORDS[document.documentElement.lang]||WORDS.es;
 const label=w=>UI().sets[SETS.indexOf(w)]||[w.name], named=w=>label(w).join(' ');   // the names on the balloons follow the language
 const c=document.getElementById('c'), gl=c.getContext('webgl');
@@ -1104,7 +1095,7 @@ c.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();next();}};
 let goal=0, now_=0, from=null;
 const gears=[...document.querySelectorAll(".logo img")]; let spin=0,dirS=1,lastN=0,flow=0,fd=1,fdL=1,legS=1,flipGoal=1;
 c.style.cursor='grab';
-// every balloon can be dragged except the ones round the letters. the one with the logo opens the services,
+// every balloon can be dragged except the ones round the letters. the one with the logo opens the contact page,
 // Instagram, Share and the sets of work hang on the stream of their colour; all of them open with a double tap
 const COLX={orange:-2,pink:-1,brown:0,green:1,blue:2};
 const TOP=5.9;   // where the page begins. the grid of letters is centred on 0
@@ -1164,7 +1155,7 @@ c.onpointerup=e=>{
 };
 let due=-1; function runDue(){const k=due;due=-1;if(k>=0)act(k);}
 c.addEventListener('touchend',runDue);
-function act(k){ if(k===2)openServices(); else if(k===5)goInstagram(); else if(k===6)goShare(); else openWork(k-7); }
+function act(k){ if(k===2)openContact(); else if(k===5)goInstagram(); else if(k===6)goShare(); else openWork(k-7); }
 let ptr=[0,0];
 function follow(){ if(held<0)return; const h=c.clientHeight, e=tapAt?0:ptr[1]>h-56?1:ptr[1]<56?-1:0;   // holding a balloon at the edge scrolls the page along
   if(e){const y0=scrollY; scrollBy(0,e*7); if(scrollY!==y0)cam=Y0-Math.max(0,scrollY)/PX;}
@@ -1183,7 +1174,7 @@ c.addEventListener('touchend',e=>{const q=e.changedTouches[0];
 // trackpad: two fingers sideways count once per gesture, however long the glide lasts
 let wheelT=0, wheelX=0, wheelDone=false;
 addEventListener('wheel',e=>{
-  if(svc.open||sheet.open)return;
+  if(sheet.open)return;
   if(OPEN){e.preventDefault();return;}
   if(Math.abs(e.deltaX)<=Math.abs(e.deltaY)||e.ctrlKey)return;
   e.preventDefault(); const t=performance.now(); if(t-wheelT>160){wheelX=0;wheelDone=false;} wheelT=t; wheelX+=e.deltaX;
@@ -1215,7 +1206,7 @@ let OPEN=null, KIN=[], bag=[], clock=0, pinned=false, shown=-1;
 const burst=document.getElementById('burst'), skin=document.getElementById('skin'), pool=document.getElementById('pool'), cap=document.getElementById('cap'), focusEl=document.getElementById('focus'), capT=document.getElementById('capT'), prev=document.getElementById('prev'), next_=document.getElementById('next'), outEl=document.getElementById('out');
 const HOT=[BUB[2],...HUNG];
 HOT.forEach(b=>{
-  const el=b.el=$('button','hot'); el.setAttribute('aria-label',b.w?named(b.w):b.i===2?'Services':b.i===5?'Instagram':'Share this page');
+  const el=b.el=$('button','hot'); el.setAttribute('aria-label',b.w?named(b.w):b.i===2?'Contact':b.i===5?'Instagram':'Share this page');
   el.onfocus=()=>{ if(!OPEN&&el.matches(':focus-visible')){HUNG.forEach(q=>{q.at=q.at||performance.now();});scrollTo({top:(Y0-(b.y-HH/2))*PX});} };
   el.onclick=()=>{ if(!OPEN)act(b.i); };
   stage.insertBefore(el,c);
@@ -1244,6 +1235,35 @@ function player(T){
         if(!V.heard)try{f.contentWindow.postMessage(JSON.stringify({event:'listening',id:1,channel:'widget'}),'*');}catch(_){} },250); } }
   V.ask=()=>{ if(V.heard&&!V.on)f.classList.add('ask'); };   // still not running although it was picked: the player itself takes the next tap
   V.f=f; T.V=V; T.S=0; T.lens.append(f);
+}
+// ---- contact: what the studio does. to add a service: a key here, its drawing, and its name (s_key) in every language of WORDS
+const PICK=new Set(), PAINTS=[['orange','#ff7f35','#0a0a0c'],['pink','#f78cc4','#0a0a0c'],['brown','#94604d','#fff'],['green','#a0d070','#0a0a0c'],['blue','#2f5eed','#fff']];
+const CONTACT={name:'Contact',page:true,color:'orange',items:[
+  {key:'dir',icon:'<circle cx="12" cy="12" r="9"/><path class="f" d="M16.500 7.500l-2.700 6.300-6.300 2.700 2.700-6.300z"/>'},
+  {key:'sto',icon:'<rect class="f" x="3" y="5" width="8" height="6" rx="1.500"/><rect x="13" y="5" width="8" height="6" rx="1.500"/><rect x="3" y="14" width="8" height="6" rx="1.500"/><rect x="13" y="14" width="8" height="6" rx="1.500"/>'},
+  {key:'edi',icon:'<rect class="f" x="3" y="9" width="7" height="6" rx="1.500"/><rect x="13" y="9" width="8" height="6" rx="1.500"/><path d="M11.500 4v16"/>'},
+  {key:'clip',icon:'<path class="f" d="M8 4.500v15l12-7.500z"/>'},
+  {key:'mot',icon:'<path d="M3 18C9 18 9 6 15 6"/><circle class="f" cx="18" cy="6" r="3"/><path d="M3 14v8" opacity="0"/>'},
+  {key:'gra',icon:'<circle class="f" cx="8" cy="9" r="5"/><path d="M13 12h8v8h-8z"/>'},
+  {key:'web',icon:'<path class="f" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.500H3z"/><rect x="3" y="5" width="18" height="14" rx="2"/>'},
+  {key:'ill',icon:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path class="h" d="M13 20h7"/>'}]};
+const talk=document.getElementById('talk'), RELATED={'Videoclips':'clip','Book illustrations':'ill','Web design':'web','Cover art':'gra'};
+const paintOf=k=>PAINTS[(C<5?[0,1,3,4]:[0,1,2,3,4])[k%Math.min(C,5)]||0];
+function dye(){ if(!OPEN||!OPEN.b.w.page)return; KIN.forEach(T=>{ const k=LANES.reduce((a,x,i)=>Math.abs(x-T.tx)<Math.abs(LANES[a]-T.tx)?i:a,0), q=paintOf(k); T.el.style.setProperty('--hue',q[1]); T.el.style.setProperty('--on',q[2]); }); }   // each one takes the colour of the stream it hangs on
+const chosen=()=>CONTACT.items.filter(t=>PICK.has(t.key)).map(t=>UI()['s_'+t.key]);
+function picks(){ document.getElementById('picked').textContent=chosen().join(' · ')||UI().t_p; }
+function choose(T){ const k=T.t.key, on=!PICK.has(k); on?PICK.add(k):PICK.delete(k); T.el.setAttribute('aria-pressed',String(on)); T.vr+=on?170:-110; picks(); }
+function logoInk(dark){ const k=document.createElement('canvas'), m=dark?LOGOD:LOGOL; k.width=k.height=512; if(m.complete&&m.naturalWidth)k.getContext('2d').drawImage(m,72,72,368,368); return k; }
+const LOGOL=new Image(), LOGOD=new Image(); LOGOL.src='./logo-visual-on-light.png'; LOGOD.src='./logo-visual-on-dark.png';
+function openContact({from,about,link}={}){
+  if(sheet.open)sheet.close(); const b=Object.create(BUB[2]); b.base=BUB[2]; b.w=CONTACT; b.i='contact'; let start=null;
+  if(about&&RELATED[about])PICK.add(RELATED[about]);
+  if(from){ if(!OPEN||!OPEN.to)return; start={x:from.x,y:from.y,r0:Math.max(20,from.r)};   // out of a category: its own contact bubble grows over what was there
+    hush(); clearTimeout(clock); const q=$('div'), g=document.createElement('canvas'); q.id='ghost'; q.style.background='var(--bg)'; g.className='g'; g.width=drops.width;g.height=drops.height; if(g.width&&g.height)g.getContext('2d').drawImage(drops,0,0); KIN.forEach(T=>T.el.querySelectorAll('.live').forEach(f=>f.remove())); q.append(g,...KIN.map(T=>T.el)); burst.prepend(q); KIN.forEach(T=>{T.V=null;});
+    noFilm(OPEN); cap.classList.remove('on'); OPEN=null; }
+  else if(link){ const r=link.getBoundingClientRect(); start={x:r.x+r.width/2,y:r.y+r.height/2,r0:12,home:[r.x+r.width/2,r.y+r.height/2]}; b.r=.06; b.base={}; b.el=link; }
+  if(OPEN)return; document.getElementById('sent').hidden=true; picks(); openWork(-1,b,start);
+  if(from)OPEN.home=[(BUB[2].x+WW/2)*PX,(cam+HH-BUB[2].y)*PX];
 }
 const poster=t=>{const m=!t.pages&&t.video&&t.video.match(/(?:youtu\.be\/|[?&]v=|embed\/|shorts\/)([\w-]{11})/);return t.image||(m?'https://i.ytimg.com/vi/'+m[1]+'/maxresdefault.jpg':'');};
 const list=w=>w.items.length?w.items:[{title:UI().soon,soon:true}], still_=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1301,6 +1321,9 @@ function rollBook(T,dt,time,still){   // once per frame
   if(ok){T.size=size;T.seen=t.p;T.stale=false;}
 }
 function fill(w){
+  if(w.page){ KIN=w.items.map((t,i)=>{ const el=$('div','bb word pick','<i class="tide"></i><span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true">'+t.icon+'</svg><span data-ui="s_'+t.key+'">'+UI()['s_'+t.key]+'</span></span><i class="gl"></i>'), T={t,el,a:1,i,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:.94+.12*((i*7+3)%11)/10};
+      el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-pressed',String(PICK.has(t.key))); el.onkeydown=e=>{ if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();choose(T);} }; return T; });
+    pool.replaceChildren(...KIN.map(T=>T.el)); return; }
   bag=[]; KIN=list(w).map((t,i)=>{ if(t.pages)leaf(t,0);
     const el=$('div','bb'+(t.soon?' word':'')), a=t.a||w.shape||1, T={t,el,a,i,x:0,y:0,vx:0,vy:0,r:0,vr:0,z:.86+.28*((i*7+3)%11)/10}; el.tabIndex=0; el.setAttribute('role','button'); el.setAttribute('aria-label',t.title+' '+(i+1));
     const lens=T.lens=$('div','lens'); el.append(lens); const src=poster(t); if(src){ const im=t.im||(t.im=$('img')); im.alt='';im.draggable=false; const yt=!t.image;
@@ -1321,11 +1344,12 @@ const unzoom=()=>{ const v=window.visualViewport; if(!v||v.scale<1.01)return; co
 for(const el of [stage,burst]){ el.addEventListener('gesturestart',e=>e.preventDefault()); el.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault();},{passive:false}); }
 let C=1, LANES=[];
 let capH=60; const kept=new Map();
-function pack(first){ if(!OPEN)return; capH=cap.offsetHeight||60; const key=[OPEN.b.i,VW,VH].join(), old=first&&kept.get(key);
-  if(old){ ({C,LANES}=old); KIN.forEach((T,i)=>{[T.lx,T.hx,T.hy,T.R]=old.at[i];T.tx=T.hx;T.ty=T.hy;}); return; }
-  let q=1; for(let k=0;k<7&&arrange(first,q)>2;k++)q*=.88; if(first){KIN.forEach(T=>{T.hx=T.tx;T.hy=T.ty;}); kept.set(key,{C,LANES,at:KIN.map(T=>[T.lx,T.hx,T.hy,T.R])});} }   // still too tight: everyone a little smaller
+const zone=()=>{ const top=barEl.getBoundingClientRect().bottom+10; if(!OPEN.b.w.page)return {l:0,r:VW,top,bot:VH-capH-22}; const side=VW>VH; talk.classList.toggle('side',side); return side?{l:0,r:talk.offsetLeft-VW*.025,top,bot:VH-18}:{l:0,r:VW,top:top-4,bot:talk.offsetTop-34}; };   // the bubbles stay clear of the letter
+function pack(first){ if(!OPEN)return; const paper=OPEN.b.w.page; capH=paper?0:cap.offsetHeight||60; const Z=OPEN.Z=zone(), key=[OPEN.b.i,VW,VH,Z.r,Z.bot].join(), old=first&&kept.get(key);
+  if(old){ ({C,LANES}=old); KIN.forEach((T,i)=>{[T.lx,T.hx,T.hy,T.R]=old.at[i];T.tx=T.hx;T.ty=T.hy;}); dye(); return; }
+  let q=1; for(let k=0;k<7&&arrange(first,q)>2;k++)q*=.88; if(first){KIN.forEach(T=>{T.hx=T.tx;T.hy=T.ty;}); kept.set(key,{C,LANES,at:KIN.map(T=>[T.lx,T.hx,T.hy,T.R])});} dye(); }   // still too tight: everyone a little smaller
 function arrange(first,tight){
-  if(!OPEN)return 0; const W=VW, H=VH, top=barEl.getBoundingClientRect().bottom+10, bot=H-capH-22, w=W-20, h=bot-top, m=Math.min(w,h), n=KIN.length;
+  if(!OPEN)return 0; const Z=OPEN.Z, W=Z.r-Z.l, top=Z.top, bot=Z.bot, w=W-20, h=bot-top, m=Math.min(w,h), n=KIN.length;
   const big=KIN[shown], bz=big?(big.t.max||1)*(pinned?.47:.33)*m:0;
   const area=Math.max(w*h*.1,w*h-Math.PI*(bz*1.12)**2), sum=KIN.reduce((s,T)=>s+(T===big?0:T.z*T.z),0), u=Math.min(Math.sqrt((big?.46:.52)*area/(Math.PI*Math.max(1,sum))),m*(KIN[0].t.pages?.36:n<4?.27:.235))*tight;
   if(first){ let best=0; for(let q=1;q<=n;q++){const v=Math.min(w/q*.6,h/Math.ceil(n/q)*.46); if(v>best){best=v;C=q;}} LANES=Array.from({length:C},(_,k)=>10+w*(k+.5)/C); }
@@ -1349,8 +1373,8 @@ function govern(){ if(!OPEN)return; const on=KIN[shown], F=KIN.filter(T=>T.V&&T.
   F.forEach((T,i)=>{ const run=i<n; if(run===T.V.run)return; T.V.run=run; run?T.V.play():T.V.stop(); }); }
 const hush=()=>KIN.forEach(T=>{if(T.V&&T.V.want)T.V.sound(false);});
 function show(i){ hush(); shown=i; KIN.forEach((T,k)=>{T.el.classList.toggle('on',k===i);T.el.classList.toggle('full',k===i&&pinned);}); pack(); caption(); govern(); }
-function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3||KIN[0].t.pages)return; clock=setTimeout(()=>{ if(!OPEN||!OPEN.to||pinned)return;
-  if(document.hidden||grab||svc.open){wander(1000);return;}
+function wander(wait){ clearTimeout(clock); if(still_()||KIN.length<3||KIN[0].t.pages||KIN[0].t.key)return; clock=setTimeout(()=>{ if(!OPEN||!OPEN.to||pinned)return;
+  if(document.hidden||grab){wander(1000);return;}
   if(shown>=0){show(-1);wander(1300);return;}
   if(!bag.length){bag=KIN.map((_,i)=>i).filter(i=>!KIN[i].contact&&!KIN[i].t.calm);for(let i=bag.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[bag[i],bag[j]]=[bag[j],bag[i]];}}   // everyone gets a turn before anyone repeats
   const i=bag.pop(), T=KIN[i]; show(i);
@@ -1360,31 +1384,31 @@ function pin(i){ pinned=true; clearTimeout(clock); show(i); if(KIN[i].t.video&&!
 let loud=null, visit=null; function tell(){ if(!OPEN)return; if(visit){const u=visit;visit=null;loud=null;hush();window.open(u,'_blank','noopener');return;} KIN.forEach(T=>{if(T.V&&T.V.run&&!T.V.on)T.V.play();}); if(loud){const V=loud;loud=null;V.sound(true);V.play();} }
 function release(){ pinned=false; show(-1); wander(2200); }
 let pokeT=0, pokeK=null, gone=0;
-function poke(T){ const n=performance.now(); const twice=pokeK===T&&n-pokeT<600, to=T.t.link||T.t.video; pokeK=T;pokeT=n;
+function poke(T){ const n=performance.now(); if(OPEN&&OPEN.b.w.page){choose(T);return;} const twice=pokeK===T&&n-pokeT<600, to=T.t.link||T.t.video; pokeK=T;pokeT=n;
   if(twice){ if(to&&n-gone>1200){gone=n;visit=to;} return; }   // a double tap goes straight to the website, or to the clip on YouTube
-  if(T.contact){openServices(OPEN&&OPEN.b.w.name);return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ if(to){gone=n;visit=to;} else release(); return; } pin(T.i); }
-function caption(){ if(!OPEN)return; const T=KIN[shown]; capT.textContent=T?T.t.title+(T.t.pages?' · '+(T.t.p+1)+'/'+T.t.pages.length:''):named(OPEN.b.w); const u=T&&(T.t.link||T.t.video); outEl.hidden=!u; if(u)outEl.href=u; prev.hidden=next_.hidden=KIN.length<3; }
-function slide(d){ const B=pinned&&KIN[shown]; if(B&&B.t.pages){turn(B,d,7);return;} const n=KIN.length-1; if(OPEN&&OPEN.to&&n>1)pin(((shown<0?(d>0?-1:0):shown)+d+n)%n); }
+  if(T.contact){openContact({from:T,about:OPEN.b.w.name});return;} if(T.t.soon){T.vr+=500;return;} if(pinned&&shown===T.i){ if(to){gone=n;visit=to;} else release(); return; } pin(T.i); }
+function caption(){ if(!OPEN||OPEN.b.w.page)return; const T=KIN[shown]; capT.textContent=T?T.t.title+(T.t.pages?' · '+(T.t.p+1)+'/'+T.t.pages.length:''):named(OPEN.b.w); const u=T&&(T.t.link||T.t.video); outEl.hidden=!u; if(u)outEl.href=u; prev.hidden=next_.hidden=KIN.length<3; }
+function slide(d){ if(OPEN&&OPEN.b.w.page)return; const B=pinned&&KIN[shown]; if(B&&B.t.pages){turn(B,d,7);return;} const n=KIN.length-1; if(OPEN&&OPEN.to&&n>1)pin(((shown<0?(d>0?-1:0):shown)+d+n)%n); }
 prev.onclick=()=>slide(-1); next_.onclick=()=>slide(1);
 let grab=null;
 pool.addEventListener('pointerdown',e=>{ if(e.button>0||!OPEN||!OPEN.to||OPEN.t<POP+.1||(grab&&!e.isPrimary))return; const el=e.target.closest('.bb'), T=el&&KIN.find(q=>q.el===el); grab={T,x:e.clientX,y:e.clientY,moved:false,ox:T?e.clientX-T.x:0,oy:T?e.clientY-T.y:0}; if(T)try{pool.setPointerCapture(e.pointerId);}catch(_){} });
 pool.addEventListener('pointermove',e=>{ if(!grab)return; if(Math.hypot(e.clientX-grab.x,e.clientY-grab.y)>8)grab.moved=true; grab.px=e.clientX;grab.py=e.clientY; });
-pool.addEventListener('pointerup',()=>{ const g=grab; grab=null; if(g&&g.moved&&g.T&&g.T.t.pages&&Math.abs(g.px-g.x)>36&&Math.abs(g.px-g.x)>1.3*Math.abs(g.py-g.y)){turn(g.T,g.px<g.x?1:-1,7);return;} if(!g||g.moved)return; if(g.T)poke(g.T); else if(shown>=0&&pinned)release(); else shutWork(); });
+pool.addEventListener('pointerup',()=>{ const g=grab; grab=null; if(g&&g.moved&&g.T&&g.T.t.pages&&Math.abs(g.px-g.x)>36&&Math.abs(g.px-g.x)>1.3*Math.abs(g.py-g.y)){turn(g.T,g.px<g.x?1:-1,7);return;} if(!g||g.moved)return; if(g.T)poke(g.T); else if(OPEN&&OPEN.b.w.page)document.activeElement.blur(); else if(shown>=0&&pinned)release(); else shutWork(); });
 pool.addEventListener('touchend',e=>{ if(e.cancelable)e.preventDefault(); tell(); },{passive:false}); pool.addEventListener('click',tell);
 pool.addEventListener('pointercancel',()=>{grab=null;});
 addEventListener('resize',()=>{ if(OPEN&&measure())pack(true); });
-function openWork(i){
-  const b=WK[i]; if(OPEN)return; fit(); clearTimeout(clock); pinned=false; shown=-1;
-  OPEN={b,k:0,to:1,t:0,x:(b.x+WW/2)*PX,y:(cam+HH-b.y)*PX,full:false}; unzoom(); fill(b.w); burst.hidden=false; measure(); caption(); pack(true); outEl.hidden=true;
-  OPEN.dark=document.documentElement.dataset.theme==='dark'; OPEN.tint=(OPEN.dark&&b.w.color==='blue'?['','#5c86ff']:HUE[b.w.color])[1]; OPEN.ink=printOf(i); OPEN.seed=Math.random()*6; OPEN.tear=-.9+Math.random()*.5; filmEl.style.opacity=1; KIN.forEach(T=>{T.x=OPEN.x;T.y=OPEN.y;});
+function openWork(i,b=WK[i],start){
+  if(OPEN)return; fit(); clearTimeout(clock); pinned=false; shown=-1;
+  OPEN={b,k:0,to:1,t:0,x:(b.x+WW/2)*PX,y:(cam+HH-b.y)*PX,full:false}; if(start)Object.assign(OPEN,start); talk.hidden=!b.w.page; unzoom(); fill(b.w); burst.hidden=false; measure(); caption(); pack(true); outEl.hidden=true;
+  OPEN.dark=document.documentElement.dataset.theme==='dark'; OPEN.tint=(OPEN.dark&&b.w.color==='blue'?['','#5c86ff']:HUE[b.w.color])[1]; OPEN.ink=b.w.page?(b.base&&!start?logoInk(OPEN.dark):null):printOf(i); OPEN.seed=Math.random()*6; OPEN.tear=-.9+Math.random()*.5; filmEl.style.opacity=1; KIN.forEach(T=>{T.x=OPEN.x;T.y=OPEN.y;});
   if(!still_()){ const me=OPEN, films=KIN.filter(T=>T.t.video); const more=()=>{ if(OPEN!==me||!me.to)return; if(KIN.filter(T=>T.V&&T.V.size).length>=most){setTimeout(more,1500);return;} const T=films.shift(); if(!T)return; if(!T.V)player(T); const t0=performance.now(), next=()=>{ if(OPEN!==me)return; if(T.V.on||performance.now()-t0>1800)more(); else setTimeout(next,120); }; setTimeout(next,350); }; setTimeout(more,1300); }
-  backTo(true); stage.inert=true; if(still_())cap.classList.add('on'); wander(b.w.items.some(t=>t.video)?7500:2600);
+  backTo(true); stage.inert=true; if(still_())(b.w.page?talk:cap).classList.add('on'); wander(b.w.items.some(t=>t.video)?7500:2600);
 }
-function shutWork(){ if(!OPEN||!OPEN.to)return; hush(); if(OPEN.k<1){ const o=OPEN,r0=o.b.r*PX,f=Math.hypot(Math.max(o.ex??o.x,VW-(o.ex??o.x)),Math.max(o.ey??o.y,VH-(o.ey??o.y)))+30; let a=0,b=1; for(let i=0;i<20;i++){const m=(a+b)/2,e=m*m*(3-2*m);r0+(f-r0)*e*e<(o.rad||r0)?a=m:b=m;} o.k=a; } OPEN.to=0; OPEN.full=false; clearTimeout(clock); shown=-1; pinned=false; cap.classList.remove('on'); backTo(false); }
+function shutWork(){ if(!OPEN||!OPEN.to)return; hush(); if(OPEN.k<1){ const o=OPEN,r0=o.b.r*PX,f=Math.hypot(Math.max(o.ex??o.x,VW-(o.ex??o.x)),Math.max(o.ey??o.y,VH-(o.ey??o.y)))+30; let a=0,b=1; for(let i=0;i<20;i++){const m=(a+b)/2,e=m*m*(3-2*m);r0+(f-r0)*e*e<(o.rad||r0)?a=m:b=m;} o.k=a; } OPEN.to=0; OPEN.full=false; clearTimeout(clock); shown=-1; pinned=false; cap.classList.remove('on'); talk.classList.remove('on'); if(OPEN.home){OPEN.x=OPEN.home[0];OPEN.y=OPEN.home[1];} backTo(false); }
 document.getElementById('shut').onclick=shutWork;
 const backEl=document.querySelector('.back-link'), backLogo=()=>{backEl.querySelector('img').src=document.documentElement.dataset.theme==='dark'?'./logo-visual-on-dark.png':'./logo-visual-on-light.png';}, backTo=open=>{backEl.classList.toggle('in',open);document.getElementById('backT').textContent=open?'Visual Studio':'MYOOZ InC'; backEl.querySelector('img').alt=open?'Visual Studio':'MYOOZ InC';};
 backEl.addEventListener('click',e=>{ if(OPEN){e.preventDefault();shutWork();} });
-addEventListener('keydown',e=>{if(!OPEN||svc.open)return;if(e.key==='Escape')shutWork();if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1);});
+addEventListener('keydown',e=>{if(!OPEN)return;if(e.key==='Escape')shutWork();if(e.key==='ArrowRight')slide(1);if(e.key==='ArrowLeft')slide(-1);});
 // opening a category: its bubble grows in one breath, its skin gives way on the move, and what was inside simply carries on outwards
 const POP=.40, GONE=.17, filmEl=document.getElementById('film'), fx=filmEl.getContext('2d'), ART={}; for(const n of ['balloon','gloss']){ART[n]=new Image();ART[n].src='./liquid/'+n+'.webp';}
 function printOf(i){   // the name printed on the bubble, taken from the sheet the scene uses. on black the ink is white, the colours stay
@@ -1409,22 +1433,22 @@ function film(o,W,H,x,y,r,thin,print,rip){   // thin 0 = as it hangs in the scen
 const noFilm=o=>{ if(o.film){o.film=false;filmEl.style.display='none';fx.setTransform(1,0,0,1,0,0);fx.clearRect(0,0,filmEl.width,filmEl.height);} };
 const late=T=>Math.hypot(T.x-T.tx,T.y-T.ty)>T.R*.6;   // still on its way: it may slip past the others
 function stepBurst(dt,still){
-  const o=OPEN; if(!o)return; const W=VW,H=VH, r0=o.b.r*PX; o.t+=dt; if(still)o.t=Math.max(o.t,POP+1);
+  const o=OPEN; if(!o)return; const W=VW,H=VH, r0=o.to&&o.r0||o.b.r*PX; o.t+=dt; if(still)o.t=Math.max(o.t,POP+1);
   o.k=still?o.to:Math.max(0,Math.min(1,o.k+(o.to?dt/(POP+.42):-dt/.5)));
   const big=.45*Math.min(W,H)+.10*Math.max(W,H), rip=o.t-POP; let rad, cx=o.x, cy=o.y; o.wob=0;
   const mid=q=>{cx=o.x+(Math.max(big*.8,Math.min(W-big*.8,W/2))-o.x)*q;cy=o.y+(H*.5-o.y)*q;};
   if(o.to&&!still){ const g=o.t/POP, u=Math.min(1,g); rad=r0+(big-r0)*(.25*g+.75*g**2.3); mid(1); mid(Math.min(.8*u*u*(3-2*u),(rad-r0)*.96/Math.max(1,Math.hypot(cx-o.x,cy-o.y)))); o.wob=.012*Math.sin(o.t*17)*(1-u);   // one curve from the first moment to the last: it never stops, not even where it breaks
     o.ex=cx;o.ey=cy;
-    if(rip>=0&&!o.popped){ o.popped=true; cap.classList.add('on'); }
+    if(rip>=0&&!o.popped){ o.popped=true; (o.b.w.page?talk:cap).classList.add('on'); }
     if(rip<GONE)film(o,W,H,cx,cy,rad,Math.min(1,u*1.25),Math.max(0,1-Math.max(0,u-.12)*2.2),rip); else noFilm(o); }
   const far=Math.hypot(Math.max(o.ex??cx,W-(o.ex??cx)),Math.max(o.ey??cy,H-(o.ey??cy)))+30;
   if(o.to&&!still)rad=Math.min(rad,far);
   if(!o.to){ const e=o.k*o.k*(3-2*o.k); rad=r0+(far-r0)*e*e; const q=Math.min(1,(rad-r0)/Math.max(1,big-r0)); cx=o.x+((o.ex??o.x)-o.x)*q;cy=o.y+((o.ey??o.y)-o.y)*q; if(!still)film(o,W,H,cx,cy,rad,q,Math.max(0,1-q*3),-1); if(q>=1)filmEl.style.opacity=0; else filmEl.style.opacity=1-q*q; }   // going back: a bubble closes round it all and shrinks into its place
   drops.style.opacity=o.to?1:Math.max(0,Math.min(1,(o.k-.45)*3));
   o.cx=cx;o.cy=cy;o.rad=rad; o.full=o.to===1&&o.k>=1;
-  if(o.was!==o.full){o.was=o.full;burst.style.background=o.full?'var(--bg)':'none';skin.style.display=o.full?'none':'block';if(o.full)noFilm(o);}
+  if(o.was!==o.full){o.was=o.full;burst.style.background=o.full?'var(--bg)':'none';skin.style.display=o.full?'none':'block';if(o.full){noFilm(o);const q=document.getElementById('ghost');if(q)q.remove();}}
   if(!o.full)skin.style.transform='translate('+cx+'px,'+cy+'px) scale('+Math.max(0,rad-(rip<0||!o.to?1:0))/200+')';
-  if(!o.to&&o.k<=0){ const el=o.b.el, back=burst.contains(document.activeElement); noFilm(o); filmEl.style.opacity=1; OPEN=null; burst.hidden=true; pool.replaceChildren(); stage.inert=false; o.b.pop=1; if(back)el.focus({preventScroll:true}); return; }
+  if(!o.to&&o.k<=0){ const el=o.b.el, back=burst.contains(document.activeElement); noFilm(o); filmEl.style.opacity=1; OPEN=null; burst.hidden=true; pool.replaceChildren(); talk.hidden=true; stage.inert=false; (o.b.base||o.b).pop=1; if(back&&el)el.focus({preventScroll:true}); return; }
   const n=KIN.length, sub=2, h=dt/sub, tt=o.t;
   for(let s=0;s<sub;s++){
     for(const T of KIN){ const held=grab&&grab.moved&&grab.T===T, on=o.to&&(o.popped||still), inn=o.to&&!on;
@@ -1437,7 +1461,7 @@ function stepBurst(dt,still){
     if(o.to)for(let i=0;i<n;i++)for(let j=i+1;j<n;j++){ const a=KIN[i],b=KIN[j],dx=b.x-a.x,dy=b.y-a.y,sum=a.r+b.r+4,dd=dx*dx+dy*dy; if(dd>=sum*sum||a.r<1||b.r<1)continue; const d=Math.sqrt(dd)||.01,q=sum-d;
       const fa=i===shown||(grab&&grab.T===a), fb=j===shown||(grab&&grab.T===b), wa=fa===fb?.5:fa?0:1, p=q*(late(a)||late(b)?.04:.35); a.x-=dx/d*p*wa;a.y-=dy/d*p*wa;b.x+=dx/d*p*(1-wa);b.y+=dy/d*p*(1-wa); }
   }
-  if(o.to&&!still)for(const T of KIN)if(!(grab&&grab.T===T)&&o.t>POP+.45){ const m=T.r*1.06+4; T.x=Math.max(m,Math.min(W-m,T.x)); T.y=Math.min(H-capH-16-T.r,T.y); }
+  if(o.to&&!still)for(const T of KIN)if(!(grab&&grab.T===T)&&o.t>POP+.45){ const m=T.r*1.06+4; T.x=Math.max(m,Math.min(W-m,T.x)); T.y=Math.min(H-capH-16-T.r,T.y); if(o.b.w.page&&o.Z.r===W)T.y=Math.min(o.Z.bot-T.r,T.y); else if(o.b.w.page)T.x=Math.min(o.Z.r-m,T.x); }
   dtA=dtA*.97+dt*.03; if(o.t>2.5&&dtA>.0205&&o.t-(o.cut||0)>1.6){ o.cut=o.t; dtA=.0167; const now=KIN.filter(T=>T.V&&T.V.size&&T.V.run).length;
     if(now>1&&!pinned){most=now-1;govern();} else if(dropD>1.5)dropD=1.5; else halfDrip=true; }
   drip(dt,W,H,tt,o);
@@ -1455,11 +1479,12 @@ let dtA=.016, dropD=coarse.matches?1.5:2, halfDrip=false;
 const swell=u=>{u-=Math.floor(u);const a=u<.68?u/.68:(1-u)/.32;return a*a*(3-2*a);};
 function drip(dt,W,H,t,o){
   if(halfDrip&&o.t>2&&!grab&&KIN.every(T=>Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(T.vr)<14)&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
-  g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G;
+  g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G; const mix=o.b.w.page&&LANES.map((_,k)=>{ const c=paintOf(k)[0], q=dark&&c==='blue'?['#2f5eed','#5c86ff']:HUE[c], m=g.createLinearGradient(0,0,0,H); m.addColorStop(0,q[0]);m.addColorStop(1,q[1]); return m; });
   const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-POP-.10)/1.3))**1.6:H+40, len=200, run=y=>y/len-t*.5;
   for(const T of KIN)T.wet=false;
-  LANES.forEach((x,k)=>{
+  const all=front, hang=o.b.w.page&&o.Z.r===W&&o.to; LANES.forEach((x,k)=>{ if(mix)g.fillStyle=mix[k];
     const S=KIN.filter(T=>T.r>8&&Math.abs(T.x-x)<T.r*.8).map(T=>({T,h:Math.sqrt(T.r*T.r-(T.x-x)**2)})).sort((a,b)=>a.T.y-b.T.y);
+    let front=all; if(hang){ const e=S[S.length-1]; front=Math.min(all,e?e.T.y+e.h+17+5*Math.sin(t*1.1+k*1.9):o.Z.bot-20); }
     let y=-20, up=null; for(const q of [...S,null]){ const end=q?q.T.y-q.h:H+20, stop=Math.min(end,front);
       if(stop>y+1){ const n=Math.max(3,Math.ceil((stop-y)/5)), wd=v=>1.5+2.9*bead(run(v)+k*.37);
         g.beginPath(); for(let i=0;i<=n;i++){const v=y+(stop-y)*i/n;g.lineTo(x-wd(v),v);} for(let i=n;i>=0;i--){const v=y+(stop-y)*i/n;g.lineTo(x+wd(v),v);} g.fill();
@@ -1467,25 +1492,21 @@ function drip(dt,W,H,t,o){
         const L=end-y; if(up)foot(g,up.T,x,1,L); if(q&&front>=end)foot(g,q.T,x,-1,L); }
       if(q){ if(front>=end&&!q.T.wet){q.T.wet=true;q.T.k=k;q.T.lx0=x;} if(q.T.y+q.h>y){y=q.T.y+q.h;up=q;} if(front<end)break; } }
   });
-  for(const T of KIN){ T.film=Math.max(0,Math.min(1,(T.film||0)+(T.wet&&o.to?dt/.5:-dt/.9))); if(T.film<=0||T.r<3)continue;
+  for(const T of KIN){ T.film=Math.max(0,Math.min(1,(T.film||0)+(T.wet&&o.to?dt/.5:-dt/.9))); if(T.film<=0||T.r<3)continue; if(mix)g.fillStyle=mix[T.k||0];
     const base=Math.min(7,2+T.r*.045), a0=Math.asin(Math.max(-1,Math.min(1,(T.lx0-T.x)/T.r))), y0=T.y-T.r, n=Math.max(36,Math.ceil(T.r*.9));   // it lands at a0 and runs down both sides
     g.beginPath(); for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, d=Math.abs(Math.atan2(Math.sin(a-a0),Math.cos(a-a0))), run2=run(y0+d*T.r*.9)+T.k*.37, reach=Math.max(0,Math.min(1,(T.film*3.9-d)/.7)), th=(base+base*.7*swell(run2))*reach-(1-reach)*2; g.lineTo(T.x+Math.sin(a)*(T.r+th),T.y-Math.cos(a)*(T.r+th)); } g.fill(); }
   g.globalCompositeOperation='destination-out'; g.beginPath(); for(const T of KIN)if(T.r>3){g.moveTo(T.x+T.r*.985,T.y);g.arc(T.x,T.y,T.r*.985,0,7);} g.fill(); g.globalCompositeOperation='source-over';   // never inside the glass
 }
 function foot(g,T,x,dir,L){ const r=T.r+Math.min(7,2+T.r*.045)*.8*(T.film||0), on=q=>T.y+dir*Math.sqrt(Math.max(0,r*r-(q-T.x)**2)), h=Math.min(20,L*.45,r*.5), y=on(x)+dir*h, W=Math.min(16,r*.4), l=Math.min(W,(x-T.x+r)*.6), e=Math.min(W,(T.x+r-x)*.6);
   g.beginPath();g.moveTo(x-l,on(x-l));g.quadraticCurveTo(x-2,on(x-2),x-1.8,y);g.lineTo(x+1.8,y);g.quadraticCurveTo(x+2,on(x+2),x+e,on(x+e));g.fill(); }
-// ---- services: a window of its own, with the way to order ----
-const svc=document.getElementById('services'), form=document.getElementById('order'), MAIL='myooz.inc@gmail.com';
-function openServices(about){ if(sheet.open)sheet.close();
-  if(about){ const q=[...form.elements.service].find(r=>r.dataset.set===about); if(q)q.checked=true; }
-  document.getElementById('sent').hidden=true; if(!svc.open){svc.showModal(); document.getElementById('svcPage').scrollTop=0;}
-  const q=form.querySelector('[data-set]:checked'); if(about&&q&&innerWidth<=720)q.closest('label').scrollIntoView({block:'start'}); }
-svc.addEventListener('click',e=>{ if(e.target===svc||e.target.closest('[data-close]'))svc.close(); });
-document.querySelectorAll('[data-services]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openServices();}));
-if(location.hash==='#services')setTimeout(()=>openServices(),50);
-const letter=()=>{ const r=form.querySelector('[name=service]:checked'), what=r?r.closest('label').querySelector('[data-name]').textContent.trim():'', cost=r&&r.dataset.price||'', who=form.elements.name.value.trim();
-  return {subject:'MYOOZ Visual Studio — '+what+(cost?' ('+cost+')':''),body:UI().f_service+': '+what+(cost?' — '+cost:'')+'\n'+UI().f_name+': '+who+'\n\n'+form.elements.text.value.trim()}; };
-form.addEventListener('submit',e=>{ e.preventDefault(); const m=letter(); document.getElementById('sent').hidden=false; document.getElementById('sent').scrollIntoView({block:'nearest'}); location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body); });
+// ---- the letter ----
+const form=document.getElementById('order'), MAIL='myooz.inc@gmail.com';
+document.querySelectorAll('[data-contact]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openContact({link:a});}));
+if(/^#(services|contact)$/.test(location.hash))setTimeout(()=>openContact(),400);
+const letter=()=>{ const what=chosen(), who=form.elements.name.value.trim();
+  return {subject:'MYOOZ Visual Studio — '+(what.join(', ')||who),body:(what.length?UI().f_service+': '+what.join(', ')+'\n':'')+UI().f_name+': '+who+'\n\n'+form.elements.text.value.trim()}; };
+form.elements.text.addEventListener('input',()=>{ if(OPEN&&OPEN.b.w.page)pack(true); });
+form.addEventListener('submit',e=>{ e.preventDefault(); const m=letter(); document.getElementById('sent').hidden=false; if(OPEN)pack(true); location.href='mailto:'+MAIL+'?subject='+encodeURIComponent(m.subject)+'&body='+encodeURIComponent(m.body); });
 document.getElementById('copyMsg').onclick=async e=>{ const m=letter(), b=e.currentTarget; let ok=true; try{await navigator.clipboard.writeText(MAIL+'\n'+m.subject+'\n\n'+m.body);}catch(_){ok=false;} b.textContent=ok?UI().copied:UI().denied; setTimeout(()=>{b.textContent=UI().copymsg;},1600); };
 function stepWorks(now,dt,still){
   let free=true;   // they come out one after another, never out of turn
@@ -1668,7 +1689,7 @@ function pourStep(now,g){
 }
 c.onpointerleave=null;
 c.tabIndex=0;
-addEventListener('keydown',e=>{ if(OPEN||sheet.open||svc.open)return;
+addEventListener('keydown',e=>{ if(OPEN||sheet.open)return;
   if(e.key==='ArrowRight')pour(1); else if(e.key==='ArrowLeft')pour(-1);
   else if(e.key==='ArrowUp'&&scrollY<=1){e.preventDefault();goal=0;flipGoal=-1;}
   else if(e.key==='ArrowDown'&&scrollY<=1&&(goal!==0||flipGoal<0)){e.preventDefault();goal=0;flipGoal=1;} });
@@ -1829,47 +1850,15 @@ else{
 <script>
     const COPY = {
       es: {
-        serv: "Servicios",
-        lead: "Estudio creativo donde hacemos que tu música y tus ideas se vean tan bien como suenan. Construimos universos visuales para llevar tu visión artística del concepto a la realidad.",
-        c1_t: "Edición de Videoclip",
-        c1_d: "Cortes dinámicos, corrección de color profesional y efectos visuales diseñados para retener a la audiencia.",
-        c2_t: "Campaña Viral 50 Reels",
-        c2_d: "Despliegue estratégico de tu canción en nuestra red privada con 50 videos garantizados empujando tu música este mes.",
-        c3_t: "Producción de Videoclip IA",
-        c3_d: "Creación de un universo visual hiperrealista o animado desde cero usando Inteligencia Artificial de vanguardia.",
         pay: "Facturación internacional vía PayPal Invoice"
       },
       en: {
-        serv: "Services",
-        lead: "Creative studio where we make your music and ideas look as good as they sound. We build visual universes to bring your artistic vision from concept to reality.",
-        c1_t: "Music Video Editing",
-        c1_d: "Dynamic cuts, pro color grading, and visual effects engineered for retention.",
-        c2_t: "Viral 50 Reels Campaign",
-        c2_d: "We post your own vertical video clips across 50 music pages on social platforms such as Instagram.",
-        c3_t: "AI Music Video Production",
-        c3_d: "Hyperreal or animated visual universe built from scratch with cutting-edge AI.",
         pay: "International billing via PayPal Invoice"
       },
       fr: {
-        serv: "Services",
-        lead: "Studio créatif où votre musique et vos idées sont aussi belles à voir qu'à écouter. Nous bâtissons des univers visuels pour porter votre vision artistique du concept à la réalité.",
-        c1_t: "Montage de Clip",
-        c1_d: "Cuts dynamiques, étalonnage pro et effets visuels conçus pour retenir l'audience.",
-        c2_t: "Campagne Virale 50 Reels",
-        c2_d: "Publication de vos propres vidéos verticales sur 50 pages musicales (Instagram, réseaux sociaux).",
-        c3_t: "Production de Clip IA",
-        c3_d: "Univers visuel hyperréaliste ou animé créé de zéro grâce à l'IA.",
         pay: "Facturation internationale via PayPal Invoice"
       },
       pt: {
-        serv: "Serviços",
-        lead: "Estúdio criativo onde fazemos sua música e suas ideias ficarem tão incríveis no visual quanto no som. Construímos universos visuais para levar sua visão artística do conceito à realidade.",
-        c1_t: "Edição de Videoclipe",
-        c1_d: "Cortes dinâmicos, correção de cor profissional e efeitos visuais focados em retenção.",
-        c2_t: "Campanha Viral 50 Reels",
-        c2_d: "Publicação dos seus próprios vídeos verticais em 50 páginas de música no Instagram e redes.",
-        c3_t: "Produção de Videoclipe IA",
-        c3_d: "Universo visual hiper-realista ou animado criado do zero com IA de ponta.",
         pay: "Faturamento internacional via PayPal Invoice / Pix"
       }
     };
@@ -1890,12 +1879,12 @@ else{
       });
       document.querySelectorAll("[data-ui]").forEach((el) => { el.textContent = UI()[el.dataset.ui]; });
       SETS.forEach((w) => {
-        const b = BUB.find((q) => q.w === w), r = document.querySelector('[data-set="' + w.name + '"]');
+        const b = BUB.find((q) => q.w === w);
         if (b && b.el) b.el.setAttribute("aria-label", named(w));
-        if (r) r.closest("label").querySelector("[data-name]").textContent = named(w);
       });
       if (window.reprint) window.reprint();
       caption();
+      picks();
       document.querySelector(".theme").setAttribute("aria-label", UI()[document.documentElement.dataset.theme === "dark" ? "light" : "dark"]);
       document.querySelectorAll(".lang-btn").forEach((b) => {
         b.setAttribute("aria-pressed", String(b.dataset.lang === code));
@@ -1915,7 +1904,6 @@ else{
     function showTheme() {
       const dark = root.dataset.theme === "dark";
       themeEl.setAttribute("aria-label", UI()[dark ? "light" : "dark"]);
-      document.querySelector(".intro img").src = dark ? "./logo-visual-on-dark.png" : "./logo-visual-on-light.png";
       backLogo();
       if (window.night) window.night();
     }
