@@ -144,7 +144,7 @@ html{scroll-behavior:auto}
 .foot a{color:inherit;font-weight:700}
 /* ---- contact: the services hang in the paint, the letter is written straight on the page ---- */
 #skin{z-index:0}
-#talk{position:absolute;z-index:4;box-sizing:border-box;left:0;right:0;bottom:0;padding:.4rem clamp(1.25rem,5vw,3rem) calc(1.1rem + env(safe-area-inset-bottom,0px));color:var(--ink);font:400 1rem/1.4 'Space Grotesk',system-ui,sans-serif;touch-action:pan-y;-webkit-user-select:text;user-select:text;opacity:0;transform:translateY(16px);transition:opacity .22s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+#talk{position:absolute;z-index:4;box-sizing:border-box;left:0;right:0;bottom:0;padding:.4rem clamp(1.25rem,5vw,3rem) calc(1.9rem + env(safe-area-inset-bottom,0px));color:var(--ink);font:400 1rem/1.4 'Space Grotesk',system-ui,sans-serif;touch-action:pan-y;-webkit-user-select:text;user-select:text;opacity:0;transform:translateY(16px);transition:opacity .22s,transform .5s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 #talk[hidden]{display:none}#talk.on{opacity:1;transform:none;pointer-events:auto}:where(#talk *){box-sizing:border-box;margin:0}
 #talk.side{left:60%;top:calc(env(safe-area-inset-top,0px) + 64px);bottom:0;padding-left:0;display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain}#talk.side>*{flex:none}#talk.side>h1{margin-top:auto}#talk.side>form{margin-bottom:auto}
 #talk h1{font:800 clamp(1.65rem,2.6vw + .8rem,2.7rem)/1.02 "Avenir Next","Futura","Montserrat",system-ui,sans-serif;letter-spacing:-.02em;text-wrap:balance;outline:0}
@@ -153,26 +153,27 @@ html{scroll-behavior:auto}
 .line{grid-column:1/-1;position:relative;display:grid;margin-top:.9rem;font-size:.86rem;color:var(--soft)}
 .line input,.line textarea{display:block;width:100%;font:500 1.1rem/1.4 'Space Grotesk',system-ui,sans-serif;color:var(--ink);padding:.25rem 0 .5rem;border:0;border-bottom:2px solid var(--line);border-radius:0;background:none;resize:none;outline:0;-webkit-appearance:none;appearance:none}
 .line textarea{field-sizing:content;max-height:9.5rem}
-.line::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;border-radius:4px;background:#ff7f35;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}.line:last-of-type::after{background:#f78cc4}
+.line::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:4px;border-radius:4px;background:#ff7f35;transform:scaleX(0);transform-origin:0 50%;transition:transform .5s cubic-bezier(.3,.9,.3,1);pointer-events:none}
+.line:last-of-type textarea{border-color:transparent}.line:last-of-type::after{display:none} /* this line is paint: it runs down onto the balloon that sends the letter */
 .line:focus-within::after{transform:none}
-.mail{align-self:center;justify-self:start;padding:.8rem 0;color:var(--ink);font-weight:600;font-size:.95rem;text-underline-offset:4px;text-decoration-thickness:1px}
-.send{position:relative;overflow:hidden;width:112px;height:112px;margin-top:1.1rem;padding:0;border:0;border-radius:50%;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:5px;color:var(--ink);background:linear-gradient(var(--glass),var(--glass)),url(./liquid/balloon.webp) center/108% 108%,var(--bg);box-shadow:0 0 0 5px #ff7f35;font:800 14px/1.05 "Avenir Next","Futura","Montserrat",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mail{align-self:end;margin-bottom:26px;justify-self:start;padding:.8rem 0;color:var(--ink);font-weight:600;font-size:.95rem;text-underline-offset:4px;text-decoration-thickness:1px}
+.send{position:relative;overflow:hidden;width:112px;height:112px;margin:2.7rem 5px 0 0;padding:0;border:0;border-radius:50%;isolation:isolate;display:grid;place-content:center;justify-items:center;gap:5px;color:var(--ink);background:linear-gradient(var(--glass),var(--glass)),url(./liquid/balloon.webp) center/108% 108%,var(--bg);font:800 14px/1.05 "Avenir Next","Futura","Montserrat",system-ui,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .send svg{width:30px;height:30px}.send span{max-width:84px}
 /* a chosen bubble fills up with its paint */
 .tide{position:absolute;inset:0;z-index:1;border-radius:50%;overflow:hidden;pointer-events:none}.send .tide{z-index:-1}
-.tide::before{content:"";position:absolute;left:-70%;top:-14%;width:240%;aspect-ratio:1;border-radius:44%;background:var(--hue,#ff7f35);transform:translateY(60%) rotate(0);transition:transform 1s cubic-bezier(.3,.75,.25,1)}
-.pick .ph{z-index:3;gap:4cqw;font-size:12.5cqw;transition:color .3s .15s;text-wrap:balance}.pick .ph svg{width:25cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pick .ph .h{stroke:var(--hue);transition:stroke .3s .15s}.pick .ph .f{fill:var(--hue);stroke:none;transition:fill .3s .15s}
+.tide::before{content:"";position:absolute;left:-70%;top:-14%;width:240%;aspect-ratio:1;border-radius:44%;background:#ff7f35;transform:translateY(60%) rotate(0);transition:transform 1s cubic-bezier(.3,.75,.25,1)}
+.pick .ph{z-index:3;gap:4cqw;font-size:12.5cqw;transition:color .3s .15s;text-wrap:balance}.pick .ph svg{width:25cqw;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pick .ph .h{stroke:#ff7f35;transition:stroke .3s .15s}.pick .ph .f{fill:#ff7f35;stroke:none;transition:fill .3s .15s}
 .pick>.gl{display:block!important;opacity:0;transition:opacity .4s}.pick[aria-pressed=true]>.gl{opacity:.75}
 .pick[aria-pressed=true] .tide::before{transform:translateY(-6%) rotate(150deg)}
-.pick[aria-pressed=true] .ph{color:var(--on)}.pick[aria-pressed=true] .ph .h{stroke:currentColor}.pick[aria-pressed=true] .ph .f{fill:currentColor}
+.pick[aria-pressed=true] .ph{color:#0a0a0c}.pick[aria-pressed=true] .ph .h{stroke:currentColor}.pick[aria-pressed=true] .ph .f{fill:currentColor}
 .send:active .tide::before{transform:translateY(-6%) rotate(150deg)}.send:active{color:#0a0a0c}
 @media (hover:hover){.send:hover .tide::before{transform:translateY(-6%) rotate(150deg)}.send:hover{color:#0a0a0c}}
-#sent{grid-column:1/-1;margin-top:.9rem;font-size:.92rem;color:var(--soft)}#sent[hidden]{display:none}#sent a{color:inherit;font-weight:700}#copyMsg{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 .95rem 'Space Grotesk',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+#sent{grid-column:1/-1;margin-top:1.9rem;font-size:.92rem;color:var(--soft)}#sent[hidden]{display:none}#sent a{color:inherit;font-weight:700}#copyMsg{min-height:44px;padding:0;border:0;background:none;color:var(--ink);font:600 .95rem 'Space Grotesk',system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
 #talk button:focus-visible,#talk a:focus-visible,.foot a:focus-visible{outline:2px solid var(--ink);outline-offset:8px}#talk #copyMsg:focus-visible,#talk a:focus-visible,.foot a:focus-visible{outline-offset:3px}
 #ghost{position:absolute;inset:0;z-index:0;isolation:isolate;pointer-events:none}#ghost canvas.g{position:absolute;inset:0;width:100%;height:100%}
-#talk:not(.side) .send{width:88px;height:88px;margin-top:.8rem;font-size:12px;gap:3px;margin-right:5px}#talk:not(.side) .send svg{width:24px;height:24px}#talk:not(.side) .line{margin-top:.6rem}
+#talk:not(.side) .send{width:88px;height:88px;margin-top:2rem;font-size:12px;gap:3px;margin-right:5px}#talk:not(.side) .send svg{width:24px;height:24px}#talk:not(.side) .line{margin-top:.6rem}
 @media (max-height:700px){#talk:not(.side)>p{min-height:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}}
-@media (max-height:480px){#talk .send{width:84px;height:84px;margin-top:.6rem;font-size:12px}#talk>p{min-height:0}.line{margin-top:.4rem}}
+@media (max-height:480px){#talk .send{width:84px;height:84px;margin-top:1.8rem;font-size:12px}#talk>p{min-height:0}.line{margin-top:.4rem}}
 @media (prefers-reduced-motion:reduce){#talk,.tide::before,.line::after{transition:none}}
 </style>
 <link rel="preconnect" href="https://www.youtube-nocookie.com"><link rel="preconnect" href="https://i.ytimg.com">
@@ -1237,7 +1238,7 @@ function player(T){
   V.f=f; T.V=V; T.S=0; T.lens.append(f);
 }
 // ---- contact: what the studio does. to add a service: a key here, its drawing, and its name (s_key) in every language of WORDS
-const PICK=new Set(), PAINTS=[['orange','#ff7f35','#0a0a0c'],['pink','#f78cc4','#0a0a0c'],['brown','#94604d','#fff'],['green','#a0d070','#0a0a0c'],['blue','#2f5eed','#fff']];
+const PICK=new Set();
 const CONTACT={name:'Contact',page:true,color:'orange',items:[
   {key:'dir',icon:'<circle cx="12" cy="12" r="9"/><path class="f" d="M16.500 7.500l-2.700 6.300-6.300 2.700 2.700-6.300z"/>'},
   {key:'sto',icon:'<rect class="f" x="3" y="5" width="8" height="6" rx="1.500"/><rect x="13" y="5" width="8" height="6" rx="1.500"/><rect x="3" y="14" width="8" height="6" rx="1.500"/><rect x="13" y="14" width="8" height="6" rx="1.500"/>'},
@@ -1247,9 +1248,7 @@ const CONTACT={name:'Contact',page:true,color:'orange',items:[
   {key:'gra',icon:'<circle class="f" cx="8" cy="9" r="5"/><path d="M13 12h8v8h-8z"/>'},
   {key:'web',icon:'<path class="f" d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2.500H3z"/><rect x="3" y="5" width="18" height="14" rx="2"/>'},
   {key:'ill',icon:'<path d="M4 20l1-4.500L16 4.500l3.500 3.500L8.500 19z"/><path class="h" d="M13 20h7"/>'}]};
-const talk=document.getElementById('talk'), RELATED={'Videoclips':'clip','Book illustrations':'ill','Web design':'web','Cover art':'gra'};
-const paintOf=k=>PAINTS[(C<5?[0,1,3,4]:[0,1,2,3,4])[k%Math.min(C,5)]||0];
-function dye(){ if(!OPEN||!OPEN.b.w.page)return; KIN.forEach(T=>{ const k=LANES.reduce((a,x,i)=>Math.abs(x-T.tx)<Math.abs(LANES[a]-T.tx)?i:a,0), q=paintOf(k); T.el.style.setProperty('--hue',q[1]); T.el.style.setProperty('--on',q[2]); }); }   // each one takes the colour of the stream it hangs on
+const talk=document.getElementById('talk'), sendEl=talk.querySelector('.send'), sentEl=document.getElementById('sent'), RELATED={'Videoclips':'clip','Book illustrations':'ill','Web design':'web','Cover art':'gra'};
 const chosen=()=>CONTACT.items.filter(t=>PICK.has(t.key)).map(t=>UI()['s_'+t.key]);
 function picks(){ document.getElementById('picked').textContent=chosen().join(' · ')||UI().t_p; }
 function choose(T){ const k=T.t.key, on=!PICK.has(k); on?PICK.add(k):PICK.delete(k); T.el.setAttribute('aria-pressed',String(on)); T.vr+=on?170:-110; picks(); }
@@ -1346,8 +1345,8 @@ let C=1, LANES=[];
 let capH=60; const kept=new Map();
 const zone=()=>{ const top=barEl.getBoundingClientRect().bottom+10; if(!OPEN.b.w.page)return {l:0,r:VW,top,bot:VH-capH-22}; const side=VW>VH; talk.classList.toggle('side',side); return side?{l:0,r:talk.offsetLeft-VW*.025,top,bot:VH-18}:{l:0,r:VW,top:top-4,bot:talk.offsetTop-34}; };   // the bubbles stay clear of the letter
 function pack(first){ if(!OPEN)return; const paper=OPEN.b.w.page; capH=paper?0:cap.offsetHeight||60; const Z=OPEN.Z=zone(), key=[OPEN.b.i,VW,VH,Z.r,Z.bot].join(), old=first&&kept.get(key);
-  if(old){ ({C,LANES}=old); KIN.forEach((T,i)=>{[T.lx,T.hx,T.hy,T.R]=old.at[i];T.tx=T.hx;T.ty=T.hy;}); dye(); return; }
-  let q=1; for(let k=0;k<7&&arrange(first,q)>2;k++)q*=.88; if(first){KIN.forEach(T=>{T.hx=T.tx;T.hy=T.ty;}); kept.set(key,{C,LANES,at:KIN.map(T=>[T.lx,T.hx,T.hy,T.R])});} dye(); }   // still too tight: everyone a little smaller
+  if(old){ ({C,LANES}=old); KIN.forEach((T,i)=>{[T.lx,T.hx,T.hy,T.R]=old.at[i];T.tx=T.hx;T.ty=T.hy;}); return; }
+  let q=1; for(let k=0;k<7&&arrange(first,q)>2;k++)q*=.88; if(first){KIN.forEach(T=>{T.hx=T.tx;T.hy=T.ty;}); kept.set(key,{C,LANES,at:KIN.map(T=>[T.lx,T.hx,T.hy,T.R])});} }   // still too tight: everyone a little smaller
 function arrange(first,tight){
   if(!OPEN)return 0; const Z=OPEN.Z, W=Z.r-Z.l, top=Z.top, bot=Z.bot, w=W-20, h=bot-top, m=Math.min(w,h), n=KIN.length;
   const big=KIN[shown], bz=big?(big.t.max||1)*(pinned?.47:.33)*m:0;
@@ -1479,23 +1478,32 @@ let dtA=.016, dropD=coarse.matches?1.5:2, halfDrip=false;
 const swell=u=>{u-=Math.floor(u);const a=u<.68?u/.68:(1-u)/.32;return a*a*(3-2*a);};
 function drip(dt,W,H,t,o){
   if(halfDrip&&o.t>2&&!grab&&KIN.every(T=>Math.abs(T.vx)+Math.abs(T.vy)+Math.abs(T.vr)<14)&&(o.odd=!o.odd))return; const D=Math.min(dropD,devicePixelRatio||1), g=dx2, w=Math.round(W*D), h=Math.round(H*D); if(drops.width!==w||drops.height!==h){drops.width=w;drops.height=h;}
-  g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G; const mix=o.b.w.page&&LANES.map((_,k)=>{ const c=paintOf(k)[0], q=dark&&c==='blue'?['#2f5eed','#5c86ff']:HUE[c], m=g.createLinearGradient(0,0,0,H); m.addColorStop(0,q[0]);m.addColorStop(1,q[1]); return m; });
+  g.setTransform(D,0,0,D,0,0); g.clearRect(0,0,W,H); const G=g.createLinearGradient(0,0,0,H), dark=document.documentElement.dataset.theme==='dark', hue=dark&&o.b.w.color==='blue'?['#2f5eed','#5c86ff']:HUE[o.b.w.color]; G.addColorStop(0,hue[0]);G.addColorStop(1,hue[1]); g.fillStyle=G;
   const front=o.to?-20+(H+60)*Math.min(1,Math.max(0,(o.t-POP-.10)/1.3))**1.6:H+40, len=200, run=y=>y/len-t*.5;
   for(const T of KIN)T.wet=false;
-  const all=front, hang=o.b.w.page&&o.Z.r===W&&o.to; LANES.forEach((x,k)=>{ if(mix)g.fillStyle=mix[k];
-    const S=KIN.filter(T=>T.r>8&&Math.abs(T.x-x)<T.r*.8).map(T=>({T,h:Math.sqrt(T.r*T.r-(T.x-x)**2)})).sort((a,b)=>a.T.y-b.T.y);
-    let front=all; if(hang){ const e=S[S.length-1]; front=Math.min(all,e?e.T.y+e.h+17+5*Math.sin(t*1.1+k*1.9):o.Z.bot-20); }
-    let y=-20, up=null; for(const q of [...S,null]){ const end=q?q.T.y-q.h:H+20, stop=Math.min(end,front);
+  const all=front, paper=o.b.w.page, hang=paper&&o.Z.r===W&&o.to;
+  const pour=(x,k,S,front,y)=>{ let up=null;
+    for(const q of [...S,null]){ const end=q?q.T.y-q.h:H+20, stop=Math.min(end,front);
       if(stop>y+1){ const n=Math.max(3,Math.ceil((stop-y)/5)), wd=v=>1.5+2.9*bead(run(v)+k*.37);
         g.beginPath(); for(let i=0;i<=n;i++){const v=y+(stop-y)*i/n;g.lineTo(x-wd(v),v);} for(let i=n;i>=0;i--){const v=y+(stop-y)*i/n;g.lineTo(x+wd(v),v);} g.fill();
         if(!q||front<end){g.beginPath();g.arc(x,stop,Math.max(3.2,wd(stop)),0,7);g.fill();}
         const L=end-y; if(up)foot(g,up.T,x,1,L); if(q&&front>=end)foot(g,q.T,x,-1,L); }
       if(q){ if(front>=end&&!q.T.wet){q.T.wet=true;q.T.k=k;q.T.lx0=x;} if(q.T.y+q.h>y){y=q.T.y+q.h;up=q;} if(front<end)break; } }
-  });
-  for(const T of KIN){ T.film=Math.max(0,Math.min(1,(T.film||0)+(T.wet&&o.to?dt/.5:-dt/.9))); if(T.film<=0||T.r<3)continue; if(mix)g.fillStyle=mix[T.k||0];
+  };
+  LANES.forEach((x,k)=>{ const S=KIN.filter(T=>T.r>8&&Math.abs(T.x-x)<T.r*.8).map(T=>({T,h:Math.sqrt(T.r*T.r-(T.x-x)**2)})).sort((a,b)=>a.T.y-b.T.y);
+    let end=all; if(hang){ const e=S[S.length-1]; end=Math.min(all,e?e.T.y+e.h+17+5*Math.sin(t*1.1+k*1.9):o.Z.bot-20); }
+    pour(x,k,S,end,-20); });
+  const ALL=[...KIN]; if(paper){   // the line under the last field is a thread of paint. it sags, falls on the balloon that sends the letter, and drips on
+    const s=o.send||(o.send={film:0,k:2}), b=sendEl.getBoundingClientRect(), l=form.elements.text.getBoundingClientRect(), a=Math.min(1,Math.max(0,(t-POP-.35)/.7)), x1=l.left+l.width*a*(2-a), y=l.bottom-1;
+    s.x=b.left+b.width/2;s.y=b.top+b.height/2;s.r=b.width/2;s.wet=false; ALL.push(s); if(a>0&&o.to){ const x=s.x, th=v=>1.1+.9*bead(v/170-t*.35)+2.2*Math.exp(-(((v-x)/26)**2))*a;
+      g.beginPath(); g.moveTo(l.left,y); for(let v=l.left;v<=x1;v+=4)g.lineTo(v,y-1-.35*th(v)); g.arc(x1,y,1.4,-Math.PI/2,Math.PI/2); for(let v=x1;v>=l.left;v-=4)g.lineTo(v,y+th(v)); g.fill();
+      if(x1>=x){ const fall=Math.max(0,t-POP-.85), low=hang||!sentEl.hidden?s.y+s.r+15+4*Math.sin(t*1.1):H+20, d=Math.min(low,y+fall*fall*520+2);
+        const e=Math.min(15,(d-y)*.8); g.beginPath();g.moveTo(x-e-6,y);g.quadraticCurveTo(x-2,y+1,x-1.8,y+e);g.lineTo(x+1.8,y+e);g.quadraticCurveTo(x+2,y+1,x+e+6,y);g.fill();
+        pour(x,2,[{T:s,h:s.r}],d,y); } } }
+  for(const T of ALL){ T.film=Math.max(0,Math.min(1,(T.film||0)+(T.wet&&o.to?dt/.5:-dt/.9))); if(T.film<=0||T.r<3)continue;
     const base=Math.min(7,2+T.r*.045), a0=Math.asin(Math.max(-1,Math.min(1,(T.lx0-T.x)/T.r))), y0=T.y-T.r, n=Math.max(36,Math.ceil(T.r*.9));   // it lands at a0 and runs down both sides
     g.beginPath(); for(let i=0;i<=n;i++){ const a=i/n*Math.PI*2, d=Math.abs(Math.atan2(Math.sin(a-a0),Math.cos(a-a0))), run2=run(y0+d*T.r*.9)+T.k*.37, reach=Math.max(0,Math.min(1,(T.film*3.9-d)/.7)), th=(base+base*.7*swell(run2))*reach-(1-reach)*2; g.lineTo(T.x+Math.sin(a)*(T.r+th),T.y-Math.cos(a)*(T.r+th)); } g.fill(); }
-  g.globalCompositeOperation='destination-out'; g.beginPath(); for(const T of KIN)if(T.r>3){g.moveTo(T.x+T.r*.985,T.y);g.arc(T.x,T.y,T.r*.985,0,7);} g.fill(); g.globalCompositeOperation='source-over';   // never inside the glass
+  g.globalCompositeOperation='destination-out'; g.beginPath(); for(const T of ALL)if(T.r>3){g.moveTo(T.x+T.r*.985,T.y);g.arc(T.x,T.y,T.r*.985,0,7);} g.fill(); g.globalCompositeOperation='source-over';   // never inside the glass
 }
 function foot(g,T,x,dir,L){ const r=T.r+Math.min(7,2+T.r*.045)*.8*(T.film||0), on=q=>T.y+dir*Math.sqrt(Math.max(0,r*r-(q-T.x)**2)), h=Math.min(20,L*.45,r*.5), y=on(x)+dir*h, W=Math.min(16,r*.4), l=Math.min(W,(x-T.x+r)*.6), e=Math.min(W,(T.x+r-x)*.6);
   g.beginPath();g.moveTo(x-l,on(x-l));g.quadraticCurveTo(x-2,on(x-2),x-1.8,y);g.lineTo(x+1.8,y);g.quadraticCurveTo(x+2,on(x+2),x+e,on(x+e));g.fill(); }
